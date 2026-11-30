@@ -477,6 +477,91 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     linear-gradient(90deg,rgba(6,10,14,.86) 0%,rgba(6,10,14,.76) 38%,rgba(6,10,14,.5) 62%,rgba(6,10,14,.15) 82%,rgba(6,10,14,0) 92%),
     linear-gradient(0deg,rgba(6,10,14,.72) 0%,rgba(6,10,14,.3) 42%,rgba(6,10,14,0) 64%)}
 }
+
+/* ===== Off the clock: running ===== */
+.run{background:var(--bg)}
+.run .shell{padding-top:2rem;padding-bottom:5rem}
+@media (min-width:1024px){.run .shell{padding-bottom:7rem}}
+.ph{display:grid;gap:1.5rem;margin-bottom:2.5rem}
+@media (min-width:1024px){.ph{grid-template-columns:1fr 1fr;align-items:end;gap:4rem;margin-bottom:3.5rem}}
+.ph .h2{margin-top:1.25rem;max-width:15ch}
+.ph .lead{font-size:1.0625rem;line-height:1.6;color:rgba(var(--fg-rgb),.75);max-width:34rem}
+.ph .lead strong{color:var(--fg);font-weight:600}
+.club{display:inline-flex;align-items:center;gap:.75rem;margin-top:1.25rem;padding:.4rem 1rem .4rem .4rem;border-radius:9999px;background:var(--surface);font-size:.875rem}
+.club b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:9999px;background:var(--accent);color:#fff;font-size:.65rem;letter-spacing:.04em}
+.club span{display:flex;flex-direction:column;line-height:1.25}
+.club small{color:rgba(var(--fg-rgb),.6);font-size:.75rem}
+.rgrid{display:grid;gap:1.25rem}
+@media (min-width:768px){.rgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.rgrid{grid-template-columns:5fr 4fr 4fr}}
+.race{position:relative;border-radius:var(--r-card);background:var(--surface);padding:1.75rem;display:flex;flex-direction:column;gap:.9rem}
+@media (min-width:640px){.race{padding:2rem}}
+.race.pb{background:linear-gradient(135deg,var(--accent-from),var(--accent-to));color:#fff}
+.race .when{font-size:.75rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:rgba(var(--fg-rgb),.6)}
+.race.pb .when{color:rgba(255,255,255,.8)}
+.race h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
+.race .time{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .8rem}
+.race .time strong{font-size:3.5rem;font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media (min-width:640px){.race .time strong{font-size:4rem}}
+.race .time span{font-size:.875rem;color:rgba(var(--fg-rgb),.65)}
+.race.pb .time span{color:rgba(255,255,255,.85)}
+.race dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.75rem;margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--line)}
+.race.pb dl{border-color:rgba(255,255,255,.25)}
+.race dt{font-size:.75rem;color:rgba(var(--fg-rgb),.6)}
+.race.pb dt{color:rgba(255,255,255,.75)}
+.race dd{font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.race .pbtag{position:absolute;top:1.5rem;right:1.5rem;padding:.35rem .7rem;border-radius:9999px;background:rgba(255,255,255,.2);font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.race .fine{font-size:.75rem;opacity:.75}
+.crewpic{position:relative;overflow:hidden;border-radius:var(--r-card);min-height:18rem}
+.crewpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.crewpic figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;width:fit-content;padding:.5rem .9rem;border-radius:9999px;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.8125rem}
+@media (min-width:768px){.crewpic{grid-column:1/-1;aspect-ratio:21/9}}
+@media (min-width:1024px){.crewpic{grid-column:span 2;aspect-ratio:auto;min-height:26rem}}
+.nextup{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-card);background:#0a0a0a;color:#fff;padding:1.75rem;min-height:20rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+@media (min-width:768px){.nextup{grid-column:1/-1}}
+@media (min-width:1024px){.nextup{grid-column:auto}}
+.nextup video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.nextup::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.75) 0%,rgba(10,10,10,.2) 50%,rgba(10,10,10,.85) 100%)}
+.nextup .k{font-size:.75rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#f3b48a}
+.nextup h3{margin-top:.6rem;font-size:1.875rem;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.nextup p{margin-top:.5rem;font-size:.9rem;color:rgba(255,255,255,.8)}
+.nextup .bar{height:.375rem;border-radius:9999px;background:rgba(255,255,255,.2);overflow:hidden}
+.nextup .bar i{display:block;height:100%;width:23.7%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-from),#f3b48a)}
+.nextup .barl{display:flex;justify-content:space-between;margin-top:.55rem;font-size:.75rem;color:rgba(255,255,255,.7)}
+
+/* ===== Off the clock: vlog sphere ===== */
+.vlogs{background:var(--bg)}
+.vlogs .shell{padding-bottom:5rem}
+@media (min-width:1024px){.vlogs .shell{padding-bottom:7rem}}
+.vpanel{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-card);background:#0b0b0c;color:#fff;padding:3rem 1.5rem 2rem;display:grid;gap:2rem;align-items:center}
+@media (min-width:640px){.vpanel{padding:4rem 2.5rem 3rem}}
+@media (min-width:1024px){.vpanel{grid-template-columns:5fr 7fr;padding:4.5rem 4rem;gap:3rem}}
+.vpanel::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 50% 60% at 70% 50%,rgba(207,128,71,.22) 0%,rgba(207,128,71,0) 70%)}
+@media (max-width:1023px){.vpanel::before{background:radial-gradient(ellipse 80% 45% at 50% 70%,rgba(207,128,71,.22) 0%,rgba(207,128,71,0) 70%)}}
+.vpanel .eyebrow{color:rgba(255,255,255,.75)}
+.vpanel .h2{margin-top:1.25rem;color:#fff}
+.vpanel .lead{margin-top:1.25rem;font-size:1.0625rem;line-height:1.6;color:rgba(255,255,255,.75);max-width:30rem}
+.vmeta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2rem}
+.vmeta dl{display:flex;gap:1.75rem}
+.vmeta dt{font-size:.75rem;color:rgba(255,255,255,.6)}
+.vmeta dd{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.pill-yt{background:#e62117;color:#fff}
+@media (hover:hover){.pill-yt:hover{background:#c91a11}}
+.vhint{margin-top:1.75rem;display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:rgba(255,255,255,.55)}
+.vhint i{width:.5rem;height:.5rem;border-radius:2px;border:1.5px solid #f3b48a}
+.sphere-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.sphere{position:relative;width:100%;max-width:36rem;aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.sphere.drag{cursor:grabbing}
+.sphere svg.rings{position:absolute;inset:6%;width:88%;height:88%;color:rgba(255,255,255,.1);pointer-events:none}
+.orb{position:absolute;left:50%;top:50%;width:var(--tw,8rem);aspect-ratio:16/9;border-radius:.6rem;overflow:hidden;background:#222;box-shadow:0 10px 30px -10px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);will-change:transform,opacity;transition:box-shadow .25s}
+.orb img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #f3b48a;opacity:0;transition:opacity .2s}
+.orb:hover::after,.orb:focus-visible::after,.orb.on::after{opacity:1}
+.orb:focus-visible{outline:none;opacity:1!important}
+.vcap{min-height:3rem;text-align:center;max-width:28rem}
+.vcap .t{font-size:1rem;font-weight:500;line-height:1.35;color:#fff}
+.vcap .s{margin-top:.25rem;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.vcap .s b{color:#f3b48a;font-weight:500}
 </style>
 </head>
 <body>
@@ -516,7 +601,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <li><button data-scroll="works">Work</button></li>
       <li><button data-scroll="services">What I do</button></li>
       <li><button data-scroll="about">About</button></li>
-      <li><a href="life.html">Running &amp; vlog</a></li>
+      <li><button data-scroll="running">Running &amp; vlog</button></li>
       <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       <li><button data-open-modal>Contact</button></li>
     </ul></nav>
@@ -641,7 +726,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <div class="wm" aria-hidden="true"><svg><use href="#i-dot"/></svg></div>
           <div class="cbody"><h3>TripMate AI</h3><p>A multi-agent travel planner that searches flights, hotels and ground transport, checks the itinerary fits together, and books only after you approve.</p><div class="tags"><span>LangGraph</span><span>Python</span><span>Agents</span></div></div>
         </a></li>
-        <li class="rv" style="--d:90ms"><a class="card" href="life.html#vlog">
+        <li class="rv" style="--d:90ms"><a class="card" href="#vlog" data-scroll="vlog">
           <img class="bgimg" src="images/vlog.jpg" alt="" loading="lazy">
           <div class="meta"><span>YouTube — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
           <div class="cbody"><h3>Tejas Vlog in USA</h3><p>My channel about life in Boston: food, trips, roommates and the big days. Thirty videos so far.</p><div class="tags"><span>Filming</span><span>Editing</span><span>Storytelling</span></div></div>
@@ -688,6 +773,98 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div>
   </section>
 
+  <section id="running" class="run" aria-labelledby="runTitle">
+    <div class="shell">
+      <div class="ph">
+        <div>
+          <p class="eyebrow rv"><span class="dot"></span>Off the clock · Running</p>
+          <h2 class="h2 rv-lines" id="runTitle"><span class="ln"><span style="--d:80ms">Getting faster,</span></span><span class="ln"><span style="--d:180ms">one 5K at a time.</span></span></h2>
+        </div>
+        <div class="rv" style="--d:200ms">
+          <p class="lead">I race Boston’s 5Ks with the Cambridge Running Club. Between my last two races I cut <strong>1:45</strong> off my time, and the next goal is my first half marathon.</p>
+          <p class="club"><b aria-hidden="true">CRC</b><span>Member<small>Cambridge Running Club</small></span></p>
+        </div>
+      </div>
+      <div class="rgrid">
+        <article class="race pb rv" aria-labelledby="race1">
+          <span class="pbtag">Personal best</span>
+          <p class="when">Latest race · 2026</p>
+          <h3 id="race1">Cambridgeside Cambridge 5K</h3>
+          <p class="time"><strong>34:39</strong><span>11:09 per mile · 1:45 faster</span></p>
+          <dl>
+            <div><dt>Overall</dt><dd>1,292 of 1,866</dd></div>
+            <div><dt>Men</dt><dd>639 of 791</dd></div>
+            <div><dt>Men 19–29</dt><dd>278 of 328</dd></div>
+          </dl>
+          <p class="fine">Preliminary results from the race app.</p>
+        </article>
+        <article class="race rv" style="--d:90ms" aria-labelledby="race2">
+          <p class="when">September 26, 2026</p>
+          <h3 id="race2">Mission Hill Road Race</h3>
+          <p class="time"><strong>36:24</strong><span>5K · 11:43 per mile</span></p>
+          <dl>
+            <div><dt>Overall place</dt><dd>145th</dd></div>
+            <div><dt>Bib</dt><dd>320</dd></div>
+          </dl>
+        </article>
+        <div class="nextup rv" style="--d:180ms">
+          <video src="video/race.mp4" poster="video/race-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" data-autoplay></video>
+          <div>
+            <p class="k">Next up</p>
+            <h3>My first half marathon</h3>
+            <p>13.1 miles, four times my longest race so far.</p>
+          </div>
+          <div>
+            <div class="bar" role="img" aria-label="Longest race so far: 3.1 of 13.1 miles"><i></i></div>
+            <div class="barl"><span>Longest race: 3.1 mi</span><span>Goal: 13.1 mi</span></div>
+          </div>
+        </div>
+        <figure class="crewpic rv">
+          <img src="images/life/crew.jpg" alt="Tejas and friends with medals and race bibs beside the canal after the Cambridge 5K, several of them in costume" width="1280" height="720" loading="lazy">
+          <figcaption>Race-day crew after the Cambridge 5K. I’m front row, center.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="vlog" class="vlogs" aria-labelledby="vlogTitle">
+    <div class="shell">
+      <div class="vpanel rv">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>Off the clock · Vlogging</p>
+          <h2 class="h2" id="vlogTitle">Tejas Vlog in USA</h2>
+          <p class="lead">My YouTube channel about student life in Boston: food, day trips, roommates and the big days, filmed and edited by me.</p>
+          <div class="vmeta">
+            <dl><div><dt>Videos</dt><dd>30</dd></div></dl>
+            <a class="pill pill-yt" href="https://www.youtube.com/@32tejasvanjari87?sub_confirmation=1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>Subscribe</a>
+            <a class="pill pill-ghost-light" href="https://www.youtube.com/@32tejasvanjari87/videos" target="_blank" rel="noopener">All videos</a>
+          </div>
+          <p class="vhint"><i aria-hidden="true"></i>Drag the globe to spin it. Click a video to watch.</p>
+        </div>
+        <div class="sphere-wrap">
+          <div class="sphere" id="sphere" role="list" aria-label="Recent videos">
+            <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".6"><circle cx="100" cy="100" r="99"/><ellipse cx="100" cy="100" rx="99" ry="30"/><ellipse cx="100" cy="100" rx="99" ry="66"/><ellipse cx="100" cy="100" rx="30" ry="99"/><ellipse cx="100" cy="100" rx="66" ry="99"/></g></svg>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=OOtmpMhnEBE" target="_blank" rel="noopener" data-tag="Latest" aria-label="Roomies who chase waterfalls"><img src="images/life/OOtmpMhnEBE.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=xNrVWBN-41Y" target="_blank" rel="noopener" data-tag="Food" aria-label="Indian food near Harvard?!"><img src="images/life/xNrVWBN-41Y.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=HQcPKCoxMIc" target="_blank" rel="noopener" data-tag="Boston" aria-label="Boston’s 4th of July: America’s 250th"><img src="images/life/HQcPKCoxMIc.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=jIpfl8WVPzg" target="_blank" rel="noopener" data-tag="Day trip" aria-label="Our first time at Six Flags New England"><img src="images/life/jIpfl8WVPzg.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=bcfP0Vn3Pho" target="_blank" rel="noopener" data-tag="Travel" aria-label="Boston’s hidden island: Deer Island"><img src="images/life/bcfP0Vn3Pho.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=LGWErEibPSA" target="_blank" rel="noopener" data-tag="Friends" aria-label="Why Tanish and Aunty are leaving Boston"><img src="images/life/LGWErEibPSA.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=xEG-l0w5RP0" target="_blank" rel="noopener" data-tag="Food" aria-label="The secret behind our homemade paneer"><img src="images/life/xEG-l0w5RP0.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=PZiODJOFHzI" target="_blank" rel="noopener" data-tag="Friends" aria-label="From graduation to goodbye"><img src="images/life/PZiODJOFHzI.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=xHpjXcST1Bo" target="_blank" rel="noopener" data-tag="Travel" aria-label="Newport, Rhode Island"><img src="images/life/xHpjXcST1Bo.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=3arVj6vFYUI" target="_blank" rel="noopener" data-tag="Running" aria-label="Boston Marathon vibes hit different"><img src="images/life/3arVj6vFYUI.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=aVZSXfEfdIw" target="_blank" rel="noopener" data-tag="Boston" aria-label="Shivalaya Temple of Greater Boston"><img src="images/life/aVZSXfEfdIw.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=fi0K9jxvtN0" target="_blank" rel="noopener" data-tag="Campus" aria-label="Giving Day at Northeastern University"><img src="images/life/fi0K9jxvtN0.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=ollJT2B7jE8" target="_blank" rel="noopener" data-tag="Boston" aria-label="Boston from the top"><img src="images/life/ollJT2B7jE8.jpg" alt="" loading="lazy"></a>
+            <a class="orb" role="listitem" href="https://www.youtube.com/watch?v=d5LeedBKJC8" target="_blank" rel="noopener" data-tag="Vlog #1" aria-label="My first vlog"><img src="images/life/d5LeedBKJC8.jpg" alt="" loading="lazy"></a>
+          </div>
+          <div class="vcap" aria-live="polite"><p class="t" id="vcapT">Roomies who chase waterfalls</p><p class="s" id="vcapS"><b>Latest</b> · Tejas Vlog in USA</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="stats" aria-labelledby="statsTitle">
     <div class="shell">
       <div class="panel rv">
@@ -717,13 +894,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         <li><a class="alink" href="#works" data-scroll="works"><span>Counting river herring</span></a></li>
         <li><a class="alink" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener"><span>Lane detection</span></a></li>
         <li><a class="alink" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span>FrameSong</span></a></li>
-        <li><a class="alink" href="life.html#vlog"><span>Tejas Vlog in USA</span></a></li>
+        <li><a class="alink" href="#vlog" data-scroll="vlog"><span>Tejas Vlog in USA</span></a></li>
       </ul></div>
       <div class="fcol"><h4>Me</h4><ul>
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
         <li><a class="alink" href="#services" data-scroll="services"><span>What I do</span></a></li>
         <li><a class="alink" href="#community" data-scroll="community"><span>Community</span></a></li>
-        <li><a class="alink" href="life.html"><span>Running &amp; vlogging</span></a></li>
+        <li><a class="alink" href="#running" data-scroll="running"><span>Running</span></a></li>
         <li><a class="alink" href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener"><span>Resume (PDF)</span></a></li>
         <li><a class="alink" href="mailto:Vanjari.t@northeastern.edu"><span>Vanjari.t@northeastern.edu</span></a></li>
       </ul></div>
@@ -748,7 +925,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <li><button data-scroll="works" style="--d:125ms"><span class="i">02</span><span class="lb">Work</span></button></li>
     <li><button data-scroll="services" style="--d:170ms"><span class="i">03</span><span class="lb">What I do</span></button></li>
     <li><button data-scroll="about" style="--d:215ms"><span class="i">04</span><span class="lb">About</span></button></li>
-    <li><a href="life.html" style="--d:260ms"><span class="i">05</span><span class="lb">Running &amp; vlog</span></a></li>
+    <li><button data-scroll="running" style="--d:260ms"><span class="i">05</span><span class="lb">Running &amp; vlog</span></button></li>
     <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener" style="--d:305ms"><span class="i">06</span><span class="lb">Resume</span></a></li>
     <li><button data-open-modal style="--d:350ms"><span class="i">07</span><span class="lb">Contact</span></button></li>
   </ul></nav>
@@ -1131,6 +1308,92 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     if (e.key !== 'Escape') return;
     if (!modal.hidden) closeModal(); else if (!navOv.hidden) closeNav();
   });
+})();
+</script>
+<script>
+/* Vlog globe: videos placed on a sphere (Fibonacci spacing), auto-rotating, drag to spin, click to watch. */
+(function () {
+  var stage = document.getElementById('sphere'); if (!stage) return;
+  var orbs = [].slice.call(stage.querySelectorAll('.orb'));
+  var capT = document.getElementById('vcapT'), capS = document.getElementById('vcapS');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = orbs.length, golden = Math.PI * (3 - Math.sqrt(5));
+  var pts = orbs.map(function (_, i) {
+    var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * golden;
+    return { x: Math.cos(t) * r, y: y, z: Math.sin(t) * r };
+  });
+  var ax = -0.25, ay = 0, vx = 0, vy = 0, auto = reduce ? 0 : 0.0032, slow = 1;
+  var R = 0, running = false, onScreen = false, dragging = false, moved = 0, lx = 0, ly = 0, hoverEl = null;
+
+  function size() {
+    var w = stage.clientWidth; R = w * 0.37;
+    stage.style.setProperty('--tw', Math.round(w * 0.28) + 'px');
+  }
+  function setCap(el) {
+    if (!el) return;
+    capT.textContent = el.getAttribute('aria-label');
+    capS.innerHTML = '<b>' + el.dataset.tag + '</b> · Tejas Vlog in USA';
+  }
+  function render() {
+    var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax), front = null, fz = -2;
+    for (var i = 0; i < N; i++) {
+      var p = pts[i];
+      var x1 = p.x * cy + p.z * sy, z1 = -p.x * sy + p.z * cy;
+      var y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
+      var s = 0.55 + 0.45 * (z2 + 1) / 2, o = 0.18 + 0.82 * Math.pow((z2 + 1) / 2, 1.4);
+      var el = orbs[i];
+      el.style.transform = 'translate(-50%,-50%) translate3d(' + (x1 * R).toFixed(1) + 'px,' + (y2 * R).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+      el.style.opacity = o.toFixed(3);
+      el.style.zIndex = 100 + Math.round(z2 * 100);
+      el.style.pointerEvents = z2 < -0.15 ? 'none' : 'auto';
+      if (z2 > fz) { fz = z2; front = el; }
+    }
+    if (!hoverEl && front && !front.classList.contains('on')) {
+      orbs.forEach(function (o) { o.classList.remove('on'); });
+      front.classList.add('on'); setCap(front);
+    }
+  }
+  function tick() {
+    if (!running) return;
+    if (!dragging) {
+      vy += ((auto * slow) - vy) * 0.04; vx *= 0.94;
+      ay += vy; ax += vx;
+      ax += (-0.25 - ax) * 0.01;
+    }
+    render();
+    requestAnimationFrame(tick);
+  }
+  function start() { if (!running && onScreen) { running = true; requestAnimationFrame(tick); } }
+
+  stage.addEventListener('pointerdown', function (e) {
+    dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; stage.classList.add('drag');
+  });
+  addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    vy = dx * 0.006; vx = -dy * 0.006; ay += vy; ax = Math.max(-1.2, Math.min(1.2, ax + vx));
+    if (!running) render();
+  });
+  function endDrag() { if (dragging) { dragging = false; stage.classList.remove('drag'); } }
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  orbs.forEach(function (el) {
+    el.addEventListener('pointerenter', function () { hoverEl = el; slow = 0.12; orbs.forEach(function (o) { o.classList.toggle('on', o === el); }); setCap(el); });
+    el.addEventListener('pointerleave', function () { hoverEl = null; slow = 1; });
+    el.addEventListener('focus', function () { hoverEl = el; slow = 0; setCap(el); });
+    el.addEventListener('blur', function () { hoverEl = null; slow = 1; });
+  });
+
+  size(); render();
+  addEventListener('resize', function () { size(); render(); });
+  new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) start(); else running = false; }).observe(stage);
+
+  /* Race video in the "Next up" card: play only while visible */
+  var rv = document.querySelector('[data-autoplay]');
+  if (rv && !reduce) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { rv.preload = 'auto'; rv.play().catch(function () {}); } else rv.pause();
+  }).observe(rv);
 })();
 </script>
 </body>

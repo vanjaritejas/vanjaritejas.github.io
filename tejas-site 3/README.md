@@ -9,6 +9,7 @@ I'm an AI master's student at Northeastern University in Boston. I build compute
 - **Hero video** I filmed myself: two rowing eights racing toward the camera on the Charles River. Desktops get a 2160 × 1216 version (the full width my 4K camera recorded) and phones get the full vertical frame at 1080 × 1920.
 - **Live edge detection under the cursor.** Moving the mouse over the video paints a Sobel edge map of the current frame, computed in your browser on a 640 × 360 copy of each frame.
 - **Selected work:** Camera Health Monitor (with a live demo), counting river herring (Northeastern × MIT Sea Grant), lane and object detection, FrameSong, visual question answering, TripMate AI, and my YouTube channel. Each card links to the project's live app or repository.
+- **Off the clock:** my road races with the Cambridge Running Club, and a spinning globe of my YouTube vlogs you can drag and click to watch.
 - **Numbers from my projects**, a contact form that opens your email app, light and dark mode, and reduced-motion support.
 
 ## Built with
