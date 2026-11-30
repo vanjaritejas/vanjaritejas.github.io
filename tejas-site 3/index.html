@@ -758,6 +758,25 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .m-vol{display:flex;align-items:center;gap:.75rem;margin:.85rem .25rem .25rem;font-size:.75rem;color:rgba(255,255,255,.65)}
 .m-vol input{flex:1;accent-color:#cf8047}
 .m-note{margin:.5rem .25rem 0;font-size:.6875rem;line-height:1.45;color:rgba(255,255,255,.45)}
+.m-art{width:2.25rem;height:2.25rem;border-radius:.5rem;object-fit:cover;background:#2a2928;flex:none}
+.m-art:not([src]){visibility:hidden}
+.m-txt{max-width:11rem;overflow:hidden}
+.m-txt b,.m-txt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-panel{width:19rem}
+.m-search{display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;margin-bottom:.75rem;border-radius:.8rem;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.m-search svg{width:1rem;height:1rem;color:rgba(255,255,255,.5);flex:none}
+.m-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:.875rem}
+.m-search input::placeholder{color:rgba(255,255,255,.45)}
+.m-search:focus-within{box-shadow:inset 0 0 0 1px #cf8047}
+.m-list{max-height:16rem;overflow-y:auto;scrollbar-width:thin}
+.m-list button{gap:.65rem;padding:.45rem .55rem}
+.m-list img{width:2.5rem;height:2.5rem;border-radius:.45rem;object-fit:cover;background:#2a2928;flex:none}
+.m-list .tx{min-width:0;flex:1}
+.m-list b,.m-list small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-list .pl{width:.9rem;height:.9rem;color:#f3b48a;opacity:0;flex:none}
+.m-list button[aria-selected="true"] .pl{opacity:1}
+.m-empty{padding:.75rem .5rem;font-size:.8125rem;color:rgba(255,255,255,.55)}
+.m-note a{color:#f3b48a}
 @media (max-width:639px){.m-txt small{display:none}.m-info{padding-right:.7rem}}
 </style>
 </head>
@@ -1166,18 +1185,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <div class="music" id="music">
   <div class="m-panel" id="mPanel" hidden>
-    <p class="m-k">Soundtrack</p>
-    <ul class="m-list" role="listbox" aria-label="Choose a song">
-      <li><button type="button" role="option" data-track="0" aria-selected="true"><span class="m-dot"></span><span><b>Charles River</b><small>Lo-fi · 80 BPM</small></span></button></li>
-      <li><button type="button" role="option" data-track="1" aria-selected="false"><span class="m-dot"></span><span><b>Night Run</b><small>Synthwave · 112 BPM</small></span></button></li>
-      <li><button type="button" role="option" data-track="2" aria-selected="false"><span class="m-dot"></span><span><b>Late Night Lab</b><small>Ambient · 66 BPM</small></span></button></li>
-    </ul>
-    <label class="m-vol"><span>Volume</span><input type="range" id="mVol" min="0" max="100" value="60" aria-label="Volume"></label>
-    <p class="m-note">Composed for this site and played live in your browser.</p>
+    <label class="m-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="mQ" type="search" placeholder="Search any song or artist" autocomplete="off" aria-label="Search songs"></label>
+    <p class="m-k" id="mHead">My picks</p>
+    <ul class="m-list" id="mList" role="listbox" aria-label="Songs"></ul>
+    <label class="m-vol"><span>Volume</span><input type="range" id="mVol" min="0" max="100" value="70" aria-label="Volume"></label>
+    <p class="m-note">30-second previews from Apple Music. <a id="mFull" href="https://music.apple.com" target="_blank" rel="noopener">Full song ↗</a></p>
   </div>
   <div class="m-bar">
     <button class="m-play" id="mPlay" type="button" aria-label="Play music" aria-pressed="false"><svg class="i-p" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-s" aria-hidden="true"><use href="#i-pause"/></svg></button>
-    <button class="m-info" id="mInfo" type="button" aria-expanded="false" aria-controls="mPanel"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-txt"><b id="mName">Charles River</b><small id="mSub">Music off · choose a song</small></span><svg class="m-chev" aria-hidden="true"><use href="#i-aur"/></svg></button>
+    <button class="m-info" id="mInfo" type="button" aria-expanded="false" aria-controls="mPanel"><img class="m-art" id="mArt" alt="" width="36" height="36"><span class="m-txt"><b id="mName">Dilruba Dilnasheen</b><small id="mSub">Rito Riba &amp; Siddhant Kaushal</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg class="m-chev" aria-hidden="true"><use href="#i-aur"/></svg></button>
   </div>
 </div>
 
@@ -1796,137 +1812,72 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 })();
 </script>
 <script>
-/* Soundtrack: three original songs synthesized live with Web Audio (no audio files). Nothing plays until the visitor presses play. */
+/* Music: search any song (Apple's public iTunes Search API) and play its official 30-second preview.
+   Three picks load by default; nothing plays until the visitor presses play. Previews chain into the next song. */
 (function () {
   var root = document.getElementById('music'); if (!root) return;
-  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { root.remove(); return; }
-  var TRACKS = [
-    { name: 'Charles River', sub: 'Lo-fi', bpm: 80, cut: 1500, crackle: true, swing: .12,
-      prog: [{ b: 38, p: [50, 53, 57, 64] }, { b: 34, p: [46, 50, 53, 57] }, { b: 31, p: [43, 46, 50, 53] }, { b: 33, p: [45, 49, 52, 55] }],
-      kick: [0, 7, 10], snare: [4, 12], hat: 2, bass: 'long', keys: true, pad: true, arp: [3, 6, 11, 14] },
-    { name: 'Night Run', sub: 'Synthwave', bpm: 112, cut: 3800, crackle: false, swing: 0,
-      prog: [{ b: 33, p: [57, 60, 64, 69] }, { b: 29, p: [53, 57, 60, 65] }, { b: 36, p: [55, 60, 64, 67] }, { b: 31, p: [55, 59, 62, 67] }],
-      kick: [0, 4, 8, 12], snare: [4, 12], hat: 1, bass: 'pulse', keys: false, pad: true, arp: [0, 2, 4, 6, 8, 10, 12, 14] },
-    { name: 'Late Night Lab', sub: 'Ambient', bpm: 66, cut: 1100, crackle: false, swing: 0,
-      prog: [{ b: 40, p: [52, 59, 63, 66] }, { b: 37, p: [49, 56, 61, 64] }, { b: 33, p: [45, 52, 57, 61] }, { b: 35, p: [47, 54, 59, 63] }],
-      kick: [], snare: [], hat: 0, bass: 'long', keys: true, pad: true, arp: [0, 6, 10] }
-  ];
-  var ctx = null, master, tone, rev, dly, bus, noiseBuf, crackleBuf, crackleSrc = null, timer = null, cur = 0, on = false, step = 0, next = 0, vol = .6;
-  var mtof = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
-  function g(v, to) { var n = ctx.createGain(); n.gain.value = v; if (to) n.connect(to); return n; }
-  function setup() {
-    ctx = new AC();
-    master = g(0, ctx.destination);
-    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.connect(master);
-    tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.Q.value = .5; tone.connect(comp);
-    bus = g(1, tone);
-    var len = ctx.sampleRate * 3.2, ib = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (var c = 0; c < 2; c++) { var d = ib.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    rev = ctx.createConvolver(); rev.buffer = ib; rev.connect(g(.42, tone));
-    dly = ctx.createDelay(2); var fb = g(.35); dly.connect(fb); fb.connect(dly); dly.connect(g(.45, bus)); dly.connect(g(.25, rev));
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    var nd = noiseBuf.getChannelData(0); for (i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-    crackleBuf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
-    var cd = crackleBuf.getChannelData(0); for (i = 0; i < cd.length; i++) cd[i] = (Math.random() * 2 - 1) * .003;
-    for (var n = 0; n < 90; n++) { var p = Math.floor(Math.random() * (cd.length - 20)), a = .12 + Math.random() * .4; for (var k = 0; k < 10; k++) cd[p + k] += a * (Math.random() * 2 - 1) * Math.pow(1 - k / 10, 2); }
+  var PICKS = [6819312875, 1648663570, 1070912815]; /* Dilruba Dilnasheen, Kesariya, Ilahi */
+  var audio = new Audio(); audio.preload = 'none'; audio.volume = .7;
+  var picks = [], list = [], cur = null, on = false, timer = 0, reqId = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var btn = $('mPlay'), info = $('mInfo'), panel = $('mPanel'), ul = $('mList'), head = $('mHead'), q = $('mQ');
+  var art = $('mArt'), nameEl = $('mName'), subEl = $('mSub'), full = $('mFull');
+  function norm(r) {
+    return { id: r.trackId, title: r.trackName, artist: r.artistName, src: r.previewUrl, url: r.trackViewUrl,
+      art: (r.artworkUrl100 || '').replace('100x100bb', '160x160bb') };
   }
-  function noise(t, dur) { var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.start(t, Math.random()); s.stop(t + dur); return s; }
-  function env(node, t, a, peak, dec, end) { node.gain.setValueAtTime(.0001, t); node.gain.exponentialRampToValueAtTime(peak, t + a); node.gain.exponentialRampToValueAtTime(.0001, t + end); }
-  function pad(notes, t, dur, T) {
-    notes.forEach(function (m) { [-8, 8].forEach(function (det) {
-      var o = ctx.createOscillator(); o.type = T.bass === 'pulse' ? 'sawtooth' : 'triangle'; o.frequency.value = mtof(m); o.detune.value = det;
-      var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = T.cut * .6;
-      var e = ctx.createGain(); e.gain.setValueAtTime(.0001, t); e.gain.linearRampToValueAtTime(.022, t + 1.2); e.gain.setValueAtTime(.022, t + dur - .3); e.gain.linearRampToValueAtTime(.0001, t + dur + 1.6);
-      o.connect(f); f.connect(e); e.connect(bus); e.connect(rev); o.start(t); o.stop(t + dur + 1.7);
-    }); });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render(items, heading) {
+    list = items; head.textContent = heading;
+    if (!items.length) { ul.innerHTML = '<li class="m-empty">No songs found. Try another name.</li>'; return; }
+    ul.innerHTML = items.map(function (t, i) {
+      return '<li><button type="button" role="option" data-i="' + i + '" aria-selected="' + (cur && cur.id === t.id) + '">' +
+        '<img src="' + esc(t.art) + '" alt="" loading="lazy" width="40" height="40"><span class="tx"><b>' + esc(t.title) + '</b><small>' + esc(t.artist) + '</small></span>' +
+        '<svg class="pl" aria-hidden="true"><use href="#i-play"/></svg></button></li>';
+    }).join('');
   }
-  function keys(notes, t, amp) {
-    notes.forEach(function (m, i) {
-      var f = mtof(m), c = ctx.createOscillator(), mod = ctx.createOscillator(); c.frequency.value = f; mod.frequency.value = f;
-      var mg = ctx.createGain(); mg.gain.setValueAtTime(f * 2, t); mg.gain.exponentialRampToValueAtTime(f * .2, t + 1);
-      mod.connect(mg); mg.connect(c.frequency);
-      var e = ctx.createGain(), st = t + i * .014; env(e, st, .006, .06 * amp, 0, 3.4);
-      c.connect(e); e.connect(bus); e.connect(rev); c.start(st); mod.start(st); c.stop(st + 3.5); mod.stop(st + 3.5);
-    });
-  }
-  function kick(t, T) {
-    var o = ctx.createOscillator(); o.frequency.setValueAtTime(T.bass === 'pulse' ? 160 : 130, t); o.frequency.exponentialRampToValueAtTime(45, t + .09);
-    var e = ctx.createGain(); env(e, t, .004, T.bass === 'pulse' ? .85 : .6, 0, .35); o.connect(e); e.connect(bus); o.start(t); o.stop(t + .4);
-  }
-  function snare(t, T) {
-    var s = noise(t, .25), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .7;
-    var e = ctx.createGain(); env(e, t, .003, T.crackle ? .28 : .4, 0, .22); s.connect(bp); bp.connect(e); e.connect(bus); e.connect(rev);
-  }
-  function hat(t, v) {
-    var s = noise(t, .05), hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7500;
-    var e = ctx.createGain(); env(e, t, .002, .12 * v, 0, .045); s.connect(hp); hp.connect(e); e.connect(bus);
-  }
-  function bass(m, t, dur, T) {
-    var o = ctx.createOscillator(); o.type = T.bass === 'pulse' ? 'sawtooth' : 'sine'; o.frequency.value = mtof(m);
-    var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = T.bass === 'pulse' ? 700 : 380;
-    var e = ctx.createGain(); e.gain.setValueAtTime(.0001, t); e.gain.exponentialRampToValueAtTime(T.bass === 'pulse' ? .32 : .55, t + .01);
-    e.gain.setValueAtTime(T.bass === 'pulse' ? .32 : .55, t + dur * .8); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(f); f.connect(e); e.connect(bus); o.start(t); o.stop(t + dur + .05);
-  }
-  function pluck(m, t) {
-    var o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = mtof(m);
-    var e = ctx.createGain(); env(e, t, .005, .09, 0, .7); o.connect(e); e.connect(dly); e.connect(bus); o.start(t); o.stop(t + .75);
-  }
-  function schedule(i, t) {
-    var T = TRACKS[cur], S = 60 / T.bpm / 4, b = i % 16, ch = T.prog[Math.floor(i / 16) % 4];
-    if (T.swing && b % 2) t += S * T.swing;
-    if (b === 0) { if (T.pad) pad(ch.p, t, 16 * S, T); if (T.keys) keys(ch.p, t, 1); if (T.bass === 'long') bass(ch.b, t, 16 * S * .95, T); }
-    if (T.keys && b === 10 && T.crackle) keys(ch.p.slice(1), t, .55);
-    if (T.bass === 'pulse' && b % 2 === 0) bass(ch.b + (b % 4 === 2 ? 12 : 0), t, S * 1.6, T);
-    if (T.kick.indexOf(b) > -1) kick(t, T);
-    if (T.snare.indexOf(b) > -1) snare(t, T);
-    if (T.hat && b % T.hat === 0) hat(t, b % 4 === 0 ? 1 : .55);
-    var ai = T.arp.indexOf(b); if (ai > -1) pluck(ch.p[ai % ch.p.length] + 12, t);
-  }
-  function loop() {
-    var S = 60 / TRACKS[cur].bpm / 4;
-    while (next < ctx.currentTime + .15) { schedule(step, next); next += S; step++; }
-  }
-  function startTrack() {
-    var T = TRACKS[cur], t = ctx.currentTime;
-    tone.frequency.setTargetAtTime(T.cut, t, .2);
-    dly.delayTime.setValueAtTime(60 / T.bpm * .75, t);
-    if (crackleSrc) { try { crackleSrc.stop(); } catch (e) {} crackleSrc = null; }
-    if (T.crackle) { crackleSrc = ctx.createBufferSource(); crackleSrc.buffer = crackleBuf; crackleSrc.loop = true; crackleSrc.connect(g(1, tone)); crackleSrc.start(); }
-    step = 0; next = t + .08; clearInterval(timer); timer = setInterval(loop, 25); loop();
-    master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(vol * .9, t, .4);
-  }
-  function play() {
-    if (!ctx) setup();
-    if (ctx.state === 'suspended') ctx.resume();
-    on = true; startTrack(); ui();
-  }
-  function stop() {
-    on = false; ui(); if (!ctx) return;
-    var t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, .25);
-    setTimeout(function () { if (!on) { clearInterval(timer); if (crackleSrc) { try { crackleSrc.stop(); } catch (e) {} crackleSrc = null; } } }, 900);
-  }
-  function choose(i) {
-    cur = i;
-    if (on) { var t = ctx.currentTime; master.gain.setTargetAtTime(0, t, .12); clearInterval(timer); setTimeout(function () { if (on) startTrack(); }, 450); }
-    else play();
-    ui();
-  }
-  var btn = document.getElementById('mPlay'), info = document.getElementById('mInfo'), panel = document.getElementById('mPanel');
-  var nameEl = document.getElementById('mName'), subEl = document.getElementById('mSub'), volEl = document.getElementById('mVol');
-  function ui() {
+  function show() {
     root.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
-    nameEl.textContent = TRACKS[cur].name; subEl.textContent = on ? 'Now playing · ' + TRACKS[cur].sub : 'Music off · choose a song';
-    [].forEach.call(panel.querySelectorAll('[data-track]'), function (b) { b.setAttribute('aria-selected', String(+b.dataset.track === cur)); });
+    if (cur) { nameEl.textContent = cur.title; subEl.textContent = cur.artist; art.src = cur.art; full.href = cur.url; }
+    [].forEach.call(ul.querySelectorAll('[data-i]'), function (b) { var t = list[+b.dataset.i]; b.setAttribute('aria-selected', String(!!(cur && t && t.id === cur.id))); });
   }
-  btn.addEventListener('click', function () { on ? stop() : play(); });
-  info.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; info.setAttribute('aria-expanded', open); });
-  panel.addEventListener('click', function (e) { var b = e.target.closest('[data-track]'); if (b) choose(+b.dataset.track); });
-  volEl.addEventListener('input', function () { vol = volEl.value / 100; if (ctx && on) master.gain.setTargetAtTime(vol * .9, ctx.currentTime, .05); });
+  function load(t) { cur = t; audio.src = t.src; }
+  function play() { if (!cur) { if (!picks.length) return; load(picks[0]); } audio.play().then(function () { on = true; show(); }, function () { on = false; show(); }); }
+  function pause() { audio.pause(); on = false; show(); }
+  audio.addEventListener('ended', function () {
+    var src = list.some(function (t) { return cur && t.id === cur.id; }) ? list : picks;
+    var i = src.findIndex(function (t) { return cur && t.id === cur.id; });
+    load(src[(i + 1) % src.length]); play();
+  });
+  btn.addEventListener('click', function () { on ? pause() : play(); });
+  info.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; info.setAttribute('aria-expanded', open); if (open) setTimeout(function () { q.focus(); }, 30); });
+  ul.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; load(list[+b.dataset.i]); play(); });
+  $('mVol').addEventListener('input', function (e) { audio.volume = e.target.value / 100; });
+  q.addEventListener('input', function () {
+    clearTimeout(timer); var term = q.value.trim();
+    if (!term) { render(picks, 'My picks'); show(); return; }
+    head.textContent = 'Searching…';
+    timer = setTimeout(function () {
+      var id = ++reqId;
+      fetch('https://itunes.apple.com/search?media=music&entity=song&limit=12&term=' + encodeURIComponent(term))
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (id !== reqId) return; render(d.results.filter(function (r) { return r.previewUrl; }).map(norm), 'Results'); show(); })
+        .catch(function () { if (id === reqId) { ul.innerHTML = '<li class="m-empty">Search is unavailable right now.</li>'; head.textContent = 'Results'; } });
+    }, 350);
+  });
   document.addEventListener('click', function (e) { if (!panel.hidden && !root.contains(e.target)) { panel.hidden = true; info.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; info.setAttribute('aria-expanded', 'false'); info.focus(); } });
-  document.addEventListener('visibilitychange', function () { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
+  /* load the three picks */
+  fetch('https://itunes.apple.com/lookup?entity=song&id=' + PICKS.join(','))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var byId = {}; d.results.forEach(function (r) { if (r.previewUrl) byId[r.trackId] = norm(r); });
+      picks = PICKS.map(function (id) { return byId[id]; }).filter(Boolean);
+      if (!picks.length) throw 0;
+      cur = picks[0]; render(picks, 'My picks'); show();
+    })
+    .catch(function () { ul.innerHTML = '<li class="m-empty">Music is unavailable right now.</li>'; btn.disabled = true; });
 })();
 </script>
 </body>
