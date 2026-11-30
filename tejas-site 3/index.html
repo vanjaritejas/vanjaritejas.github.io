@@ -728,19 +728,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .music.on .eq i{opacity:1;animation:eq .9s ease-in-out infinite}
 .music.on .eq i:nth-child(2){animation-delay:-.3s}.music.on .eq i:nth-child(3){animation-delay:-.6s}.music.on .eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
-.m-card{width:min(16.5rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);overflow-y:auto;scrollbar-width:thin;border-radius:1.25rem;background:rgba(18,18,17,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 48px -16px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
-.m-video{position:relative;height:200px;background:#000;border-radius:1.25rem 1.25rem 0 0;overflow:hidden}
+.m-card{width:min(356px,calc(100vw - 32px));max-height:calc(100vh - 2rem);overflow:hidden auto;scrollbar-width:none;border-radius:16px;background:linear-gradient(180deg,rgba(24,23,22,.97),rgba(14,14,13,.97));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.09)}
+.m-video{position:relative;height:200px;background:#000;overflow:hidden}
 .m-video iframe,.m-video #ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
 .m-cover{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a1a10,#0b0b0c 75%);font-size:.8125rem;color:rgba(255,255,255,.6)}
 .m-cover[hidden]{display:none}
 .m-now{padding:.6rem .85rem 0;display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.m-now b{font-size:.9375rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-now b{font-size:.9375rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-now small{font-size:.75rem;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-ctl{display:flex;align-items:center;gap:.1rem;padding:.3rem .55rem .55rem}
 .m-ctl button{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:9999px;color:rgba(255,255,255,.85);transition:background-color .2s}
 .m-ctl button:hover{background:rgba(255,255,255,.08)}
 .m-ctl button svg{width:1rem;height:1rem}
-.m-ctl .big{width:2.5rem;height:2.5rem;background:#fff;color:#111}
+.m-ctl .big{width:2.5rem;height:2.5rem;background:#fff;color:#111;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
 .m-ctl .big:hover{background:#f3b48a}
 .m-ctl .big .i-s,.music.on .m-ctl .big .i-p{display:none}
 .music.on .m-ctl .big .i-s{display:block}
@@ -1175,7 +1175,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <div class="music" id="music">
   <div class="m-card" id="mCard" hidden>
-    <div class="m-video"><div id="ytPlayer"></div><div class="m-cover" id="mCover"><span>Pick a song to start</span></div></div>
+    <div class="m-video"><div id="ytPlayer"></div><div class="m-cover" id="mCover"><span>Choose a song below</span></div></div>
     <div class="m-now"><b id="mName">Music</b><small id="mSub">Full songs via YouTube</small></div>
     <div class="m-ctl">
       <button type="button" id="mPrev" aria-label="Previous song"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
@@ -1190,9 +1190,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       </label>
       <p class="m-k" id="mTopHead">Top 3 this week</p>
       <ul class="m-songs" id="mTop"><li class="m-empty">Loading the chart…</li></ul>
-      <p class="m-k">Tejas’s picks</p>
-      <ul class="m-songs" id="mPicks"></ul>
-      <p class="m-note">Full songs from official YouTube uploads. Charts from YouTube Music, updated weekly.</p>
+      <p class="m-note">Full songs from official uploads · YouTube Music charts, updated weekly</p>
     </div>
   </div>
   <button class="m-bar" id="mOpen" type="button" aria-controls="mCard" aria-expanded="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-txt"><b>Music</b><small id="mBarSub">Play while you browse</small></span><svg class="m-chev" aria-hidden="true"><use href="#i-aur"/></svg></button>
@@ -1810,7 +1808,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script>
 /* Music: full songs through YouTube's official embedded player (kept visible while it plays).
    Visitors pick their country (we guess from their browser) to hear that country's top songs from the
-   weekly YouTube Music chart, or Tejas's picks. Nothing loads or plays until the visitor opens the player. */
+   weekly YouTube Music chart. Nothing loads or plays until the visitor opens the player. */
 (function () {
   var root = document.getElementById('music'); if (!root) return;
   var CHARTS = {
@@ -1822,14 +1820,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     JP: ['Japan', 'PL4fGSI1pDJn4-UIb6RKHdxam-oAUULIGB'], KR: ['South Korea', 'PL4fGSI1pDJn6jXS_Tv_N9B8Z0HTRVJE0m'],
     AU: ['Australia', 'PL4fGSI1pDJn7xvYy-bP6UFeG5tITQgScd'], GLOBAL: ['Rest of the world', 'PL4fGSI1pDJn6puJdseH2Rt9sMvt9E2M4i']
   };
-  var PICKS = [
-    { id: 'b9VKojI3vfo', title: 'Dilruba Dilnasheen', artist: 'Rito Riba & Siddhant Kaushal' },
-    { id: 'BddP6PYo2gs', title: 'Kesariya', artist: 'Arijit Singh · Brahmāstra' },
-    { id: 'fdubeMFwuGs', title: 'Ilahi', artist: 'Arijit Singh · Yeh Jawaani Hai Deewani' }
-  ];
   var TZ = { 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/London': 'GB', 'Europe/Madrid': 'ES', 'Europe/Rome': 'IT', 'America/Sao_Paulo': 'BR', 'America/Mexico_City': 'MX', 'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'America/Toronto': 'CA', 'America/Vancouver': 'CA' };
   var $ = function (id) { return document.getElementById(id); };
-  var card = $('mCard'), openBtn = $('mOpen'), sel = $('mCountry'), topUl = $('mTop'), picksUl = $('mPicks'), pick = $('mPick'), listBtn = $('mList');
+  var card = $('mCard'), openBtn = $('mOpen'), sel = $('mCountry'), topUl = $('mTop'), pick = $('mPick'), listBtn = $('mList');
   var nameEl = $('mName'), subEl = $('mSub'), barSub = $('mBarSub'), cover = $('mCover');
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   function guess() {
@@ -1849,9 +1842,20 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     return '<li><button type="button" data-src="' + src + '" data-i="' + i + '">' + (rank ? '<span class="rk">' + rank + '</span>' : '') +
       '<img src="https://i.ytimg.com/vi/' + esc(t.id) + '/mqdefault.jpg" alt="" loading="lazy" width="64" height="36"><span class="tx"><b>' + esc(t.title) + '</b><small>' + esc(t.artist) + '</small></span></button></li>';
   }
-  picksUl.innerHTML = PICKS.map(function (t, i) { return row(t, i, 'picks'); }).join('');
+  /* "Artist - Song (Official Video) | extra" → { title: Song, artist: Artist } */
+  function clean(title, author) {
+    var t = (title || 'Song').replace(/\s*[\(\[](official|lyric|audio|music|video|visuali[sz]er|4k)[^\)\]]*[\)\]]/ig, '').trim(), artist = (author || '').replace(/VEVO$|\s-\sTopic$/, '');
+    t = t.split(' | ')[0];
+    var parts = t.split(/\s[-–]\s/), key = function (x) { return x.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+    if (parts.length > 1) {
+      if (key(author || '').indexOf(key(parts[0]).slice(0, 8)) > -1) { artist = parts[0]; t = parts[1]; } /* "Artist - Song" */
+      else { t = parts[0]; artist = parts[parts.length - 1]; }                                         /* "Song - Film - Artist" */
+    }
+    var tc = function (x) { return x === x.toUpperCase() && /[A-Z]/.test(x) ? x.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) : x; };
+    return { title: tc(t.trim()), artist: tc(artist.trim()) };
+  }
 
-  var player = null, ready = false, apiP = null, queue = 'picks', top = [], topIds = [], on = false;
+  var player = null, ready = false, apiP = null, queue = 'chart', top = [], topIds = [], on = false;
   function api() {
     if (apiP) return apiP;
     apiP = new Promise(function (res) {
@@ -1873,8 +1877,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   }
   function info() {
     var d = player && player.getVideoData ? player.getVideoData() : null; if (!d || !d.video_id) return;
-    nameEl.textContent = d.title || 'Now playing'; subEl.textContent = d.author || '';
-    barSub.textContent = 'Now playing · ' + (d.title || '');
+    var c = clean(d.title, d.author); nameEl.textContent = c.title; subEl.textContent = c.artist;
+    barSub.textContent = 'Now playing · ' + c.title;
     var idx = player.getPlaylistIndex ? player.getPlaylistIndex() : -1;
     [].forEach.call(card.querySelectorAll('.m-songs button'), function (b) { b.setAttribute('aria-current', String(b.dataset.src === queue && +b.dataset.i === idx)); });
   }
@@ -1908,13 +1912,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       return Promise.all(topIds.map(function (id) {
         return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
           .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-          .then(function (d) {
-            var t = (d.title || 'Song').replace(/\s*[\(\[](official|lyric|audio|music|video)[^\)\]]*[\)\]]/ig, '').trim(), artist = (d.author_name || '').replace(/VEVO$|\s-\sTopic$/, '');
-            t = t.split(' | ')[0];
-            var m = /^(.+?)\s[-–]\s(.+)$/.exec(t), key = function (x) { return x.toLowerCase().replace(/[^a-z0-9]/g, ''); };
-            if (m && key(d.author_name || '').indexOf(key(m[1]).slice(0, 8)) > -1) { artist = m[1]; t = m[2]; }
-            return { id: id, title: t, artist: artist };
-          });
+          .then(function (d) { var c = clean(d.title, d.author_name); return { id: id, title: c.title, artist: c.artist }; });
       }));
     }).then(function (items) {
       if (sel.value !== cc) return;
@@ -1927,8 +1925,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     pick.hidden = true; listBtn.setAttribute('aria-expanded', 'false');
     api().then(function () {
       cover.hidden = true;
-      if (src === 'picks') { queue = 'picks'; player.loadPlaylist(PICKS.map(function (t) { return t.id; }), i); }
-      else { queue = 'chart'; player.loadPlaylist({ listType: 'playlist', list: CHARTS[country][1], index: i }); }
+      queue = 'chart'; player.loadPlaylist({ listType: 'playlist', list: CHARTS[country][1], index: i });
     });
   }
   function open() {
