@@ -557,6 +557,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .vmeta dd{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .pill-yt{background:#e62117;color:#fff}
 @media (hover:hover){.pill-yt:hover{background:#c91a11}}
+.minivid{position:relative;margin-top:1.75rem;width:100%;max-width:22rem;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:#111;box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
+.minivid video{width:100%;height:100%;object-fit:cover}
+.minivid figcaption{position:absolute;left:.6rem;right:.6rem;bottom:.6rem;display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.minivid .lv{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .55rem;border-radius:9999px;background:#e62117;font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
+.minivid .lv i{width:.4rem;height:.4rem;border-radius:9999px;background:#fff;animation:blink2 1.2s ease-in-out infinite}
+@keyframes blink2{50%{opacity:.25}}
 .vhint{margin-top:1.75rem;display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:rgba(255,255,255,.55)}
 .vhint i{width:.5rem;height:.5rem;border-radius:2px;border:1.5px solid #f3b48a}
 .sphere-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
@@ -578,18 +584,18 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .wcar{position:relative;--pad:max(1.25rem,calc((100vw - 88rem) / 2 + 2rem));--gap:1.5rem;--cw:calc(100vw - var(--pad) * 2 - 2.5rem)}
 @media (min-width:640px){.wcar{--cw:calc((100vw - var(--pad) * 2) * .72)}}
 @media (min-width:1024px){.wcar{--cw:calc((min(100vw,88rem) - 4rem - var(--gap)) / 2)}}
-.wtrack{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 2.5rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.wtrack{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:2px var(--pad) 2.5rem;scrollbar-width:none;overscroll-behavior-x:contain}
 .wtrack::-webkit-scrollbar{display:none}
-.wcard{flex:0 0 var(--cw);scroll-snap-align:start;display:flex;flex-direction:column;transition:opacity .5s ease}
+.wcard{flex:0 0 var(--cw);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-card-sm);background:var(--surface);box-shadow:0 0 0 1px var(--line);transition:opacity .5s ease}
 .wcard.dim{opacity:.38}
-.wimg{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:var(--r-card-sm) var(--r-card-sm) 0 0;background:#0a0a0a}
+.wimg{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:#0a0a0a}
 .wimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .wimg img.fit-r{object-position:100% 50%}
 @media (hover:hover){.wcard:not(.dim) .wimg:hover img{transform:scale(1.04)}}
 .wimg .chip{position:absolute;left:1rem;top:1rem;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:9999px;background:rgba(10,10,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.6875rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .wimg .chip .live{width:.45rem;height:.45rem}
-.wbody{position:relative;margin:-2rem 1.25rem 0;flex:1;display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.5rem 1.4rem;border-radius:var(--r-card-sm);background:var(--bg);box-shadow:0 24px 48px -24px rgba(0,0,0,.28),0 0 0 1px var(--line)}
-@media (min-width:640px){.wbody{margin-inline:1.75rem;padding:1.75rem 2rem 1.6rem}}
+.wbody{position:relative;flex:1;display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.5rem 1.4rem;border-top:1px solid var(--line)}
+@media (min-width:640px){.wbody{padding:1.75rem 2rem 1.6rem}}
 .wbody .k{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg-rgb),.58)}
 .wbody h3{font-size:1.5rem;font-weight:600;letter-spacing:-.015em;line-height:1.15}
 @media (min-width:640px){.wbody h3{font-size:1.75rem}}
@@ -647,6 +653,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .tile2.light .prog svg{font-size:1.25rem;color:var(--accent)}
 .tile2.light .btn{margin-top:.5rem;width:100%;max-width:20rem;padding:.85rem 1.25rem;border-radius:9999px;border:1px solid rgba(var(--fg-rgb),.5);font-size:.9375rem;font-weight:500}
 @media (hover:hover){.tile2.light .btn:hover{background:var(--fg);color:var(--bg)}}
+.tile2.goal{background:linear-gradient(140deg,#cf8047 0%,#97501f 100%);justify-content:flex-start}
+.tile2.goal::after{display:none}
+.tile2.goal .k{color:rgba(255,255,255,.85)}
+.tile2.goal .gp{margin-top:.75rem;font-size:.9375rem;line-height:1.55;color:rgba(255,255,255,.9);max-width:30rem}
+.tile2.goal .gbar{margin-top:auto;height:.4rem;border-radius:9999px;background:rgba(255,255,255,.25);overflow:hidden}
+.tile2.goal .gbar i{display:block;height:100%;width:23.7%;border-radius:inherit;background:#fff}
+.tile2.goal .gbarl{display:flex;justify-content:space-between;margin-top:.55rem;font-size:.75rem;color:rgba(255,255,255,.85)}
+.tile2.light .note2{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg-rgb),.55)}
 .tile2.wide{justify-content:center;min-height:22rem;padding:2rem 1.75rem}
 @media (min-width:768px){.tile2.wide{grid-column:1/-1;min-height:26rem;padding:3rem}}
 .tile2.wide::after{background:linear-gradient(90deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,.45) 45%,rgba(8,8,8,.1) 100%)}
@@ -658,6 +672,27 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .tile2.wide .barl{display:flex;justify-content:space-between;max-width:26rem;margin-top:.5rem;font-size:.75rem;color:rgba(255,255,255,.75)}
 .tile2.wide .cta{align-self:flex-start;margin-top:1.75rem;padding:.75rem 1.4rem;border-radius:9999px;background:#fff;color:#111;font-size:.9375rem;font-weight:500;transition:transform .3s}
 @media (hover:hover){.tile2.wide .cta:hover{transform:scale(1.04)}}
+
+/* ===== Resume ===== */
+.resume{background:var(--bg)}
+.resume .shell{padding-bottom:5rem}
+@media (min-width:1024px){.resume .shell{padding-bottom:7rem}}
+.rpanel{display:grid;gap:2.5rem;align-items:center;border-radius:var(--r-card);background:var(--surface);padding:2.5rem 1.5rem;overflow:hidden}
+@media (min-width:640px){.rpanel{padding:3.5rem 2.5rem}}
+@media (min-width:1024px){.rpanel{grid-template-columns:6fr 5fr;gap:4rem;padding:4rem}}
+.rtext .h2{margin-top:1.25rem}
+.rfacts{margin-top:2rem;border-top:1px solid var(--line)}
+.rfacts li{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.45}
+.rfacts span{color:rgba(var(--fg-rgb),.58)}
+@media (max-width:639px){.rfacts li{grid-template-columns:1fr;gap:.2rem}.rfacts span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}}
+.rfacts b{font-weight:500}
+.ractions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.ractions .pill-dark{background:var(--fg);color:var(--bg)}
+.ractions .pill-dark .badge{background:var(--accent);color:#fff}
+.ractions .pill-outline{border-color:rgba(var(--fg-rgb),.35)}
+.rpaper{position:relative;display:block;justify-self:center;width:100%;max-width:26rem;border-radius:.75rem;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 1px var(--line);transform:rotate(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rpaper img{width:100%;height:auto}
+@media (hover:hover){.rpaper:hover{transform:rotate(0) translateY(-6px) scale(1.02)}}
 </style>
 </head>
 <body>
@@ -701,7 +736,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <li><button data-scroll="services">What I do</button></li>
       <li><button data-scroll="about">About</button></li>
       <li><button data-scroll="running">Running &amp; vlog</button></li>
-      <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><button data-scroll="resume">Resume</button></li>
       <li><button data-open-modal>Contact</button></li>
     </ul></nav>
     <div class="hdr-r">
@@ -931,21 +966,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <h3>Cambridge Running Club</h3>
           <p>I race Boston’s 5Ks with the club. Between my last two races I took 1:45 off my time.</p>
           <div class="prog"><span>36:24<small>Mission Hill</small></span><svg aria-label="then"><use href="#i-ar"/></svg><span>34:39<small>Cambridge 5K</small></span></div>
-          <a class="btn" href="#vlog" data-scroll="vlog">Race days on my vlog</a>
+          <p class="note2">2 races · 2026 · Next: 13.1 miles</p>
         </div>
-        <a class="tile2 rv" style="--d:90ms" href="https://www.youtube.com/watch?v=3arVj6vFYUI" target="_blank" rel="noopener">
-          <img src="images/life/3arVj6vFYUI.jpg" alt="" loading="lazy">
-          <p class="k">On my channel</p>
-          <div class="tt"><h3>Boston Marathon vibes hit different</h3><svg class="chev" aria-hidden="true"><use href="#i-ar"/></svg></div>
-          <span class="tag"><svg aria-hidden="true"><use href="#i-yt"/></svg>Watch the vlog</span>
-        </a>
-        <div class="tile2 wide rv">
-          <video src="video/race.mp4" poster="video/race-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" data-autoplay></video>
+        <div class="tile2 goal rv" style="--d:90ms">
           <p class="k">Next up</p>
-          <h3>My first half marathon</h3>
-          <p>13.1 miles, four times my longest race so far. Same plan as my projects: build up, measure, improve.</p>
-          <div class="bar" role="img" aria-label="Longest race so far: 3.1 of 13.1 miles"><i></i></div>
-          <div class="barl"><span>Longest race: 3.1 mi</span><span>Goal: 13.1 mi</span></div>
+          <div class="tt"><h3>My first half marathon</h3></div>
+          <p class="gp">13.1 miles, four times my longest race so far. Same plan as my projects: build up, measure, improve.</p>
+          <div class="gbar" role="img" aria-label="Longest race so far: 3.1 of 13.1 miles"><i></i></div>
+          <div class="gbarl"><span>Longest race: 3.1 mi</span><span>Goal: 13.1 mi</span></div>
         </div>
       </div>
     </div>
@@ -964,6 +992,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
             <a class="pill pill-ghost-light" href="https://www.youtube.com/@32tejasvanjari87/videos" target="_blank" rel="noopener">All videos</a>
           </div>
           <p class="vhint"><i aria-hidden="true"></i>Drag the globe to spin it. Click a video to watch.</p>
+          <figure class="minivid">
+            <video src="video/race.mp4" poster="video/race-poster.jpg" muted loop playsinline preload="none" aria-label="Race-day footage I filmed while running along the Charles" data-autoplay></video>
+            <figcaption><span class="lv"><i aria-hidden="true"></i>Live</span>Race day, filmed mid-run on the Charles</figcaption>
+          </figure>
         </div>
         <div class="sphere-wrap">
           <div class="sphere" id="sphere" role="list" aria-label="Recent videos">
@@ -985,6 +1017,30 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           </div>
           <div class="vcap" aria-live="polite"><p class="t" id="vcapT">Roomies who chase waterfalls</p><p class="s" id="vcapS"><b>Latest</b> · Tejas Vlog in USA</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume" class="resume" aria-labelledby="resTitle">
+    <div class="shell">
+      <div class="rpanel">
+        <div class="rtext">
+          <p class="eyebrow rv"><span class="dot"></span>Resume</p>
+          <h2 class="h2 rv-lines" id="resTitle"><span class="ln"><span style="--d:80ms">The one-page</span></span><span class="ln"><span style="--d:180ms">version.</span></span></h2>
+          <ul class="rfacts rv" style="--d:200ms">
+            <li><span>Education</span><b>MS in Artificial Intelligence, Computer Vision · Northeastern, Dec 2027</b></li>
+            <li><span>Research</span><b>Research Assistant · MIT Sea Grant &amp; Northeastern, since Jan 2026</b></li>
+            <li><span>Teaching</span><b>Course Assistant, EECE 5639 Computer Vision · Fall 2026</b></li>
+            <li><span>Skills</span><b>Python, PyTorch, YOLO, ViT, OpenCV, LangGraph, RAG, FastAPI</b></li>
+          </ul>
+          <div class="ractions rv" style="--d:280ms">
+            <a class="pill pill-dark has-arrow" href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener">Open resume<span class="badge"><svg class="aur" aria-hidden="true"><use href="#i-aur"/></svg></span></a>
+            <a class="pill pill-outline" href="Tejas_Vanjari_Resume.pdf" download="Tejas_Vanjari_Resume.pdf">Download PDF</a>
+          </div>
+        </div>
+        <a class="rpaper rv" style="--d:150ms" href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener" aria-label="Open Tejas Vanjari’s resume (PDF)">
+          <img src="images/resume-preview.jpg" alt="" width="850" height="1100" loading="lazy">
+        </a>
       </div>
     </div>
   </section>
@@ -1602,11 +1658,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   addEventListener('resize', function () { size(); render(); });
   new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) start(); else running = false; }).observe(stage);
 
-  /* Race video in the "Next up" card: play only while visible */
-  var rv = document.querySelector('[data-autoplay]');
-  if (rv && !reduce) new IntersectionObserver(function (es) {
-    if (es[0].isIntersecting) { rv.preload = 'auto'; rv.play().catch(function () {}); } else rv.pause();
-  }).observe(rv);
+  /* Small race videos: play only while visible */
+  if (!reduce) [].forEach.call(document.querySelectorAll('[data-autoplay]'), function (rv) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { rv.preload = 'auto'; rv.play().catch(function () {}); } else rv.pause();
+    }).observe(rv);
+  });
 })();
 </script>
 <script>
