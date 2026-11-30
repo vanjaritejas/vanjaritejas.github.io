@@ -259,7 +259,26 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cbody p{margin-top:.5rem;max-width:28rem;font-size:.875rem;color:rgba(255,255,255,.75);line-height:1.5}
 .tags{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .tags span{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:.5rem 1rem;font-size:.875rem}
-@media (hover:hover){.card:hover{transform:translateY(-8px) scale(1.012)}.card:hover .cbadge{transform:rotate(45deg) scale(1.08)}.card:hover .bgimg{opacity:.78;transform:scale(1.04)}}
+@media (hover:hover){.card:not(.static):hover{transform:translateY(-8px) scale(1.012)}.card:not(.static):hover .cbadge{transform:rotate(45deg) scale(1.08)}.card:not(.static):hover .bgimg{opacity:.78;transform:scale(1.04)}}
+/* Featured card spans the full row; cards with two links use a full-card cover link plus small link chips */
+@media (min-width:768px){.cards li.feat{grid-column:1/-1}.cards li.feat .card{min-height:32rem}.cards li.feat .cbody{right:auto;max-width:36%}}
+.card .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+@media (min-width:768px){
+  .card .shot{inset:auto;right:2rem;top:50%;width:52%;height:auto;object-fit:contain;opacity:1;border-radius:1rem;transform:translateY(-46%);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .cards li.feat .card{background:radial-gradient(ellipse 70% 90% at 78% 50%,#2a1a10 0%,#0a0a0a 70%)}
+  .cards li.feat .card::after{background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,0) 30%)}
+}
+@media (min-width:768px) and (hover:hover){.card:hover .shot{transform:translateY(-48%) scale(1.02)}}
+.card>.shot{z-index:0}
+.card>a.cover{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.card>.meta.links{z-index:3;pointer-events:none;flex-wrap:wrap;gap:.75rem}
+@media (max-width:767px){.card:has(>.meta.links){min-height:34rem}}
+.clinks{display:flex;flex-wrap:wrap;gap:.5rem;pointer-events:auto}
+.clinks a{display:inline-flex;align-items:center;gap:.4rem;border-radius:9999px;padding:.55rem .95rem;font-size:.75rem;font-weight:500;letter-spacing:.025em;background:rgba(255,255,255,.14);box-shadow:0 0 0 1px rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.clinks a.primary{background:#fff;color:#0a0a0a;box-shadow:none}
+.clinks a .live{width:.45rem;height:.45rem}
+@media (hover:hover){.clinks a:hover{background:rgba(255,255,255,.26);transform:scale(1.05)}.clinks a.primary:hover{background:#f3b48a}}
+.card .cbody .pmeta{margin-top:.75rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.6)}
 
 /* Services */
 .services{background:var(--bg)}
@@ -587,22 +606,39 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         <h2 class="h2 rv-lines" id="worksTitle"><span class="ln"><span style="--d:120ms">Selected work</span></span></h2>
       </div>
       <ul class="cards">
-        <li class="rv" style="--d:0ms"><a class="card" href="https://github.com/vanjaritejas" target="_blank" rel="noopener">
+        <li class="rv feat" style="--d:0ms"><article class="card">
+          <img class="shot" src="images/camera-health.jpg" alt="The monitor scoring four dashcam scenes: night, rain on the windshield, fog and sun glare, each with a health score and the named cause" width="960" height="540" loading="lazy">
+          <a class="cover" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span class="sr-only">Open the Camera Health Monitor live demo</span></a>
+          <div class="meta links"><span>Project — 2026</span><div class="clinks"><a class="primary" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span class="live" aria-hidden="true"></span>Live demo</a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code</a></div></div>
+          <div class="cbody"><h3>Camera Health Monitor</h3><p>Knows when a camera can’t see, and why. Scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur. Try it in the browser on your own photo or dashcam clip.</p><div class="tags"><span>PyTorch</span><span>OpenCV</span><span>scikit-learn</span><span>ONNX</span><span>Streamlit</span></div></div>
+        </article></li>
+        <li class="rv" style="--d:0ms"><article class="card static">
           <img class="bgimg" src="images/herring.jpg" alt="" loading="lazy">
-          <div class="meta"><span>Research — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
-          <div class="cbody"><h3>Counting river herring</h3><p>Counting fish that swim on top of each other in crowded underwater video, with Northeastern and MIT Sea Grant.</p><div class="tags"><span>YOLO</span><span>BoT-SORT</span><span>ViT</span></div></div>
-        </a></li>
-        <li class="rv" style="--d:90ms"><a class="card" href="https://github.com/vanjaritejas" target="_blank" rel="noopener">
+          <div class="meta"><span>Research — 2026</span></div>
+          <div class="cbody"><h3>Counting river herring</h3><p>Counting fish that swim on top of each other in crowded underwater video, with Northeastern and MIT Sea Grant.</p><div class="tags"><span>YOLO</span><span>BoT-SORT</span><span>ViT</span></div><p class="pmeta">Research code is private</p></div>
+        </article></li>
+        <li class="rv" style="--d:90ms"><a class="card" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">
           <img class="bgimg" src="images/road.jpg" alt="" loading="lazy">
           <div class="meta"><span>Project — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
           <div class="cbody"><h3>Lane and object detection</h3><p>OpenCV lanes with a last-good-lane fallback, YOLO tracking and front-object alerts, tested on three road videos.</p><div class="tags"><span>OpenCV</span><span>YOLO</span><span>Python</span></div></div>
         </a></li>
-        <li class="rv" style="--d:180ms"><a class="card" href="https://github.com/vanjaritejas" target="_blank" rel="noopener">
+        <li class="rv" style="--d:0ms"><article class="card">
+          <img class="bgimg" src="images/framesong.jpg" alt="" loading="lazy">
+          <a class="cover" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span class="sr-only">Open FrameSong</span></a>
+          <div class="meta links"><span>Project — 2026</span><div class="clinks"><a class="primary" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span class="live" aria-hidden="true"></span>Live app</a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code</a></div></div>
+          <div class="cbody"><h3>FrameSong</h3><p>Turns a few photos into a short film with its own song. Claude plans the story, shots and lyrics; each photo is redrawn and animated shot by shot.</p><div class="tags"><span>Next.js</span><span>Claude API</span><span>Supabase</span><span>fal.ai</span></div></div>
+        </article></li>
+        <li class="rv" style="--d:90ms"><a class="card" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">
           <div class="meta"><span>In progress — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
           <div class="wm" aria-hidden="true"><svg><use href="#i-mark"/></svg></div>
           <div class="cbody"><h3>Visual question answering</h3><p>Does the model actually look? ViT + DistilBERT against a question-only baseline on VQA v2.</p><div class="tags"><span>ViT</span><span>DistilBERT</span><span>PyTorch</span></div></div>
         </a></li>
-        <li class="rv" style="--d:270ms"><a class="card" href="https://www.youtube.com/@32tejasvanjari87" target="_blank" rel="noopener">
+        <li class="rv" style="--d:0ms"><a class="card" href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">
+          <div class="meta"><span>In progress — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
+          <div class="wm" aria-hidden="true"><svg><use href="#i-dot"/></svg></div>
+          <div class="cbody"><h3>TripMate AI</h3><p>A multi-agent travel planner that searches flights, hotels and ground transport, checks the itinerary fits together, and books only after you approve.</p><div class="tags"><span>LangGraph</span><span>Python</span><span>Agents</span></div></div>
+        </a></li>
+        <li class="rv" style="--d:90ms"><a class="card" href="https://www.youtube.com/@32tejasvanjari87" target="_blank" rel="noopener">
           <img class="bgimg" src="images/vlog.jpg" alt="" loading="lazy">
           <div class="meta"><span>YouTube — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
           <div class="cbody"><h3>Tejas Vlog in USA</h3><p>My channel about life in Boston: food, trips, roommates and the big days. Thirty videos so far.</p><div class="tags"><span>Filming</span><span>Editing</span><span>Storytelling</span></div></div>
@@ -674,10 +710,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <div class="fcols">
       <div><div class="fbrand"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tejas Vanjari</div><p class="ftag">AI master’s student at Northeastern, building computer vision that holds up in the real world.</p></div>
       <div class="fcol"><h4>Work</h4><ul>
+        <li><a class="alink" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span>Camera Health Monitor</span></a></li>
         <li><a class="alink" href="#works" data-scroll="works"><span>Counting river herring</span></a></li>
-        <li><a class="alink" href="#works" data-scroll="works"><span>Lane detection</span></a></li>
-        <li><a class="alink" href="#works" data-scroll="works"><span>Visual question answering</span></a></li>
-        <li><a class="alink" href="#works" data-scroll="works"><span>Tejas Vlog in USA</span></a></li>
+        <li><a class="alink" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener"><span>Lane detection</span></a></li>
+        <li><a class="alink" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span>FrameSong</span></a></li>
+        <li><a class="alink" href="https://www.youtube.com/@32tejasvanjari87" target="_blank" rel="noopener"><span>Tejas Vlog in USA</span></a></li>
       </ul></div>
       <div class="fcol"><h4>Me</h4><ul>
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
