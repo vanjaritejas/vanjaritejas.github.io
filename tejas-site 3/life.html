@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Running and Vlogging · Tejas Vanjari</title>
+<meta name="description" content="Off the clock, Tejas Vanjari runs Boston road races with the Cambridge Running Club and films life in Boston for his YouTube channel, Tejas Vlog in USA.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vanjaritejas.github.io/life.html">
+<meta property="og:title" content="Running and Vlogging · Tejas Vanjari">
+<meta property="og:description" content="Boston road races with the Cambridge Running Club, and life in Boston on YouTube.">
+<meta property="og:image" content="https://vanjaritejas.github.io/images/life/crew.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vanjaritejas.github.io/life.html">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Same tokens as the home page, so both pages read as one site */
+:root{
+  --bg:#ffffff;--fg:#111111;--fg-rgb:17,17,17;--ink:#0a0a0a;--muted:#6b6964;
+  --line:#e6e5e2;--surface:#f4f3f1;--surface-2:#e9e8e5;
+  --accent:#b15f2c;--accent-from:#cf8047;--accent-to:#97501f;--accent-soft:#f3b48a;
+  --r-card:2rem;--r-card-sm:1.25rem;--r-control:.875rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0f0e;--fg:#f1f0ee;--fg-rgb:241,240,238;--ink:#1b1a19;--muted:#a3a19c;
+  --line:#2b2a28;--surface:#1a1918;--surface-2:#252422;--accent:#de8f58;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f0f0e;--fg:#f1f0ee;--fg-rgb:241,240,238;--ink:#1b1a19;--muted:#a3a19c;
+  --line:#2b2a28;--surface:#1a1918;--surface-2:#252422;--accent:#de8f58;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:5rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1rem;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img,video{display:block;max-width:100%}
+svg{width:1em;height:1em;flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.shell{max-width:76rem;margin-inline:auto;padding-inline:1rem}
+@media (min-width:640px){.shell{padding-inline:2rem}}
+
+/* Header */
+.hdr{position:absolute;inset-inline:0;top:0;z-index:20;color:#fff}
+.hdr .shell{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
+.brand svg{font-size:1.2rem;color:var(--accent-from)}
+.hnav{display:flex;align-items:center;gap:.25rem;font-size:.875rem;font-weight:500}
+.hnav a{padding:.5rem .8rem;border-radius:9999px;text-shadow:0 1px 10px rgba(0,0,0,.35);transition:background-color .25s}
+.hnav a:hover{background:rgba(255,255,255,.14)}
+.hnav .back{border:1px solid rgba(255,255,255,.35);background:rgba(10,10,10,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:.4rem;text-shadow:none}
+@media (max-width:639px){.hnav .opt{display:none}}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:78vh;min-height:78svh;display:flex;align-items:flex-end;border-radius:0 0 2rem 2rem;background:#1d2733;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,10,14,.6) 0%,rgba(6,10,14,.2) 25%,rgba(6,10,14,.55) 55%,rgba(6,10,14,.9) 100%),linear-gradient(90deg,rgba(6,10,14,.45) 0%,rgba(6,10,14,0) 70%)}
+.hero .shell>*{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.hero .pill{text-shadow:none}
+.hero .shell{width:100%;padding-top:8rem;padding-bottom:3rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:.375rem;height:.375rem;border-radius:9999px;background:var(--accent)}
+.hero .eyebrow{color:rgba(255,255,255,.85)}
+.hero .eyebrow::before{background:var(--accent-soft)}
+.h1{margin-top:1rem;max-width:15ch;font-size:clamp(2.5rem,7vw,5rem);font-weight:600;line-height:1;letter-spacing:-.03em}
+.h1 em{font-style:normal;color:var(--accent-soft)}
+.lede{margin-top:1.25rem;max-width:36rem;font-size:clamp(1rem,1.6vw,1.1875rem);color:rgba(255,255,255,.85)}
+.jump{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* Buttons */
+.pill{display:inline-flex;align-items:center;gap:.6rem;border-radius:9999px;font-size:.9375rem;font-weight:500;padding:.8rem 1.4rem;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s}
+.pill:hover{transform:scale(1.04)}
+.pill-light{background:#fff;color:#111}
+.pill-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+.pill-ghost:hover{background:rgba(255,255,255,.12)}
+.pill-dark{background:#0a0a0a;color:#fff}
+:root[data-theme="dark"] .pill-dark{background:#fff;color:#111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill-dark{background:#fff;color:#111}}
+.pill-yt{background:#e62117;color:#fff}
+.pill-yt:hover{background:#c91a11}
+.pill-outline{border:1px solid var(--line);color:var(--fg)}
+.pill-outline:hover{background:var(--surface)}
+
+/* Sections */
+section.block{padding-block:5rem}
+@media (min-width:1024px){section.block{padding-block:7rem}}
+.head{display:grid;gap:1.25rem;margin-bottom:3rem}
+@media (min-width:900px){.head{grid-template-columns:1fr 1fr;align-items:end;gap:3rem}}
+.h2{margin-top:.75rem;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:600;line-height:1.05;letter-spacing:-.025em}
+.intro{font-size:1.0625rem;color:var(--muted);max-width:34rem}
+.intro strong{color:var(--fg);font-weight:600}
+
+/* Running */
+.club{display:inline-flex;align-items:center;gap:.75rem;margin-top:1.5rem;padding:.5rem 1rem .5rem .5rem;border-radius:9999px;background:var(--surface);font-size:.875rem}
+.club b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:9999px;background:var(--accent);color:#fff;font-size:.6875rem;letter-spacing:.04em}
+.club span{display:flex;flex-direction:column;line-height:1.25}
+.club small{color:var(--muted);font-size:.75rem}
+.races{display:grid;gap:1.25rem}
+@media (min-width:768px){.races{grid-template-columns:1fr 1fr}}
+.race{position:relative;border-radius:var(--r-card);background:var(--surface);padding:1.75rem;display:flex;flex-direction:column;gap:1rem}
+@media (min-width:640px){.race{padding:2.25rem}}
+.race.pr{background:linear-gradient(135deg,var(--accent-from),var(--accent-to));color:#fff}
+.race .when{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.race.pr .when{color:rgba(255,255,255,.8)}
+.race h3{font-size:1.375rem;font-weight:600;letter-spacing:-.01em}
+.time{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .9rem}
+.time strong{font-size:clamp(3rem,7vw,4.25rem);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.time span{font-size:.9375rem;color:var(--muted)}
+.race.pr .time span{color:rgba(255,255,255,.85)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.75rem;margin-top:auto;padding-top:1.25rem;border-top:1px solid var(--line)}
+.race.pr .stats{border-color:rgba(255,255,255,.25)}
+.stats dt{font-size:.75rem;color:var(--muted)}
+.race.pr .stats dt{color:rgba(255,255,255,.75)}
+.stats dd{font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.badge{position:absolute;top:1.5rem;right:1.5rem;display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:9999px;background:rgba(255,255,255,.2);font-size:.75rem;font-weight:600}
+.note{font-size:.75rem;opacity:.75}
+.crew{margin-top:1.25rem;display:grid;gap:1.25rem}
+@media (min-width:900px){.crew{grid-template-columns:1.6fr 1fr}}
+.crew figure{position:relative;overflow:hidden;border-radius:var(--r-card)}
+.crew figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.crew figcaption{position:absolute;left:1rem;bottom:1rem;right:1rem;width:fit-content;padding:.5rem .9rem;border-radius:9999px;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.8125rem}
+.next{border-radius:var(--r-card);background:var(--ink);color:#fff;padding:2rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+:root[data-theme="dark"] .next{background:var(--surface-2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .next{background:var(--surface-2)}}
+.next .k{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-soft)}
+.next h3{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.25rem);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.next p{margin-top:.75rem;color:rgba(255,255,255,.75);font-size:.9375rem}
+.next .bar{height:.375rem;border-radius:9999px;background:rgba(255,255,255,.15);overflow:hidden}
+.next .bar i{display:block;height:100%;width:23.7%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-from),var(--accent-soft))}
+.next .barlbl{display:flex;justify-content:space-between;margin-top:.6rem;font-size:.75rem;color:rgba(255,255,255,.65)}
+
+/* Vlog */
+.vlog{background:var(--surface);border-radius:2rem}
+.chan{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.5rem}
+.chan dl{display:flex;gap:1.75rem}
+.chan dt{font-size:.75rem;color:var(--muted)}
+.chan dd{font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
+.videos{display:grid;gap:1.25rem}
+@media (min-width:640px){.videos{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.videos{grid-template-columns:repeat(3,1fr)}}
+.videos li.big{grid-column:1/-1}
+@media (min-width:1024px){.videos li.big{grid-column:span 2;grid-row:span 2}}
+.vid{display:flex;flex-direction:column;gap:.85rem;height:100%}
+.thumb{position:relative;overflow:hidden;border-radius:var(--r-card-sm);background:#111;aspect-ratio:16/9}
+.big .thumb{flex:1;min-height:0}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(0,0,0,.25);transition:opacity .3s}
+.thumb .play span{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:9999px;background:#fff;color:#111;font-size:1.1rem;padding-left:.2rem}
+.vid:hover .thumb img,.vid:focus-visible .thumb img{transform:scale(1.04)}
+.vid:hover .play,.vid:focus-visible .play{opacity:1}
+.vid h3{font-size:1rem;font-weight:500;line-height:1.35;letter-spacing:-.005em}
+.big .vid h3{font-size:1.25rem}
+.vid .tag{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.more{margin-top:2.5rem;display:flex;justify-content:center}
+
+/* Closing */
+.close{padding-block:5rem 3rem}
+.close .card{border-radius:var(--r-card);border:1px solid var(--line);padding:2.5rem 1.75rem;display:grid;gap:1.5rem;align-items:center}
+@media (min-width:900px){.close .card{grid-template-columns:1fr auto;padding:3rem}}
+.close h2{font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;max-width:28ch}
+.close p{margin-top:.5rem;color:var(--muted)}
+.close .acts{display:flex;flex-wrap:wrap;gap:.75rem}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:2.5rem;font-size:.8125rem;color:var(--muted)}
+
+/* Gentle reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+</style>
+</head>
+<body class="no-js">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-aur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="shell">
+    <a class="brand" href="./"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tejas Vanjari</a>
+    <nav class="hnav" aria-label="Page">
+      <a class="opt" href="#running">Running</a>
+      <a class="opt" href="#vlog">Vlog</a>
+      <a class="back" href="./"><svg aria-hidden="true"><use href="#i-back"/></svg>Back to work</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="pageTitle">
+    <video src="video/race.mp4" poster="video/race-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+    <div class="shell">
+      <p class="eyebrow">Off the clock</p>
+      <h1 class="h1" id="pageTitle">Road races and <em>Boston stories</em></h1>
+      <p class="lede">When I’m not training models, I’m training for races with the Cambridge Running Club, or filming life in Boston for my YouTube channel.</p>
+      <div class="jump">
+        <a class="pill pill-light" href="#running">Running</a>
+        <a class="pill pill-ghost" href="#vlog">Vlog</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="running" aria-labelledby="runTitle">
+    <div class="shell">
+      <div class="head rv">
+        <div>
+          <p class="eyebrow">Running</p>
+          <h2 class="h2" id="runTitle">Getting faster, one 5K at a time.</h2>
+        </div>
+        <div>
+          <p class="intro">I race Boston’s 5Ks with the Cambridge Running Club. Between my last two races I cut <strong>1:45</strong> off my time, and the next goal is my first half marathon.</p>
+          <p class="club"><b aria-hidden="true">CRC</b><span>Member<small>Cambridge Running Club</small></span></p>
+        </div>
+      </div>
+
+      <div class="races">
+        <article class="race pr rv" aria-labelledby="r1">
+          <span class="badge"><svg aria-hidden="true"><use href="#i-up"/></svg>Personal best</span>
+          <p class="when">Latest race · 2026</p>
+          <h3 id="r1">Cambridgeside Cambridge 5K</h3>
+          <p class="time"><strong>34:39</strong><span>11:09 per mile · 1:45 faster</span></p>
+          <dl class="stats">
+            <div><dt>Overall</dt><dd>1,292 of 1,866</dd></div>
+            <div><dt>Men</dt><dd>639 of 791</dd></div>
+            <div><dt>Men 19–29</dt><dd>278 of 328</dd></div>
+          </dl>
+          <p class="note">Preliminary results from the race app.</p>
+        </article>
+        <article class="race rv" aria-labelledby="r2">
+          <p class="when">September 26, 2026</p>
+          <h3 id="r2">Mission Hill Road Race</h3>
+          <p class="time"><strong>36:24</strong><span>5K · 11:43 per mile</span></p>
+          <dl class="stats">
+            <div><dt>Overall place</dt><dd>145th</dd></div>
+            <div><dt>Bib</dt><dd>320</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="crew">
+        <figure class="rv">
+          <img src="images/life/crew.jpg" alt="Tejas and friends with medals and race bibs beside the canal after the Cambridge 5K, several of them in costume" width="1280" height="720" loading="lazy">
+          <figcaption>Race-day crew after the Cambridge 5K. I’m front row, center.</figcaption>
+        </figure>
+        <div class="next rv">
+          <div>
+            <p class="k">Next up</p>
+            <h3>My first half marathon</h3>
+            <p>13.1 miles, four times my longest race so far.</p>
+          </div>
+          <div>
+            <div class="bar" role="img" aria-label="Longest race so far: 3.1 of 13.1 miles"><i></i></div>
+            <div class="barlbl"><span>Longest race: 3.1 mi</span><span>Goal: 13.1 mi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vlog" id="vlog" aria-labelledby="vlogTitle">
+    <div class="shell">
+      <div class="head rv">
+        <div>
+          <p class="eyebrow">Vlogging</p>
+          <h2 class="h2" id="vlogTitle">Tejas Vlog in USA</h2>
+        </div>
+        <div>
+          <p class="intro">My YouTube channel about student life in Boston: food, day trips, roommates and the big days. Filmed and edited by me.</p>
+          <div class="chan">
+            <dl><div><dt>Videos</dt><dd>30</dd></div></dl>
+            <a class="pill pill-yt" href="https://www.youtube.com/@32tejasvanjari87?sub_confirmation=1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>Subscribe</a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="videos">
+        <li class="big rv"><a class="vid" href="https://www.youtube.com/watch?v=OOtmpMhnEBE" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/OOtmpMhnEBE.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Latest</p><h3>Roomies who chase waterfalls</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=xNrVWBN-41Y" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/xNrVWBN-41Y.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Food</p><h3>Indian food near Harvard?!</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=3arVj6vFYUI" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/3arVj6vFYUI.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Running</p><h3>Boston Marathon vibes hit different</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=HQcPKCoxMIc" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/HQcPKCoxMIc.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Boston</p><h3>Boston’s 4th of July: America’s 250th</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=bcfP0Vn3Pho" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/bcfP0Vn3Pho.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Travel</p><h3>Boston’s hidden island: Deer Island</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=jIpfl8WVPzg" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/jIpfl8WVPzg.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Day trip</p><h3>Our first time at Six Flags New England</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=xHpjXcST1Bo" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/xHpjXcST1Bo.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Travel</p><h3>Newport, Rhode Island</h3></div>
+        </a></li>
+        <li class="rv"><a class="vid" href="https://www.youtube.com/watch?v=ollJT2B7jE8" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/life/ollJT2B7jE8.jpg" alt="" loading="lazy"><span class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span></div>
+          <div><p class="tag">Boston</p><h3>Boston from the top</h3></div>
+        </a></li>
+      </ul>
+      <div class="more"><a class="pill pill-outline" href="https://www.youtube.com/@32tejasvanjari87/videos" target="_blank" rel="noopener">See all 30 videos<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="closeTitle">
+    <div class="shell">
+      <div class="card rv">
+        <div>
+          <h2 id="closeTitle">The same habits carry into my work: show up, measure, get a little better each time.</h2>
+          <p>See what I build in computer vision, or say hello.</p>
+        </div>
+        <div class="acts">
+          <a class="pill pill-dark" href="./#works">See my work</a>
+          <a class="pill pill-outline" href="mailto:Vanjari.t@northeastern.edu">Email me</a>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 Tejas Vanjari. Race footage and photos are my own.</span><span><a href="https://www.linkedin.com/in/tejas-vanjari-p/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/vanjaritejas" target="_blank" rel="noopener">GitHub</a> · <a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  document.body.classList.remove('no-js');
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function (e) { e.classList.add('in'); }); return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
