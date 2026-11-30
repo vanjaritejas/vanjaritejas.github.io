@@ -439,6 +439,25 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     mask-image:linear-gradient(90deg,rgba(0,0,0,.55) 0%,#000 38%,#000 72%,rgba(0,0,0,.25) 100%)}
   .hero-media{z-index:1}
 }
+
+/* Laptops: one large rounded video frame where you drew it, up to 1180 x 680, right-aligned with the content.
+   Capped at that size so the 2160-pixel video is shown close to its real size on Retina screens and stays sharp. */
+@media (min-width:1024px) and (orientation:landscape){
+  .hero{--fh:min(calc(100vh - 11rem),680px);--fr:max(2rem,calc((100vw - 88rem) / 2 + 2rem));--fl:max(1rem,calc((100vw - 88rem) / 2 - 4rem));--fw:min(calc(100vw - var(--fr) - var(--fl)),1180px)}
+  .hero-media{left:auto;right:var(--fr);width:var(--fw);max-width:none;height:var(--fh)}
+  .hero-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+    linear-gradient(90deg,rgba(6,10,14,.82) 0%,rgba(6,10,14,.7) 34%,rgba(6,10,14,.4) 58%,rgba(6,10,14,.1) 78%,rgba(6,10,14,0) 90%),
+    linear-gradient(0deg,rgba(6,10,14,.7) 0%,rgba(6,10,14,.28) 40%,rgba(6,10,14,0) 62%)}
+  .hero-inner{align-items:flex-end;min-height:calc(var(--fh) + 10rem);padding-right:2rem;padding-bottom:6.5rem}
+  .hero-text{box-sizing:content-box;max-width:36rem;padding-left:calc(100vw - var(--fr) - var(--fw) - max(0rem,(100vw - 88rem) / 2) - 2rem + 2.75rem)}
+  .hero .h1{text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  .hero-tools{right:calc(var(--fr) - max(0rem,(100vw - 88rem) / 2))}
+}
+@media (min-width:1024px) and (max-width:1279px) and (orientation:landscape){
+  .hero-media::after{background:
+    linear-gradient(90deg,rgba(6,10,14,.86) 0%,rgba(6,10,14,.76) 38%,rgba(6,10,14,.5) 62%,rgba(6,10,14,.15) 82%,rgba(6,10,14,0) 92%),
+    linear-gradient(0deg,rgba(6,10,14,.72) 0%,rgba(6,10,14,.3) 42%,rgba(6,10,14,0) 64%)}
+}
 </style>
 </head>
 <body>
@@ -494,7 +513,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <script>
         (function () {
           var v = document.getElementById('heroVideo');
-          var tall = innerWidth / innerHeight < 0.9 || innerWidth >= 1024;
+          var tall = innerWidth / innerHeight < 0.9;
           v.poster = tall ? 'video/poster-tall.jpg' : 'video/poster-wide.jpg';
           v.dataset.shape = tall ? 'tall' : 'wide';
         })();
@@ -718,7 +737,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 (function () {
   var c = navigator.connection || {};
   var light = c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '');
-  window.__WIDE__ = 'video/hero-wide-1080.mp4'; // only small screens held sideways use the wide video now
+  window.__WIDE__ = (light || innerWidth < 1024) ? 'video/hero-wide-1080.mp4' : 'video/hero-wide-2160.mp4';
   window.__TALL__ = 'video/hero-tall-1080.mp4';
 })();
 </script>
@@ -816,7 +835,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   const POSTER = { wide: 'video/poster-wide.jpg', tall: 'video/poster-tall.jpg' };
   const heroVideo = document.getElementById('heroVideo');
   function pickVideo() {
-    const shape = (innerWidth / innerHeight < 0.9 || innerWidth >= 1024) ? 'tall' : 'wide';
+    const shape = innerWidth / innerHeight < 0.9 ? 'tall' : 'wide';
     if (heroVideo.dataset.loaded === shape) return;
     const ratio = heroVideo.duration ? heroVideo.currentTime / heroVideo.duration : 0;
     const wasPaused = heroVideo.dataset.loaded && heroVideo.paused;
