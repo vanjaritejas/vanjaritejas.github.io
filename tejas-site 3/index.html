@@ -396,6 +396,40 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .built .lbl{font-size:.875rem;color:rgba(var(--fg-rgb),.66)}
 .built ul{display:flex;flex-wrap:wrap;gap:.5rem}
 .built li{border:1px solid var(--line);border-radius:9999px;padding:.4rem .875rem;font-size:.8125rem;color:rgba(var(--fg-rgb),.8)}
+
+/* Volunteering */
+.volunteer{background:var(--bg)}
+.volunteer .shell{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center;padding-top:1rem;padding-bottom:5rem}
+@media (min-width:1024px){.volunteer .shell{grid-template-columns:7fr 5fr;gap:4rem;padding-bottom:7rem}}
+.vphoto{margin:0;--ty:32px}
+.vphoto img{width:100%;height:auto;border-radius:var(--r-card);box-shadow:0 0 0 1px var(--line)}
+.vphoto figcaption{margin-top:.875rem;font-size:.8125rem;color:rgba(var(--fg-rgb),.66)}
+.vtext{display:flex;flex-direction:column;gap:1.5rem}
+.vtext .h2{margin-top:.25rem}
+.vtext .h2 .br{color:var(--accent)}
+.vtext p.lead{font-size:1.0625rem;line-height:1.6;color:rgba(var(--fg-rgb),.8);max-width:36rem}
+.vfacts{border-top:1px solid var(--line)}
+.vfacts div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.875rem 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.vfacts dt{color:rgba(var(--fg-rgb),.62)}
+.vfacts dd{color:var(--fg)}
+
+/* Laptops and desktops: the vertical video (the one that looks sharp on phones) plays in a tall frame beside the text.
+   Phones and tablets held upright are not affected by anything in this block. */
+@media (min-width:1024px) and (orientation:landscape){
+  .hero{--fh:min(calc(100vh - 11rem),860px);--fw:calc(var(--fh) * 9 / 16);background:radial-gradient(55% 60% at 22% 55%,rgba(207,128,71,.12),rgba(207,128,71,0) 70%),#0b0d10}
+  .hero-media{inset:auto;top:6.5rem;right:max(2rem,calc((100vw - 88rem) / 2 + 2rem));width:var(--fw);height:var(--fh);border-radius:1.75rem;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+  .hero-shade{display:none}
+  .hero-inner{align-items:center;min-height:max(100vh,calc(var(--fh) + 10rem));padding-top:6.5rem;padding-bottom:3rem;padding-right:calc(var(--fw) + 5rem)}
+  .hero-text{max-width:36rem}
+  .hero .h1{font-size:3.75rem;text-shadow:none}
+  .hero-tools{position:absolute;right:2rem;top:calc(6.5rem + var(--fh) + .875rem)}
+  .hero-tools .hint,.hero-tools .vbtn{background:rgba(255,255,255,.08)}
+}
+
+.vmore{border-radius:var(--r-card-sm);background:var(--surface);padding:1.25rem 1.375rem;--ty:16px}
+.vmore .k{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:rgba(var(--fg-rgb),.62)}
+.vmore h3{margin-top:.375rem;font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
+.vmore p:last-child{margin-top:.5rem;font-size:.9rem;line-height:1.55;color:rgba(var(--fg-rgb),.75)}
 </style>
 </head>
 <body>
@@ -451,7 +485,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <script>
         (function () {
           var v = document.getElementById('heroVideo');
-          var tall = innerWidth / innerHeight < 0.9;
+          var tall = innerWidth / innerHeight < 0.9 || innerWidth >= 1024;
           v.poster = tall ? 'video/poster-tall.jpg' : 'video/poster-wide.jpg';
           v.dataset.shape = tall ? 'tall' : 'wide';
         })();
@@ -561,6 +595,31 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div>
   </section>
 
+  <section id="community" class="volunteer" aria-labelledby="volTitle">
+    <div class="shell">
+      <figure class="vphoto rv">
+        <img src="images/aixed-team.jpg" alt="The AIxEd volunteer team standing together in front of the AIxEd 2026 [Connect] backdrop at Northeastern University" width="1800" height="1199" loading="lazy">
+        <figcaption>With the AIxEd team at [Connect] 2026, Northeastern University.</figcaption>
+      </figure>
+      <div class="vtext">
+        <p class="eyebrow rv"><span class="dot"></span>Community · Volunteering</p>
+        <h2 class="h2 rv-lines" id="volTitle"><span class="ln"><span style="--d:80ms">AIxEd <span class="br">[Connect]</span> 2026</span></span></h2>
+        <p class="lead rv" style="--d:160ms">I volunteered with the AIxEd team to help run their two-day conference at Northeastern, where educators, EdTech founders and researchers met to work out how AI should be used in classrooms and in hiring.</p>
+        <dl class="vfacts rv" style="--d:240ms">
+          <div><dt>Role</dt><dd>Event volunteer, AIxEd team</dd></div>
+          <div><dt>When</dt><dd>May 8–9, 2026</dd></div>
+          <div><dt>Where</dt><dd>ISEC, Northeastern University, Boston</dd></div>
+          <div><dt>Topics</dt><dd>AI in teaching, automated grading, interview prep, and hiring and building teams in the age of AI</dd></div>
+        </dl>
+        <div class="vmore rv" style="--d:320ms">
+          <p class="k">Also attended · 2026</p>
+          <h3>34th Annual Technology Conference, Harvard Business School</h3>
+          <p>Heard Marc Raibert (founder, Boston Dynamics) and Soumith Chintala (co-founder, Thinking Machines Lab) on taking AI out of the lab and into the physical world. The edge AI panel’s point, that end-to-end systems from data to deployment matter more than hype, is how I approach my own projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="stats" aria-labelledby="statsTitle">
     <div class="shell">
       <div class="panel rv">
@@ -594,6 +653,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <div class="fcol"><h4>Me</h4><ul>
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
         <li><a class="alink" href="#services" data-scroll="services"><span>What I do</span></a></li>
+        <li><a class="alink" href="#community" data-scroll="community"><span>Community</span></a></li>
         <li><a class="alink" href="mailto:Vanjari.t@northeastern.edu"><span>Vanjari.t@northeastern.edu</span></a></li>
       </ul></div>
       <div class="fcol"><h4>Social</h4><ul>
@@ -648,7 +708,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 (function () {
   var c = navigator.connection || {};
   var light = c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '');
-  window.__WIDE__ = light ? 'video/hero-wide-1080.mp4' : 'video/hero-wide-2160.mp4';
+  window.__WIDE__ = 'video/hero-wide-1080.mp4'; // only small screens held sideways use the wide video now
   window.__TALL__ = 'video/hero-tall-1080.mp4';
 })();
 </script>
@@ -746,7 +806,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   const POSTER = { wide: 'video/poster-wide.jpg', tall: 'video/poster-tall.jpg' };
   const heroVideo = document.getElementById('heroVideo');
   function pickVideo() {
-    const shape = innerWidth / innerHeight < 0.9 ? 'tall' : 'wide';
+    const shape = (innerWidth / innerHeight < 0.9 || innerWidth >= 1024) ? 'tall' : 'wide';
     if (heroVideo.dataset.loaded === shape) return;
     const ratio = heroVideo.duration ? heroVideo.currentTime / heroVideo.duration : 0;
     const wasPaused = heroVideo.dataset.loaded && heroVideo.paused;
