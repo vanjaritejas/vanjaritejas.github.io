@@ -562,6 +562,92 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .vcap .t{font-size:1rem;font-weight:500;line-height:1.35;color:#fff}
 .vcap .s{margin-top:.25rem;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .vcap .s b{color:#f3b48a;font-weight:500}
+
+/* ===== Selected work: sliding carousel (focused cards, faded neighbours, arrows) ===== */
+.works .h2{margin-bottom:2.5rem}
+.wcar{position:relative;--pad:max(1.25rem,calc((100vw - 88rem) / 2 + 2rem));--gap:1.5rem;--cw:calc(100vw - var(--pad) * 2 - 2.5rem)}
+@media (min-width:640px){.wcar{--cw:calc((100vw - var(--pad) * 2) * .72)}}
+@media (min-width:1024px){.wcar{--cw:calc((min(100vw,88rem) - 4rem - var(--gap)) / 2)}}
+.wtrack{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 2.5rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.wtrack::-webkit-scrollbar{display:none}
+.wcard{flex:0 0 var(--cw);scroll-snap-align:start;display:flex;flex-direction:column;transition:opacity .5s ease}
+.wcard.dim{opacity:.38}
+.wimg{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:var(--r-card-sm) var(--r-card-sm) 0 0;background:#0a0a0a}
+.wimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.wimg img.fit-r{object-position:100% 50%}
+@media (hover:hover){.wcard:not(.dim) .wimg:hover img{transform:scale(1.04)}}
+.wimg .chip{position:absolute;left:1rem;top:1rem;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:9999px;background:rgba(10,10,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.6875rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.wimg .chip .live{width:.45rem;height:.45rem}
+.wbody{position:relative;margin:-2rem 1.25rem 0;flex:1;display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.5rem 1.4rem;border-radius:var(--r-card-sm);background:var(--bg);box-shadow:0 24px 48px -24px rgba(0,0,0,.28),0 0 0 1px var(--line)}
+@media (min-width:640px){.wbody{margin-inline:1.75rem;padding:1.75rem 2rem 1.6rem}}
+.wbody .k{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg-rgb),.58)}
+.wbody h3{font-size:1.5rem;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+@media (min-width:640px){.wbody h3{font-size:1.75rem}}
+.wbody p.d{font-size:.9375rem;line-height:1.6;color:rgba(var(--fg-rgb),.75)}
+.wtags{display:flex;flex-wrap:wrap;gap:.4rem}
+.wtags span{border:1px solid var(--line);border-radius:9999px;padding:.3rem .7rem;font-size:.75rem;color:rgba(var(--fg-rgb),.75)}
+.wlinks{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:auto;padding-top:.5rem}
+.wlinks a,.wlinks span{display:inline-flex;align-items:center;gap:.3rem;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.wlinks a{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.wlinks a svg{font-size:.85rem;transition:transform .3s}
+@media (hover:hover){.wlinks a:hover svg{transform:translateX(3px)}}
+.wlinks span{color:rgba(var(--fg-rgb),.5);font-weight:500}
+.warr{position:absolute;top:calc(var(--cw) * .3125);z-index:5;width:3.25rem;height:3.25rem;display:grid;place-items:center;border-radius:9999px;background:var(--bg);color:var(--fg);box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px var(--line);font-size:1.1rem;transform:translateY(-50%);transition:opacity .3s,transform .3s}
+.warr.prev{left:calc(var(--pad) - 1.625rem)}
+.warr.next{right:calc(var(--pad) - 1.625rem)}
+.warr.prev svg{transform:scaleX(-1)}
+.warr:disabled{opacity:0;pointer-events:none}
+@media (hover:hover){.warr:hover{transform:translateY(-50%) scale(1.08)}}
+@media (max-width:639px){.warr{display:none}}
+.wfoot{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:-.5rem}
+.wdots{display:flex;gap:.35rem}
+.wdots button{height:.3rem;width:.5rem;border-radius:9999px;background:rgba(var(--fg-rgb),.2);transition:all .3s}
+.wdots button.on{width:1.5rem;background:var(--accent)}
+.wcount{font-size:.75rem;font-weight:500;letter-spacing:.06em;color:rgba(var(--fg-rgb),.55);font-variant-numeric:tabular-nums}
+.art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 70% 80% at 30% 20%,#2b3a4a 0%,#0d131a 70%)}
+.art svg{width:78%;height:auto}
+
+/* ===== Running: photo card grid ===== */
+.bento{display:grid;gap:1.25rem}
+@media (min-width:768px){.bento{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.bento{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(15rem,auto)}}
+.tile2{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-card-sm);min-height:19rem;background:#111;color:#fff;display:flex;flex-direction:column;padding:1.75rem}
+.tile2>img,.tile2>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tile2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,8,.72) 0%,rgba(8,8,8,.25) 40%,rgba(8,8,8,0) 60%,rgba(8,8,8,.55) 100%)}
+@media (hover:hover){a.tile2:hover>img{transform:scale(1.04)}}
+.tile2.tall{min-height:27rem}
+.tile2.tall::after{background:linear-gradient(180deg,rgba(8,8,8,.72) 0%,rgba(8,8,8,.2) 38%,rgba(8,8,8,.1) 55%,rgba(8,8,8,.8) 100%)}
+@media (min-width:1024px){.tile2.tall{grid-row:span 2}}
+.tile2 .k{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.tile2 .tt{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-top:.6rem}
+.tile2 h3{font-size:1.625rem;font-weight:600;line-height:1.15;letter-spacing:-.015em;max-width:16ch}
+.tile2 .chev{font-size:1.1rem;margin-top:.35rem;flex:none;transition:transform .3s}
+@media (hover:hover){a.tile2:hover .chev{transform:translateX(4px)}}
+.tile2 .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;padding:.35rem .7rem;border-radius:.4rem;background:#e8743b;color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.tile2 .tag svg{font-size:.85rem}
+.tile2 .tfoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding-top:1.5rem;font-size:.8125rem;color:rgba(255,255,255,.85)}
+.tile2 .tfoot b{display:block;font-size:1rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.tile2.light{background:var(--surface);color:var(--fg);align-items:center;justify-content:center;text-align:center;gap:1.25rem;padding:2.5rem 2rem}
+.tile2.light::after{display:none}
+.tile2.light .badge{display:grid;place-items:center;width:5.5rem;height:5.5rem;border-radius:1.25rem;background:linear-gradient(135deg,var(--accent-from),var(--accent-to));color:#fff;font-size:1.25rem;font-weight:700;letter-spacing:.04em;box-shadow:0 18px 40px -16px rgba(151,80,31,.6)}
+.tile2.light h3{font-size:2rem;max-width:14ch;margin-inline:auto}
+.tile2.light p{max-width:24rem;font-size:.9375rem;line-height:1.6;color:rgba(var(--fg-rgb),.72)}
+.tile2.light .prog{display:flex;align-items:center;gap:.75rem;font-size:1.75rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile2.light .prog small{display:block;font-size:.6875rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg-rgb),.55)}
+.tile2.light .prog svg{font-size:1.25rem;color:var(--accent)}
+.tile2.light .btn{margin-top:.5rem;width:100%;max-width:20rem;padding:.85rem 1.25rem;border-radius:9999px;border:1px solid rgba(var(--fg-rgb),.5);font-size:.9375rem;font-weight:500}
+@media (hover:hover){.tile2.light .btn:hover{background:var(--fg);color:var(--bg)}}
+.tile2.wide{justify-content:center;min-height:22rem;padding:2rem 1.75rem}
+@media (min-width:768px){.tile2.wide{grid-column:1/-1;min-height:26rem;padding:3rem}}
+.tile2.wide::after{background:linear-gradient(90deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,.45) 45%,rgba(8,8,8,.1) 100%)}
+.tile2.wide h3{font-size:2.25rem;max-width:18ch}
+@media (min-width:768px){.tile2.wide h3{font-size:2.75rem}}
+.tile2.wide p{margin-top:.75rem;max-width:28rem;font-size:.9375rem;color:rgba(255,255,255,.85)}
+.tile2.wide .bar{margin-top:1.5rem;max-width:26rem;height:.375rem;border-radius:9999px;background:rgba(255,255,255,.22);overflow:hidden}
+.tile2.wide .bar i{display:block;height:100%;width:23.7%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-from),#f3b48a)}
+.tile2.wide .barl{display:flex;justify-content:space-between;max-width:26rem;margin-top:.5rem;font-size:.75rem;color:rgba(255,255,255,.75)}
+.tile2.wide .cta{align-self:flex-start;margin-top:1.75rem;padding:.75rem 1.4rem;border-radius:9999px;background:#fff;color:#111;font-size:.9375rem;font-weight:500;transition:transform .3s}
+@media (hover:hover){.tile2.wide .cta:hover{transform:scale(1.04)}}
 </style>
 </head>
 <body>
@@ -577,6 +663,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
 </svg>
 
@@ -693,45 +780,73 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         <p class="eyebrow boxed rv"><span class="dot"></span>Portfolio</p>
         <h2 class="h2 rv-lines" id="worksTitle"><span class="ln"><span style="--d:120ms">Selected work</span></span></h2>
       </div>
-      <ul class="cards">
-        <li class="rv feat" style="--d:0ms"><article class="card">
-          <img class="shot" src="images/camera-health.jpg" alt="The monitor scoring four dashcam scenes: night, rain on the windshield, fog and sun glare, each with a health score and the named cause" width="960" height="540" loading="lazy">
-          <a class="cover" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span class="sr-only">Open the Camera Health Monitor live demo</span></a>
-          <div class="meta links"><span>Project — 2026</span><div class="clinks"><a class="primary" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span class="live" aria-hidden="true"></span>Live demo</a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code</a></div></div>
-          <div class="cbody"><h3>Camera Health Monitor</h3><p>Knows when a camera can’t see, and why. Scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur. Try it in the browser on your own photo or dashcam clip.</p><div class="tags"><span>PyTorch</span><span>OpenCV</span><span>scikit-learn</span><span>ONNX</span><span>Streamlit</span></div></div>
-        </article></li>
-        <li class="rv" style="--d:0ms"><article class="card static">
-          <img class="bgimg" src="images/herring.jpg" alt="" loading="lazy">
-          <div class="meta"><span>Research — 2026</span></div>
-          <div class="cbody"><h3>Counting river herring</h3><p>Counting fish that swim on top of each other in crowded underwater video, with Northeastern and MIT Sea Grant.</p><div class="tags"><span>YOLO</span><span>BoT-SORT</span><span>ViT</span></div><p class="pmeta">Research code is private</p></div>
-        </article></li>
-        <li class="rv" style="--d:90ms"><a class="card" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">
-          <img class="bgimg" src="images/road.jpg" alt="" loading="lazy">
-          <div class="meta"><span>Project — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
-          <div class="cbody"><h3>Lane and object detection</h3><p>OpenCV lanes with a last-good-lane fallback, YOLO tracking and front-object alerts, tested on three road videos.</p><div class="tags"><span>OpenCV</span><span>YOLO</span><span>Python</span></div></div>
-        </a></li>
-        <li class="rv" style="--d:0ms"><article class="card">
-          <img class="bgimg" src="images/framesong.jpg" alt="" loading="lazy">
-          <a class="cover" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span class="sr-only">Open FrameSong</span></a>
-          <div class="meta links"><span>Project — 2026</span><div class="clinks"><a class="primary" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span class="live" aria-hidden="true"></span>Live app</a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code</a></div></div>
-          <div class="cbody"><h3>FrameSong</h3><p>Turns a few photos into a short film with its own song. Claude plans the story, shots and lyrics; each photo is redrawn and animated shot by shot.</p><div class="tags"><span>Next.js</span><span>Claude API</span><span>Supabase</span><span>fal.ai</span></div></div>
-        </article></li>
-        <li class="rv" style="--d:90ms"><a class="card" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">
-          <div class="meta"><span>In progress — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
-          <div class="wm" aria-hidden="true"><svg><use href="#i-mark"/></svg></div>
-          <div class="cbody"><h3>Visual question answering</h3><p>Does the model actually look? ViT + DistilBERT against a question-only baseline on VQA v2.</p><div class="tags"><span>ViT</span><span>DistilBERT</span><span>PyTorch</span></div></div>
-        </a></li>
-        <li class="rv" style="--d:0ms"><a class="card" href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">
-          <div class="meta"><span>In progress — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
-          <div class="wm" aria-hidden="true"><svg><use href="#i-dot"/></svg></div>
-          <div class="cbody"><h3>TripMate AI</h3><p>A multi-agent travel planner that searches flights, hotels and ground transport, checks the itinerary fits together, and books only after you approve.</p><div class="tags"><span>LangGraph</span><span>Python</span><span>Agents</span></div></div>
-        </a></li>
-        <li class="rv" style="--d:90ms"><a class="card" href="#vlog" data-scroll="vlog">
-          <img class="bgimg" src="images/vlog.jpg" alt="" loading="lazy">
-          <div class="meta"><span>YouTube — 2026</span><span class="cbadge" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></div>
-          <div class="cbody"><h3>Tejas Vlog in USA</h3><p>My channel about life in Boston: food, trips, roommates and the big days. Thirty videos so far.</p><div class="tags"><span>Filming</span><span>Editing</span><span>Storytelling</span></div></div>
-        </a></li>
+    </div>
+    <div class="wcar rv" id="wcar">
+      <button class="warr prev" type="button" aria-label="Previous project" data-dir="-1"><svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+      <button class="warr next" type="button" aria-label="Next project" data-dir="1"><svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+      <ul class="wtrack" id="wtrack" aria-label="Projects">
+        <li class="wcard">
+          <a class="wimg" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/camera-health.jpg" alt="" width="960" height="540" loading="lazy"><span class="chip"><span class="live"></span>Live demo</span></a>
+          <div class="wbody">
+            <p class="k">Project · 2026</p>
+            <h3>Camera Health Monitor</h3>
+            <p class="d">Knows when a camera can’t see, and why. Scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur.</p>
+            <div class="wtags"><span>PyTorch</span><span>OpenCV</span><span>scikit-learn</span><span>ONNX</span><span>Streamlit</span></div>
+            <div class="wlinks"><a href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-ar"/></svg></a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          </div>
+        </li>
+        <li class="wcard">
+          <div class="wimg"><img src="images/herring.jpg" alt="" loading="lazy"><span class="chip">Research</span></div>
+          <div class="wbody">
+            <p class="k">Research · 2026 · MIT Sea Grant</p>
+            <h3>Counting river herring</h3>
+            <p class="d">Counting fish that swim on top of each other in crowded underwater video, with Northeastern and MIT Sea Grant.</p>
+            <div class="wtags"><span>YOLO</span><span>BoT-SORT</span><span>ViT</span><span>Roboflow</span></div>
+            <div class="wlinks"><span>Research code is private</span></div>
+          </div>
+        </li>
+        <li class="wcard">
+          <a class="wimg" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/road.jpg" alt="" loading="lazy"></a>
+          <div class="wbody">
+            <p class="k">Project · 2026</p>
+            <h3>Lane and object detection</h3>
+            <p class="d">OpenCV lanes with a last-good-lane fallback, YOLO tracking and front-object alerts, tested on three road videos.</p>
+            <div class="wtags"><span>OpenCV</span><span>YOLO</span><span>ByteTrack</span><span>Python</span></div>
+            <div class="wlinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          </div>
+        </li>
+        <li class="wcard">
+          <a class="wimg" href="https://framesong.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/framesong.jpg" alt="" loading="lazy"><span class="chip"><span class="live"></span>Live app</span></a>
+          <div class="wbody">
+            <p class="k">Project · 2026</p>
+            <h3>FrameSong</h3>
+            <p class="d">Turns a few photos into a short film with its own song. Claude plans the story, shots and lyrics; each photo is redrawn and animated shot by shot.</p>
+            <div class="wtags"><span>Next.js</span><span>Claude API</span><span>Supabase</span><span>fal.ai</span></div>
+            <div class="wlinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-ar"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          </div>
+        </li>
+        <li class="wcard">
+          <a class="wimg" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="fit-r" src="images/vqa.svg" alt="" loading="lazy"><span class="chip">In progress</span></a>
+          <div class="wbody">
+            <p class="k">In progress · 2026</p>
+            <h3>Visual question answering</h3>
+            <p class="d">Does the model actually look? ViT + DistilBERT against a question-only baseline on VQA v2.</p>
+            <div class="wtags"><span>ViT</span><span>DistilBERT</span><span>PyTorch</span></div>
+            <div class="wlinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          </div>
+        </li>
+        <li class="wcard">
+          <a class="wimg" href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="art"><svg viewBox="0 0 400 220" fill="none"><path d="M40 170 C 120 40, 280 40, 360 150" stroke="#f3b48a" stroke-width="2" stroke-dasharray="6 8"/><g font-family="Onest,system-ui,sans-serif" font-size="13" fill="#fff"><circle cx="40" cy="170" r="9" fill="#cf8047"/><text x="40" y="200" text-anchor="middle">Request</text><circle cx="130" cy="82" r="9" fill="#fff"/><text x="130" y="62" text-anchor="middle">Flights</text><circle cx="215" cy="64" r="9" fill="#fff"/><text x="215" y="44" text-anchor="middle">Hotels</text><circle cx="295" cy="88" r="9" fill="#fff"/><text x="295" y="68" text-anchor="middle">Ground</text><circle cx="360" cy="150" r="11" fill="#3ddc97"/><path d="M354 150l4 4 8-8" stroke="#0d131a" stroke-width="2.4"/><text x="360" y="182" text-anchor="middle">You approve</text></g></svg></span><span class="chip">In progress</span></a>
+          <div class="wbody">
+            <p class="k">In progress · 2026</p>
+            <h3>TripMate AI</h3>
+            <p class="d">A multi-agent travel planner that searches flights, hotels and ground transport, checks the itinerary fits together, and books only after you approve.</p>
+            <div class="wtags"><span>LangGraph</span><span>MCP</span><span>Python</span></div>
+            <div class="wlinks"><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          </div>
+        </li>
       </ul>
+      <div class="wfoot"><div class="wdots" id="wdots"></div><span class="wcount" id="wcount" aria-live="polite">01 / 06</span></div>
     </div>
   </section>
 
@@ -785,44 +900,41 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <p class="club"><b aria-hidden="true">CRC</b><span>Member<small>Cambridge Running Club</small></span></p>
         </div>
       </div>
-      <div class="rgrid">
-        <article class="race pb rv" aria-labelledby="race1">
-          <span class="pbtag">Personal best</span>
-          <p class="when">Latest race · 2026</p>
-          <h3 id="race1">Cambridgeside Cambridge 5K</h3>
-          <p class="time"><strong>34:39</strong><span>11:09 per mile · 1:45 faster</span></p>
-          <dl>
-            <div><dt>Overall</dt><dd>1,292 of 1,866</dd></div>
-            <div><dt>Men</dt><dd>639 of 791</dd></div>
-            <div><dt>Men 19–29</dt><dd>278 of 328</dd></div>
-          </dl>
-          <p class="fine">Preliminary results from the race app.</p>
+      <div class="bento">
+        <article class="tile2 tall rv">
+          <img src="images/life/crew.jpg" alt="Tejas and friends with medals and race bibs beside the canal after the Cambridge 5K, several of them in costume" width="1280" height="720" loading="lazy" style="object-position:42% 50%">
+          <p class="k">Latest race · 2026</p>
+          <div class="tt"><h3>Cambridgeside Cambridge 5K</h3></div>
+          <span class="tag"><svg aria-hidden="true"><use href="#i-up"/></svg>Personal best · 34:39</span>
+          <div class="tfoot"><span><b>11:09</b>per mile</span><span><b>1,292 / 1,866</b>overall</span><span><b>278 / 328</b>men 19–29</span></div>
         </article>
-        <article class="race rv" style="--d:90ms" aria-labelledby="race2">
-          <p class="when">September 26, 2026</p>
-          <h3 id="race2">Mission Hill Road Race</h3>
-          <p class="time"><strong>36:24</strong><span>5K · 11:43 per mile</span></p>
-          <dl>
-            <div><dt>Overall place</dt><dd>145th</dd></div>
-            <div><dt>Bib</dt><dd>320</dd></div>
-          </dl>
+        <article class="tile2 rv" style="--d:90ms">
+          <img src="video/race-poster.jpg" alt="" loading="lazy">
+          <p class="k">September 26, 2026</p>
+          <div class="tt"><h3>Mission Hill Road Race</h3></div>
+          <span class="tag">36:24 · 145th overall</span>
         </article>
-        <div class="nextup rv" style="--d:180ms">
-          <video src="video/race.mp4" poster="video/race-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" data-autoplay></video>
-          <div>
-            <p class="k">Next up</p>
-            <h3>My first half marathon</h3>
-            <p>13.1 miles, four times my longest race so far.</p>
-          </div>
-          <div>
-            <div class="bar" role="img" aria-label="Longest race so far: 3.1 of 13.1 miles"><i></i></div>
-            <div class="barl"><span>Longest race: 3.1 mi</span><span>Goal: 13.1 mi</span></div>
-          </div>
+        <div class="tile2 light tall rv" style="--d:180ms">
+          <span class="badge" aria-hidden="true">CRC</span>
+          <h3>Cambridge Running Club</h3>
+          <p>I race Boston’s 5Ks with the club. Between my last two races I took 1:45 off my time.</p>
+          <div class="prog"><span>36:24<small>Mission Hill</small></span><svg aria-label="then"><use href="#i-ar"/></svg><span>34:39<small>Cambridge 5K</small></span></div>
+          <a class="btn" href="#vlog" data-scroll="vlog">Race days on my vlog</a>
         </div>
-        <figure class="crewpic rv">
-          <img src="images/life/crew.jpg" alt="Tejas and friends with medals and race bibs beside the canal after the Cambridge 5K, several of them in costume" width="1280" height="720" loading="lazy">
-          <figcaption>Race-day crew after the Cambridge 5K. I’m front row, center.</figcaption>
-        </figure>
+        <a class="tile2 rv" style="--d:90ms" href="https://www.youtube.com/watch?v=3arVj6vFYUI" target="_blank" rel="noopener">
+          <img src="images/life/3arVj6vFYUI.jpg" alt="" loading="lazy">
+          <p class="k">On my channel</p>
+          <div class="tt"><h3>Boston Marathon vibes hit different</h3><svg class="chev" aria-hidden="true"><use href="#i-ar"/></svg></div>
+          <span class="tag"><svg aria-hidden="true"><use href="#i-yt"/></svg>Watch the vlog</span>
+        </a>
+        <div class="tile2 wide rv">
+          <video src="video/race.mp4" poster="video/race-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" data-autoplay></video>
+          <p class="k">Next up</p>
+          <h3>My first half marathon</h3>
+          <p>13.1 miles, four times my longest race so far. Same plan as my projects: build up, measure, improve.</p>
+          <div class="bar" role="img" aria-label="Longest race so far: 3.1 of 13.1 miles"><i></i></div>
+          <div class="barl"><span>Longest race: 3.1 mi</span><span>Goal: 13.1 mi</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1394,6 +1506,44 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   if (rv && !reduce) new IntersectionObserver(function (es) {
     if (es[0].isIntersecting) { rv.preload = 'auto'; rv.play().catch(function () {}); } else rv.pause();
   }).observe(rv);
+})();
+</script>
+<script>
+/* Selected work carousel: arrows, dots, counter, and fading for cards that are only partly in view */
+(function () {
+  var track = document.getElementById('wtrack'); if (!track) return;
+  var cards = [].slice.call(track.children), wrap = document.getElementById('wcar');
+  var prev = wrap.querySelector('.prev'), next = wrap.querySelector('.next');
+  var dots = document.getElementById('wdots'), count = document.getElementById('wcount');
+  var n = cards.length, pad = function (x) { return (x < 10 ? '0' : '') + x; };
+  cards.forEach(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Go to project ' + (i + 1));
+    b.addEventListener('click', function () { go(i); }); dots.appendChild(b);
+  });
+  function step() { return cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
+  function current() { return Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / step()))); }
+  function go(i) { track.scrollTo({ left: i * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  function update() {
+    var i = current(), max = track.scrollWidth - track.clientWidth - 4;
+    prev.disabled = track.scrollLeft <= 4; next.disabled = track.scrollLeft >= max;
+    [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+    count.textContent = pad(i + 1) + ' / ' + pad(n);
+  }
+  [prev, next].forEach(function (b) { b.addEventListener('click', function () { go(current() + Number(b.dataset.dir)); }); });
+  var t; track.addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(update); }, { passive: true });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { en.target.classList.toggle('dim', en.intersectionRatio < 0.85); });
+    }, { root: track, threshold: [0, 0.85, 1] });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+  /* keep focused links in view */
+  track.addEventListener('focusin', function (e) { var c = e.target.closest('.wcard'); if (c && c.classList.contains('dim')) go(cards.indexOf(c)); });
+  addEventListener('resize', update); update();
 })();
 </script>
 </body>
