@@ -88,7 +88,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .brand svg{font-size:1.25rem;color:var(--accent-from)}
 .pnav{display:none;gap:2rem;font-size:.875rem;font-weight:500}
 @media (min-width:1024px){.pnav{display:flex}}
-.pnav button{opacity:1;text-shadow:0 1px 10px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.pnav button,.pnav a{opacity:1;text-shadow:0 1px 10px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .hdr-r{display:flex;align-items:center;gap:.75rem}
 .chip{display:flex;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,10,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:var(--r-control)}
 .clock{display:none;gap:.75rem;padding:.5rem .75rem;font-size:.75rem;color:#fff}
@@ -118,7 +118,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 @media (hover:hover){
   .brand:hover{transform:scale(1.04)}
-  .pnav button:hover{transform:translateY(-2px);opacity:1}
+  .pnav button:hover,.pnav a:hover{transform:translateY(-2px);opacity:1}
   .menu-btn:hover{background:rgba(10,10,10,.45)}
   .menu-btn:hover span{transform:scale(1.05)}
   .pill:hover{transform:scale(1.04)}
@@ -350,13 +350,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .close-btn:hover{border-color:rgba(255,255,255,.45);color:#fff}
 .ov-nav{flex:1;display:flex;flex-direction:column;justify-content:center}
 .ov-nav ul{display:flex;flex-direction:column;gap:.25rem}
-.ov-nav button{display:flex;align-items:baseline;gap:1rem;padding-block:.5rem;text-align:left;font-size:2.25rem;font-weight:600;letter-spacing:-.02em;opacity:0;transform:translateY(1rem);transition:all .5s ease-out;transition-delay:var(--d,0ms)}
-@media (min-width:640px){.ov-nav button{font-size:3.75rem}}
-.nav-ov.open .ov-nav button{opacity:1;transform:none}
+.ov-nav button,.ov-nav a{display:flex;align-items:baseline;gap:1rem;padding-block:.5rem;text-align:left;font-size:2.25rem;font-weight:600;letter-spacing:-.02em;opacity:0;transform:translateY(1rem);transition:all .5s ease-out;transition-delay:var(--d,0ms)}
+@media (min-width:640px){.ov-nav button,.ov-nav a{font-size:3.75rem}}
+.nav-ov.open .ov-nav button,.nav-ov.open .ov-nav a{opacity:1;transform:none}
 .ov-nav .i{font-size:1rem;font-weight:400;color:rgba(255,255,255,.5);transition:color .3s}
 .ov-nav .lb{color:rgba(255,255,255,.75);transition:color .3s}
-.ov-nav button:hover .i{color:var(--accent-from)}
-.ov-nav button:hover .lb{color:#fff}
+.ov-nav button:hover .i,.ov-nav a:hover .i{color:var(--accent-from)}
+.ov-nav button:hover .lb,.ov-nav a:hover .lb{color:#fff}
 .ov-bot{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid rgba(255,255,255,.12);padding-block:1.5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.62)}
 @media (min-width:640px){.ov-bot{flex-direction:row;justify-content:space-between}}
 .ov-bot button{color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.025em}
@@ -516,6 +516,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <li><button data-scroll="works">Work</button></li>
       <li><button data-scroll="services">What I do</button></li>
       <li><button data-scroll="about">About</button></li>
+      <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       <li><button data-open-modal>Contact</button></li>
     </ul></nav>
     <div class="hdr-r">
@@ -553,6 +554,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         <div class="ctas rv" data-hero style="--d:700ms">
           <button class="pill pill-light has-arrow" data-open-modal>Let’s talk<span class="badge"><svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></span></button>
           <button class="pill pill-ghost-light" data-scroll="works">View work</button>
+          <a class="pill pill-ghost-light" href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         </div>
       </div>
       <div class="hero-tools rv" data-hero style="--d:900ms">
@@ -720,6 +722,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
         <li><a class="alink" href="#services" data-scroll="services"><span>What I do</span></a></li>
         <li><a class="alink" href="#community" data-scroll="community"><span>Community</span></a></li>
+        <li><a class="alink" href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener"><span>Resume (PDF)</span></a></li>
         <li><a class="alink" href="mailto:Vanjari.t@northeastern.edu"><span>Vanjari.t@northeastern.edu</span></a></li>
       </ul></div>
       <div class="fcol"><h4>Social</h4><ul>
@@ -743,7 +746,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <li><button data-scroll="works" style="--d:125ms"><span class="i">02</span><span class="lb">Work</span></button></li>
     <li><button data-scroll="services" style="--d:170ms"><span class="i">03</span><span class="lb">What I do</span></button></li>
     <li><button data-scroll="about" style="--d:215ms"><span class="i">04</span><span class="lb">About</span></button></li>
-    <li><button data-open-modal style="--d:260ms"><span class="i">05</span><span class="lb">Contact</span></button></li>
+    <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener" style="--d:260ms"><span class="i">05</span><span class="lb">Resume</span></a></li>
+    <li><button data-open-modal style="--d:305ms"><span class="i">06</span><span class="lb">Contact</span></button></li>
   </ul></nav>
   <div class="shell ov-bot"><span>Boston time — <span data-time>9:41am</span></span><button data-open-modal>Email me →</button></div>
 </div>
