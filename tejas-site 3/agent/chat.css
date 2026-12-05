@@ -1,0 +1,51 @@
+/* "Ask about Tejas" chat, styled to match the site's dark glass and orange accent */
+.tchat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:61;font-family:'Onest',system-ui,-apple-system,sans-serif;font-size:14px;color:#fff}
+.tc-fab{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border:0;border-radius:9999px;background:rgba(18,18,17,.86);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px -12px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);cursor:pointer;text-align:left;font:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tc-fab:hover{transform:translateY(-2px)}
+.tc-fab img{width:40px;height:40px;border-radius:9999px;object-fit:cover;object-position:72% 30%;box-shadow:0 0 0 2px #cf8047}
+.tc-fab-t{display:flex;flex-direction:column;line-height:1.2}
+.tc-fab-t b{font-size:13px;font-weight:600}
+.tc-fab-t small{font-size:11px;color:rgba(255,255,255,.6)}
+.tc-dot{width:8px;height:8px;border-radius:9999px;background:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+.tchat.open .tc-fab{display:none}
+.tc-panel{width:min(370px,calc(100vw - 32px));height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(24,23,22,.97),rgba(14,14,13,.97));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.09)}
+.tc-panel[hidden]{display:none}
+.tc-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tc-head img{width:36px;height:36px;border-radius:9999px;object-fit:cover;object-position:72% 30%}
+.tc-head div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.tc-head b{font-size:14px;font-weight:600}
+.tc-head small{font-size:11.5px;color:rgba(255,255,255,.55)}
+.tc-x{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:9999px;background:transparent;color:rgba(255,255,255,.75);cursor:pointer}
+.tc-x:hover{background:rgba(255,255,255,.08)}
+.tc-x svg{width:16px;height:16px}
+.tc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.tc-msg{max-width:86%;padding:9px 12px;border-radius:14px;line-height:1.5;word-wrap:break-word}
+.tc-msg.tc-bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:4px}
+.tc-msg.tc-me{align-self:flex-end;background:linear-gradient(135deg,#cf8047,#97501f);border-bottom-right-radius:4px}
+.tc-msg a{color:#f3b48a;text-underline-offset:2px}
+.tc-msg b{font-weight:600}
+.tc-typing{display:inline-flex;gap:4px;padding:3px 0}
+.tc-typing i{width:6px;height:6px;border-radius:9999px;background:rgba(255,255,255,.55);animation:tcB 1s ease-in-out infinite}
+.tc-typing i:nth-child(2){animation-delay:.15s}.tc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes tcB{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
+.tc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.tc-chips:empty{display:none}
+.tc-chips button{border:1px solid rgba(243,180,138,.35);background:transparent;color:#f3b48a;border-radius:9999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer;transition:background-color .2s}
+.tc-chips button:hover{background:rgba(207,128,71,.15)}
+.tc-in{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+.tc-in input{flex:1;min-width:0;border:0;border-radius:12px;padding:11px 13px;background:rgba(255,255,255,.07);color:#fff;font:inherit;outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.tc-in input:focus{box-shadow:inset 0 0 0 1px #cf8047}
+.tc-in input::placeholder{color:rgba(255,255,255,.45)}
+.tc-in button{width:42px;border:0;border-radius:12px;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer}
+.tc-in button:hover{background:#f3b48a}
+.tc-in button svg{width:18px;height:18px}
+.tc-pass{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tc-pass input,.tc-pass textarea{border:0;border-radius:10px;padding:8px 10px;background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:13px;resize:vertical;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);outline:none}
+.tc-pass input:focus,.tc-pass textarea:focus{box-shadow:inset 0 0 0 1px #cf8047}
+.tc-pass button{align-self:flex-start;border:0;border-radius:9999px;padding:8px 14px;background:#fff;color:#111;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tc-pass button:disabled{opacity:.5}
+@media (max-width:639px){
+  .tc-fab-t small{display:none}
+  .tc-panel{height:min(78vh,560px)}
+  .music:has(.m-card:not([hidden])) ~ .tchat{display:none}
+}
