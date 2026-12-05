@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Ask Tejas’s Assistant</title>
+<meta name="description" content="Ask about Tejas Vanjari’s projects, research, education and co-op availability. Answers come from what Tejas has shared.">
+<meta name="theme-color" content="#0f0f0e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vanjaritejas.github.io/ask.html">
+<meta property="og:title" content="Ask Tejas’s Assistant">
+<meta property="og:description" content="Projects, research, education and co-op availability, answered from what Tejas has shared.">
+<meta property="og:image" content="https://vanjaritejas.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vanjaritejas.github.io/ask.html">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{
+  --bg:#ffffff;--fg:#141412;--fg-rgb:20,20,18;--muted:#6b6964;--line:#e8e6e2;--surface:#f5f4f1;--surface-2:#eceae6;
+  --accent:#b15f2c;--accent-from:#cf8047;--accent-to:#97501f;--accent-soft:#f3b48a;--card:#ffffff;
+  --glow:rgba(207,128,71,.18);color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0f0e;--fg:#f1f0ee;--fg-rgb:241,240,238;--muted:#a3a19c;--line:#2b2a28;--surface:#1a1918;--surface-2:#242321;--accent:#de8f58;--card:#161615;--glow:rgba(207,128,71,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f0e;--fg:#f1f0ee;--fg-rgb:241,240,238;--muted:#a3a19c;--line:#2b2a28;--surface:#1a1918;--surface-2:#242321;--accent:#de8f58;--card:#161615;--glow:rgba(207,128,71,.16);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:1em;height:1em;flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* soft background glow */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 55% 40% at 50% 0%,var(--glow) 0%,transparent 70%),
+  radial-gradient(ellipse 40% 30% at 85% 100%,var(--glow) 0%,transparent 70%)}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:max(.85rem,env(safe-area-inset-top)) 1rem .85rem;border-bottom:1px solid transparent;transition:border-color .3s}
+body.chatting .top{border-color:var(--line)}
+@media (min-width:640px){.top{padding-inline:1.5rem}}
+.back{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .8rem .45rem .6rem;border-radius:9999px;font-size:.875rem;font-weight:500;text-decoration:none;color:var(--muted);transition:background-color .2s,color .2s}
+.back:hover{background:var(--surface);color:var(--fg)}
+.back svg{font-size:1rem}
+.who{display:flex;align-items:center;gap:.6rem;min-width:0}
+.who img{width:32px;height:32px;border-radius:9999px;object-fit:cover;object-position:72% 30%;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+body.chatting .who img{opacity:1;transform:none}
+.who b{font-size:.9375rem;font-weight:600;white-space:nowrap}
+.who small{display:flex;align-items:center;gap:.35rem;font-size:.75rem;color:var(--muted)}
+.who small i{width:6px;height:6px;border-radius:9999px;background:#3ddc97}
+.who div{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.acts{display:flex;align-items:center;gap:.25rem}
+.icon-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .75rem;border-radius:9999px;font-size:.875rem;font-weight:500;color:var(--muted);text-decoration:none;transition:background-color .2s,color .2s}
+.icon-btn:hover{background:var(--surface);color:var(--fg)}
+.icon-btn svg{font-size:1rem}
+#newChat{display:none}
+body.chatting #newChat{display:inline-flex}
+@media (max-width:639px){.back span,.icon-btn span{display:none}.who small{display:none}}
+
+/* scroll area */
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.col{max-width:46rem;margin:0 auto;padding:0 1rem}
+@media (min-width:640px){.col{padding:0 1.5rem}}
+
+/* welcome */
+.hello{min-height:calc(100vh - 11rem);min-height:calc(100dvh - 11rem);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 0 1.5rem}
+body.chatting .hello{display:none}
+.ava{position:relative;width:88px;height:88px;margin-bottom:1.4rem}
+.ava img{width:100%;height:100%;border-radius:9999px;object-fit:cover;object-position:72% 30%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent-from),0 18px 40px -12px rgba(151,80,31,.55)}
+.ava i{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:9999px;background:#3ddc97;box-shadow:0 0 0 3px var(--bg)}
+.hello h1{font-size:clamp(1.75rem,5vw,2.5rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.hello h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent-from),var(--accent-to));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hello p{margin-top:.75rem;max-width:30rem;color:var(--muted)}
+.cards{margin-top:2rem;width:100%;display:grid;grid-template-columns:1fr;gap:.6rem}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.cards button{display:flex;align-items:flex-start;gap:.8rem;padding:.95rem 1rem;border-radius:1rem;background:var(--card);box-shadow:0 0 0 1px var(--line);text-align:left;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.cards button:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--accent-from),0 12px 28px -16px rgba(151,80,31,.5)}
+.cards .ic{width:2.25rem;height:2.25rem;flex:none;display:grid;place-items:center;border-radius:.65rem;background:rgba(207,128,71,.14);color:var(--accent);font-size:1.05rem}
+.cards b{display:block;font-size:.9375rem;font-weight:600}
+.cards small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.4;margin-top:.1rem}
+
+/* conversation */
+.log{display:none;flex-direction:column;gap:1.5rem;padding:1.5rem 0 1rem}
+body.chatting .log{display:flex}
+.msg{display:flex;gap:.8rem;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.me{justify-content:flex-end}
+.msg.me .body{max-width:85%;padding:.7rem 1rem;border-radius:1.25rem 1.25rem .35rem 1.25rem;background:var(--surface-2);white-space:pre-wrap;word-wrap:break-word}
+.msg.bot img.av{width:30px;height:30px;border-radius:9999px;object-fit:cover;object-position:72% 30%;flex:none;margin-top:.1rem}
+.msg.bot .body{flex:1;min-width:0;padding-top:.2rem;word-wrap:break-word}
+.msg.bot .body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.msg.bot .body b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.chips button{padding:.4rem .85rem;border-radius:9999px;font-size:.8125rem;font-weight:500;color:var(--accent);box-shadow:inset 0 0 0 1px rgba(207,128,71,.4);transition:background-color .2s}
+.chips button:hover{background:rgba(207,128,71,.12)}
+.dots{display:inline-flex;gap:5px;padding:.55rem 0}
+.dots i{width:7px;height:7px;border-radius:9999px;background:var(--muted);animation:bounce 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.pass{margin-top:.9rem;padding:1rem;border-radius:1rem;background:var(--card);box-shadow:0 0 0 1px var(--line);display:grid;gap:.55rem;max-width:26rem}
+.pass .two{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+@media (max-width:479px){.pass .two{grid-template-columns:1fr}}
+.pass input,.pass textarea{width:100%;font:inherit;font-size:.9rem;color:var(--fg);background:var(--surface);border:0;border-radius:.7rem;padding:.6rem .75rem;box-shadow:inset 0 0 0 1px var(--line);outline:none;resize:vertical}
+.pass input:focus,.pass textarea:focus{box-shadow:inset 0 0 0 1px var(--accent-from)}
+.pass button{justify-self:start;padding:.55rem 1.1rem;border-radius:9999px;background:var(--fg);color:var(--bg);font-size:.875rem;font-weight:600}
+.pass button:disabled{opacity:.5}
+
+/* composer */
+.composer{padding:.5rem 0 max(1rem,env(safe-area-inset-bottom))}
+.box{display:flex;align-items:flex-end;gap:.5rem;padding:.5rem .5rem .5rem 1.1rem;border-radius:1.5rem;background:var(--card);box-shadow:0 0 0 1px var(--line),0 12px 32px -18px rgba(0,0,0,.35);transition:box-shadow .2s}
+.box:focus-within{box-shadow:0 0 0 1.5px var(--accent-from),0 12px 32px -18px rgba(151,80,31,.45)}
+.box textarea{flex:1;min-width:0;max-height:10rem;padding:.55rem 0;border:0;outline:none;resize:none;background:transparent;color:var(--fg);font:inherit;font-size:1rem;line-height:1.5}
+.box textarea::placeholder{color:var(--muted)}
+.send{width:2.5rem;height:2.5rem;flex:none;display:grid;place-items:center;border-radius:9999px;background:var(--fg);color:var(--bg);transition:opacity .2s,transform .2s}
+.send:disabled{opacity:.25;cursor:default}
+.send:not(:disabled):hover{transform:scale(1.05)}
+.send svg{font-size:1.05rem}
+.fine{margin-top:.55rem;text-align:center;font-size:.75rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}main{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></g></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></g></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="1.7"/><path d="m6 20 3.5-5 3 2.5V12l-3-2-3 2.5M12.5 10l3 3h3.5"/></g></symbol>
+</svg>
+
+<header class="top">
+  <a class="back" href="./"><svg aria-hidden="true"><use href="#i-back"/></svg><span>Back to site</span></a>
+  <div class="who"><img src="images/tejas.jpg" alt="" width="32" height="32"><div><b>Tejas’s assistant</b><small><i aria-hidden="true"></i>Answers from what Tejas has shared</small></div></div>
+  <div class="acts">
+    <button class="icon-btn" id="newChat" type="button"><svg aria-hidden="true"><use href="#i-new"/></svg><span>New chat</span></button>
+    <a class="icon-btn" href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Resume</span></a>
+  </div>
+</header>
+
+<main id="scroller">
+  <div class="col">
+    <section class="hello" aria-labelledby="helloTitle">
+      <div class="ava"><img src="images/tejas.jpg" alt="Tejas Vanjari" width="88" height="88"><i aria-hidden="true"></i></div>
+      <h1 id="helloTitle">Ask anything about <em>Tejas</em></h1>
+      <p>I’m his assistant. I know his projects, research, education and co-op plans, and I answer only from what he’s shared.</p>
+      <div class="cards">
+        <button type="button" data-q="Projects"><span class="ic"><svg aria-hidden="true"><use href="#i-cube"/></svg></span><span><b>His projects</b><small>Live demos in computer vision and AI agents</small></span></button>
+        <button type="button" data-q="Is he open to co-ops?"><span class="ic"><svg aria-hidden="true"><use href="#i-brief"/></svg></span><span><b>Co-op availability</b><small>Is he open for Spring 2027?</small></span></button>
+        <button type="button" data-q="Research"><span class="ic"><svg aria-hidden="true"><use href="#i-fish"/></svg></span><span><b>Research</b><small>Counting river herring with MIT Sea Grant</small></span></button>
+        <button type="button" data-q="Contact"><span class="ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Get in touch</b><small>Email, phone and LinkedIn</small></span></button>
+      </div>
+    </section>
+    <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+  </div>
+</main>
+
+<footer class="composer">
+  <div class="col">
+    <form class="box" id="form" autocomplete="off">
+      <label class="sr-only" for="q">Your question</label>
+      <textarea id="q" rows="1" maxlength="400" placeholder="Ask about his projects, skills, co-ops, running…"></textarea>
+      <button class="send" id="send" type="submit" aria-label="Send" disabled><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+    <p class="fine">Not a live AI: answers come from notes Tejas wrote. For anything else, it can pass your question to him.</p>
+  </div>
+</footer>
+
+<script src="agent/knowledge.js"></script>
+<script src="agent/match.js"></script>
+<script src="agent/brain.js"></script>
+<script>
+(function () {
+  var B = window.TejasBrain;
+  var $ = function (id) { return document.getElementById(id); };
+  var log = $('log'), q = $('q'), send = $('send'), scroller = $('scroller');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bottom() { scroller.scrollTop = scroller.scrollHeight; }
+  function me(text) {
+    var d = document.createElement('div'); d.className = 'msg me';
+    d.innerHTML = '<div class="body"></div>'; d.firstChild.textContent = text;
+    log.appendChild(d); bottom();
+  }
+  function bot() {
+    var d = document.createElement('div'); d.className = 'msg bot';
+    d.innerHTML = '<img class="av" src="images/tejas.jpg" alt="" width="30" height="30"><div class="body"><span class="dots" aria-label="Typing"><i></i><i></i><i></i></span></div>';
+    log.appendChild(d); bottom(); return d.querySelector('.body');
+  }
+  function clearChips() { [].forEach.call(log.querySelectorAll('.chips'), function (c) { c.remove(); }); }
+  function passForm(body, question) {
+    var f = document.createElement('form'); f.className = 'pass';
+    f.innerHTML = '<div class="two"><input name="name" placeholder="Your name" required maxlength="80" autocomplete="name"><input name="email" type="email" placeholder="Your email" required maxlength="120" autocomplete="email"></div><textarea name="q" rows="2" maxlength="600" required></textarea><button type="submit">Send to Tejas</button>';
+    f.q.value = question;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = f.querySelector('button'); btn.disabled = true;
+      var data = { name: f.name.value.trim(), email: f.email.value.trim(), question: f.q.value.trim(), page: location.href };
+      B.pass(data).then(function (how) {
+        f.remove();
+        var b = bot(); b.innerHTML = how === 'sent' ? 'Sent! Tejas will reply to <b>' + esc(data.email) + '</b>.' : 'Your email app should open with the question filled in. Just press send.';
+      }, function () {
+        btn.disabled = false;
+        var b = bot(); b.innerHTML = 'That didn’t go through. You can email him directly at <a href="mailto:' + B.facts.email + '">' + B.facts.email + '</a>.';
+      });
+    });
+    body.appendChild(f);
+  }
+  function ask(text) {
+    text = String(text || '').trim(); if (!text) return;
+    document.body.classList.add('chatting');
+    clearChips(); me(text);
+    var body = bot();
+    setTimeout(function () {
+      var r = B.reply(text);
+      body.innerHTML = r.html;
+      if (r.offer) passForm(body, text);
+      if (r.chips && r.chips.length) {
+        var c = document.createElement('div'); c.className = 'chips';
+        r.chips.forEach(function (label) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', function () { ask(label); }); c.appendChild(b); });
+        body.appendChild(c);
+      }
+      bottom();
+    }, reduce ? 0 : 380 + Math.random() * 320);
+  }
+  function grow() { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 160) + 'px'; send.disabled = !q.value.trim(); }
+  q.addEventListener('input', grow);
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); var t = q.value; q.value = ''; grow(); ask(t); q.focus(); });
+  [].forEach.call(document.querySelectorAll('.cards button'), function (b) { b.addEventListener('click', function () { ask(b.dataset.q); }); });
+  $('newChat').addEventListener('click', function () { log.innerHTML = ''; B.reset(); document.body.classList.remove('chatting'); q.focus(); });
+  /* ask.html?q=... starts with that question */
+  var start = new URLSearchParams(location.search).get('q');
+  if (start) ask(start.slice(0, 400));
+  if (matchMedia('(hover:hover)').matches) q.focus();
+})();
+</script>
+</body>
+</html>
