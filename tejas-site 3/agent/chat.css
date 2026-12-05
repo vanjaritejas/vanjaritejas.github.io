@@ -11,3 +11,29 @@
   .tc-fab-t small{display:none}
   .music:has(.m-card:not([hidden])) ~ .tchat{display:none}
 }
+
+/* Small chat window (opened by the button); shows ask.html?embed=1 */
+.tchat.open .tc-fab{display:none}
+.tc-win{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:62;width:400px;height:620px;border-radius:20px;overflow:hidden;background:#0f0f0e;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);animation:tcIn .28s cubic-bezier(.2,.8,.2,1);transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),border-radius .3s}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .tc-win{background:#fff;box-shadow:0 30px 70px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}}
+.tc-win[hidden]{display:none}
+.tc-win.sizing{transition:none}
+.tc-win.sizing iframe{pointer-events:none}
+.tc-win.max{width:calc(100vw - 32px)!important;height:calc(100vh - 32px)!important;height:calc(100dvh - 32px)!important}
+@keyframes tcIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.tc-win iframe{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+.tc-ctl{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:4px}
+.tc-ctl button{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9999px;background:rgba(127,127,127,.14);color:inherit;cursor:pointer;color:#a3a19c;transition:background-color .2s,color .2s}
+.tc-ctl button:hover{background:rgba(207,128,71,.2);color:#f3b48a}
+.tc-ctl svg{width:16px;height:16px}
+.tc-max .i{display:none}.tc-win.max .tc-max .o{display:none}.tc-win.max .tc-max .i{display:inline}
+.tc-grip{position:absolute;top:0;left:0;z-index:3;width:22px;height:22px;display:grid;place-items:center;cursor:nwse-resize;color:rgba(163,161,156,.6);touch-action:none}
+.tc-grip svg{width:10px;height:10px;transform:rotate(90deg)}
+.tc-grip:hover{color:#f3b48a}
+.tc-win.max .tc-grip{display:none}
+@media (max-width:639px){
+  .tc-win{right:8px;bottom:8px;width:calc(100vw - 16px)!important;height:min(88vh,700px)!important;height:min(88dvh,700px)!important}
+  .tc-win.max{height:calc(100dvh - 16px)!important}
+  .tc-grip{display:none}
+}
+@media (prefers-reduced-motion: reduce){.tc-win{animation:none;transition:none}}

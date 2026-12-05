@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vanjaritejas.github.io/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vanjaritejas.github.io/ask.html">
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +123,22 @@ body.chatting .log{display:flex}
 .send svg{font-size:1.05rem}
 .fine{margin-top:.55rem;text-align:center;font-size:.75rem;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}main{scroll-behavior:auto}}
+/* Embedded in the homepage's small chat window (ask.html?embed=1): the window supplies close/expand buttons */
+html.embed .back,html.embed .acts a{display:none}
+html.embed .top{padding:.7rem 6.25rem .7rem .9rem;justify-content:flex-start;border-color:var(--line)}
+html.embed .acts{order:3;margin-left:auto}
+html.embed .who img{opacity:1;transform:none}
+html.embed .who small{display:flex}
+html.embed body{background:transparent}
+html.embed .bgfx{position:absolute}
+html.embed .hello{min-height:auto;padding:1.75rem 0 1rem}
+html.embed .ava{width:72px;height:72px;margin-bottom:1rem}
+html.embed .hello h1{font-size:clamp(1.4rem,6vw,2.25rem)}
+html.embed .hello p{font-size:.9375rem}
+html.embed .cards{margin-top:1.4rem}
+html.embed .composer{padding-bottom:.75rem}
+html.embed .fine{font-size:.6875rem}
+
 </style>
 </head>
 <body>
