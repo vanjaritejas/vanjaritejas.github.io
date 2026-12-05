@@ -779,6 +779,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .about{position:relative;isolation:isolate;overflow:hidden}
 .about-edges{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 60% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 75% 70% at 60% 50%,#000 30%,transparent 80%)}
 .about .shell{position:relative;z-index:1}
+
+/* Music lives in the header now; the corner bar is gone, the player card still opens bottom-left */
+.m-bar{display:none!important}
+.music-chip{width:2.5rem;justify-content:center;align-self:stretch;color:#fff;transition:background-color .25s}
+.music-chip:hover{background:rgba(10,10,10,.45)}
+.hq{display:flex;align-items:flex-end;gap:2px;height:.85rem;width:.95rem}
+.hq i{flex:1;height:35%;border-radius:1px;background:#f3b48a}
+.hq i:nth-child(2){height:70%}.hq i:nth-child(3){height:50%}.hq i:nth-child(4){height:85%}
+body:has(.music.on) .hq i{animation:eq .9s ease-in-out infinite}
+body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) .hq i:nth-child(3){animation-delay:-.6s}body:has(.music.on) .hq i:nth-child(4){animation-delay:-.15s}
+.band .band-h{margin:1.25rem 0 2.5rem}
+.band .shell{padding-top:3rem}
+.wbody .wres{margin-top:-.35rem;font-size:.8125rem;font-weight:600;color:var(--accent);letter-spacing:.005em}
 </style>
 <link rel="stylesheet" href="agent/chat.css">
 </head>
@@ -828,6 +841,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </ul></nav>
     <div class="hdr-r">
       <div class="chip clock" aria-label="Local time in Boston"><span class="lbl">Boston</span><span class="t" data-time>9:41am</span><span class="sep" aria-hidden="true">•</span><span data-date>12 March, 2026</span></div>
+      <button class="chip music-chip" id="mHeaderBtn" type="button" aria-label="Music" title="Music"><span class="hq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
       <button class="chip menu-btn" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="navOv"><span><svg aria-hidden="true"><use href="#i-menu"/></svg><span class="word">Menu</span><span class="sr-only">Open menu</span></span></button>
     </div>
   </div>
@@ -923,9 +937,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div>
   </section>
 
-  <section class="band" aria-labelledby="howTitle">
+  <section id="services" class="band" aria-labelledby="howTitle">
     <div class="shell">
-      <h2 class="sr-only" id="howTitle">How I work</h2>
+      <p class="eyebrow rv"><span class="dot"></span>What I do</p>
+      <h2 class="h2 rv-lines band-h" id="howTitle"><span class="ln"><span style="--d:80ms">How I work</span></span></h2>
       <ol class="steps">
         <li class="rv" style="--d:0ms"><span class="n">01</span><h3>Detect</h3><p>Find every object in the frame with YOLO or a ViT.</p></li>
         <li class="rv" style="--d:90ms"><span class="n">02</span><h3>Track</h3><p>Keep each identity through overlaps with BoT-SORT.</p></li>
@@ -951,6 +966,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <div class="wbody">
             <p class="k">Project · 2026</p>
             <h3>Camera Health Monitor</h3>
+            <p class="wres">About 6 ms per frame (CNN, Apple M5) · names 6 causes of a blind camera</p>
             <p class="d">Knows when a camera can’t see, and why. Scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur.</p>
             <div class="wtags"><span>PyTorch</span><span>OpenCV</span><span>scikit-learn</span><span>ONNX</span><span>Streamlit</span></div>
             <div class="wlinks"><a href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-ar"/></svg></a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
@@ -961,6 +977,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <div class="wbody">
             <p class="k">Research · 2026 · MIT Sea Grant</p>
             <h3>Counting river herring</h3>
+            <p class="wres">1,700+ annotated assets · YOLO + BoT-SORT counting baseline, ViT in progress</p>
             <p class="d">Counting fish that swim on top of each other in crowded underwater video, with Northeastern and MIT Sea Grant.</p>
             <div class="wtags"><span>YOLO</span><span>BoT-SORT</span><span>ViT</span><span>Roboflow</span></div>
             <div class="wlinks"><span>Research code is private</span></div>
@@ -971,6 +988,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <div class="wbody">
             <p class="k">Project · 2026</p>
             <h3>Lane and object detection</h3>
+            <p class="wres">20.2 ms median detection + tracking per frame on a 1,199-frame test video</p>
             <p class="d">OpenCV lanes with a last-good-lane fallback, YOLO tracking and front-object alerts, tested on three road videos.</p>
             <div class="wtags"><span>OpenCV</span><span>YOLO</span><span>ByteTrack</span><span>Python</span></div>
             <div class="wlinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
@@ -1008,19 +1026,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         </li>
       </ul>
       <div class="wfoot"><div class="wdots" id="wdots"></div><span class="wcount" id="wcount" aria-live="polite">01 / 06</span></div>
-    </div>
-  </section>
-
-  <section id="services" class="services" aria-labelledby="servicesTitle">
-    <div class="shell">
-      <p class="eyebrow rv"><span class="dot"></span>What I do</p>
-      <h2 class="h2 rv-lines" id="servicesTitle"><span class="ln"><span style="--d:120ms">What I do best</span></span></h2>
-      <ul class="rows">
-        <li class="rv" style="--d:0ms"><a class="row" href="#works" data-scroll="works"><span class="idx">01</span><h3>Computer vision</h3><p>Detection, tracking and counting in messy, real-world video.</p><span class="rb" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></a></li>
-        <li class="rv" style="--d:80ms"><a class="row" href="#works" data-scroll="works"><span class="idx">02</span><h3>Model evaluation</h3><p>Finding the frames where models fail, and measuring exactly why.</p><span class="rb" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></a></li>
-        <li class="rv" style="--d:160ms"><a class="row" href="#works" data-scroll="works"><span class="idx">03</span><h3>ML engineering</h3><p>PyTorch pipelines, from raw data to a demo that runs.</p><span class="rb" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></a></li>
-        <li class="rv" style="--d:240ms"><a class="row" href="#about" data-scroll="about"><span class="idx">04</span><h3>Teaching</h3><p>Computer Vision TA for EECE/CS 5639 at Northeastern.</p><span class="rb" aria-hidden="true"><svg><use href="#i-aur"/></svg></span></a></li>
-      </ul>
     </div>
   </section>
 
@@ -1317,12 +1322,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   function heroIn() { document.querySelectorAll('[data-hero]').forEach((el) => el.classList.add('in')); }
 
   /* Loader. First visit of a session: thousands of particles swirl in and assemble the name, then camera
-     aperture blades spin open onto the live page. Plays for about 5 s on every visit; reduced motion gets
+     aperture blades spin open onto the live page. Plays for about 5 s on the first visit and a quick shutter after; reduced motion gets
      the short plain loader. Click or any key skips. */
   const loader = document.getElementById('loader');
   const fill = document.getElementById('fill'), count = document.getElementById('count');
   stopScroll();
-  let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  /* Full intro on a visitor's first visit; after that, only the quick shutter (under a second). */
+  let seen = false; try { seen = localStorage.getItem('introSeen') === '1'; localStorage.setItem('introSeen', '1'); } catch (e) {}
   const fancy = !reduce;
   let done = false;
   function finish() {
@@ -1344,7 +1350,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     addEventListener('keydown', function k() { removeEventListener('keydown', k); finish(); });
     setTimeout(finish, 6500); /* safety net if a slow device drops frames */
     /* wait (briefly) for the Onest font so the particles trace the real letterforms */
-    const go = () => runIntro(document.getElementById('fire'), false);
+    const go = () => runIntro(document.getElementById('fire'), seen);
     if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('600 64px Onest'), new Promise((r) => setTimeout(r, 700))]).then(go, go); else go();
   }
 
@@ -1628,20 +1634,21 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     update();
   })();
 
-  /* Stats count up with scroll: 0 when the top meets the bottom of the window, full at the center */
-  const counters = [...document.querySelectorAll('[data-count]')];
-  let lastRun = 0;
-  function runCounters() {
-    const now = performance.now(); if (now - lastRun < 30) return; lastRun = now;
-    const vh = innerHeight;
-    counters.forEach((el) => {
-      const r = el.getBoundingClientRect(), target = parseFloat(el.dataset.count), dec = +el.dataset.dec;
-      const endTop = vh / 2 - r.height / 2;
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh - endTop)));
-      el.textContent = (p * target).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    });
+  /* Stats: the real numbers stay in the page (for search engines, screen readers and anyone without the animation);
+     the first time one scrolls into view it counts up from 0 once. */
+  const fmt = (v, dec) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  if (!reduce && 'IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return; cio.unobserve(en.target);
+      const el = en.target, target = parseFloat(el.dataset.count), dec = +el.dataset.dec, t0 = performance.now();
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(e * target, dec);
+        if (t < 1) requestAnimationFrame(step);
+      })(t0);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
   }
-  addEventListener('scroll', runCounters, { passive: true }); if (lenis) lenis.on('scroll', runCounters); runCounters();
 
   /* Menu overlay */
   const navOv = document.getElementById('navOv'), menuBtn = document.getElementById('menuBtn');
@@ -1944,6 +1951,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   }
   function close() { if (player && ready) player.stopVideo(); on = false; root.classList.remove('on'); card.hidden = true; openBtn.hidden = false; openBtn.setAttribute('aria-expanded', 'false'); barSub.textContent = 'Play while you browse'; }
   openBtn.addEventListener('click', open);
+  var hb = document.getElementById('mHeaderBtn'); if (hb) hb.addEventListener('click', function () { card.hidden ? open() : close(); });
   $('mClose').addEventListener('click', close);
   $('mPlay').addEventListener('click', function () {
     if (!ready) return playFrom('chart', 0);

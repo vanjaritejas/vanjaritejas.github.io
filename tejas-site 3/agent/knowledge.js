@@ -12,8 +12,8 @@ window.TEJAS_KB = (function () {
   var link = function (href, text) { return '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>'; };
 
   /* ---- Fill these in when you're ready. While they are null, the assistant says it doesn't know. ---- */
-  var WORK_AUTHORIZATION = null; /* e.g. 'Tejas is an international student on an F-1 visa and is eligible for co-op through CPT. He does not need sponsorship for a co-op.' */
-  var PAY_EXPECTATIONS = null;   /* e.g. 'For a co-op, Tejas is looking at $X–$Y per hour, depending on the role and location.' */
+  var WORK_AUTHORIZATION = 'Tejas is an international student on an <b>F-1 visa</b>. He is eligible for co-op through <b>CPT</b>, so he does <b>not need sponsorship</b> for a co-op.';
+  var PAY_EXPECTATIONS = 'Tejas is <b>flexible on pay</b> for a co-op and happy to discuss it based on the role and location.';
 
   var facts = {
     name: 'Tejas Prashant Vanjari',
