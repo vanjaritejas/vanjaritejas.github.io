@@ -53,4 +53,10 @@
   grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
   grip.addEventListener('dblclick', function () { setSize(400, 620); save(); });
   addEventListener('resize', function () { if (!win.hidden && !win.classList.contains('max')) setSize(win.offsetWidth, win.offsetHeight); });
+
+  /* Keep the button out of the way of the hero video's own controls: it appears once those scroll off screen. */
+  var tools = document.querySelector('.hero-tools');
+  if (tools && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    fab.parentNode.classList.toggle('tucked', es[0].isIntersecting && win.hidden);
+  }).observe(tools);
 })();

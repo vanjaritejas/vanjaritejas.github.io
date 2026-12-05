@@ -14,6 +14,8 @@
 
 /* Small chat window (opened by the button); shows ask.html?embed=1 */
 .tchat.open .tc-fab{display:none}
+.tchat .tc-fab{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.tchat.tucked .tc-fab{opacity:0;transform:translateY(12px);pointer-events:none}
 .tc-win{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:62;width:400px;height:620px;border-radius:20px;overflow:hidden;background:#0f0f0e;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);animation:tcIn .28s cubic-bezier(.2,.8,.2,1);transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),border-radius .3s}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .tc-win{background:#fff;box-shadow:0 30px 70px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}}
 .tc-win[hidden]{display:none}
