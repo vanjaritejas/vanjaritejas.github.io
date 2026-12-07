@@ -860,6 +860,53 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .works .rays::before{background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(177,95,44,.09) 0deg 3deg,rgba(177,95,44,0) 3deg 11deg)}}
 @media (prefers-reduced-motion: reduce){.works .rays::before{animation:none}}
+
+/* Research */
+.research{background:var(--bg)}
+.research .shell{padding-top:3rem;padding-bottom:5rem}
+.research .ptitle{margin:0 0 2.5rem}
+.rfeat{display:grid;gap:1.25rem;padding:1rem;border-radius:1.75rem;background:#f4efe7;color:#16130f;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 30px 60px -40px rgba(0,0,0,.6)}
+@media (min-width:960px){.rfeat{grid-template-columns:1fr 1.05fr;padding:1.1rem 2.5rem 1.1rem 1.1rem;gap:2.5rem;align-items:start}}
+.rimg{position:relative;border-radius:1.2rem;overflow:hidden;background:#0f0d0c;aspect-ratio:4/3}
+@media (min-width:960px){.rimg{position:sticky;top:6rem;aspect-ratio:16/10}}
+.rimg img{width:100%;height:100%;object-fit:cover;display:block}
+.rimg figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;color:#fff;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.45rem .7rem;border-radius:.6rem}
+.rbody{padding:.5rem .25rem 1rem}
+@media (min-width:960px){.rbody{padding:1.5rem 0}}
+.rrole{display:flex;align-items:center;gap:.5rem;font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#7b736a}
+.rrole .live{width:.5rem;height:.5rem;border-radius:50%;background:#3f9a5b;box-shadow:0 0 0 3px rgba(63,154,91,.18)}
+.rbody h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:.4rem 0 .75rem}
+.rlead{font-size:1rem;line-height:1.6;color:#3a332d}
+.rq{margin-top:1.1rem;padding:.9rem 1rem;border-left:3px solid #b15f2c;background:rgba(177,95,44,.07);border-radius:0 .75rem .75rem 0;font-size:.95rem;line-height:1.5;font-weight:500}
+.rq span{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#97501f;margin-bottom:.25rem;font-weight:400}
+.rsteps{margin-top:1.4rem;display:grid;gap:0;counter-reset:rs}
+.rsteps li{position:relative;display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem;padding:.7rem 0 .7rem 1.6rem;border-top:1px solid #e1d9cc;font-size:.9rem;line-height:1.45}
+.rsteps li:last-child{border-bottom:1px solid #e1d9cc}
+.rsteps li::before{content:"";position:absolute;left:0;top:.95rem;width:.7rem;height:.7rem;border-radius:50%;border:2px solid #b15f2c}
+.rsteps li.done::before{background:#b15f2c}
+.rsteps li.now::before{border-style:dashed;animation:rspin 6s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.rsteps b{font-weight:600}
+.rsteps span{color:#4a423b}
+.rsteps li.now b::after{content:"in progress";display:block;width:max-content;margin-top:.3rem;padding:.1rem .45rem;border-radius:999px;background:rgba(177,95,44,.12);font-family:ui-monospace,Menlo,monospace;font-size:.6rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#97501f}
+@media (max-width:519px){.rsteps li{grid-template-columns:1fr;gap:.15rem}.rsteps li.now b::after{display:inline-block;margin:0 0 0 .4rem;vertical-align:.1em}}
+.rmeta{margin-top:1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#7b736a}
+.rfoot{margin-top:.6rem;font-size:.85rem;color:#6a6159}
+.rgrid{display:grid;gap:1rem;margin-top:1rem}
+@media (min-width:860px){.rgrid{grid-template-columns:1.15fr 1fr}}
+.rcard{padding:1.75rem;border-radius:1.5rem;background:var(--surface);border:1px solid var(--line)}
+.rcard h3{font-size:1.35rem;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:.5rem 0 .6rem}
+.rcard > p:not(.rrole){font-size:.95rem;line-height:1.6;color:rgba(var(--fg-rgb),.78)}
+.rcard .rrole{color:var(--muted)}
+.rdl{display:grid;gap:.7rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.rdl div{display:grid;grid-template-columns:7rem 1fr;gap:.75rem;font-size:.9rem;line-height:1.5}
+.rdl dt{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+@media (max-width:479px){.rdl div{grid-template-columns:1fr;gap:.1rem}}
+.rlist{display:grid;gap:1rem;margin-top:.9rem}
+.rlist li{display:grid;gap:.2rem;padding-left:1rem;border-left:2px solid var(--accent-from)}
+.rlist b{font-weight:600;font-size:.98rem}
+.rlist span{font-size:.88rem;line-height:1.5;color:rgba(var(--fg-rgb),.7)}
+@media (prefers-reduced-motion: reduce){.rsteps li.now::before{animation:none}}
 </style>
 <link rel="stylesheet" href="agent/chat.css">
 </head>
@@ -901,6 +948,7 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
     <nav aria-label="Sections"><ul class="pnav">
       <li><button data-scroll="home" aria-current="page">Home</button></li>
       <li><button data-scroll="works">Work</button></li>
+      <li><button data-scroll="research">Research</button></li>
       <li><button data-scroll="services">What I do</button></li>
       <li><button data-scroll="about">About</button></li>
       <li><button data-scroll="running">Running &amp; vlog</button></li>
@@ -1004,19 +1052,67 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
   <section id="works" class="works" aria-labelledby="worksTitle">
     <div class="rays" aria-hidden="true"></div>
     <div class="shell">
-      <p class="pkick">Project archive · 8 projects</p>
+      <p class="pkick">Project archive · 7 projects</p>
       <h2 class="h2 rv-lines ptitle" id="worksTitle"><span class="ln"><span style="--d:120ms">Things <span class="lite">I’ve built.</span></span></span></h2>
       <div class="deck" id="deck">
 <article class="pcard" style="--i:0"><div class="part"><img class="pimg fit" src="images/projects/visionops.jpg" alt="VisionOps on a street scene: clear view with 16 objects and risk 0.01, then fog with 3 objects and a WARNING at risk 0.70" loading="lazy"><a class="go" href="https://visionops.streamlit.app" target="_blank" rel="noopener" aria-label="Open VisionOps"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">01</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>VisionOps</h3><p class="phook">An object detector that knows when it’s failing.</p><p class="pres">Predicts detector failures with no labels: AUROC 0.943, catching 78% of failures at 6.9% false alarms</p><p class="ptools">YOLO11 / PyTorch / ONNX / FastAPI / Prometheus / Grafana / MLflow</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Fog, glare or a dirty lens can halve a detector’s accuracy, and the model never says so: it just returns fewer, worse boxes.</dd></div><div><dt>Approach</dt><dd>Three checks on every frame: camera health (45 image-quality features plus tamper detection), a failure monitor on YOLO11n’s confidence and embedding drift, and active learning on the frames it flags.</dd></div><div><dt>Result</dt><dd>On 3,200 degraded COCO frames the monitor reached 0.943 AUROC and caught 78% of failures at 6.9% false alarms (1.7% on clean frames).</dd></div></dl></details><div class="plinks"><a href="https://visionops.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/visionops" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
 <article class="pcard" style="--i:1"><div class="part"><img class="pimg" src="images/camera-health.jpg" alt="Camera Health Monitor scoring four dashcam scenes: night, rain, fog and sun glare" loading="lazy"><a class="go" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener" aria-label="Open Camera Health Monitor"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">02</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>Camera Health Monitor</h3><p class="phook">Knows when the camera is blind, and why.</p><p class="pres">About 6 ms per frame (CNN, Apple M5) · names 6 causes of a blind camera</p><p class="ptools">PyTorch / OpenCV / scikit-learn / ONNX / Streamlit</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Cameras on cars and robots go blind from fog, glare, rain or dirt, and the system using them rarely notices.</dd></div><div><dt>Approach</dt><dd>A model scores every frame 0 to 100 and names the cause; alerts only fire when a problem lasts a few frames.</dd></div><div><dt>Result</dt><dd>Runs in real time (about 6 ms per frame for the CNN) with a live web demo anyone can try.</dd></div></dl></details><div class="plinks"><a href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
-<article class="pcard" style="--i:2"><div class="part"><img class="pimg" src="images/herring.jpg" alt="River herring tracked with labelled boxes in underwater video" loading="lazy"><span class="pnum">03</span></div><div class="pbody"><p class="pwhen">Research · 2026 · MIT Sea Grant</p><h3>Counting river herring</h3><p class="phook">Counting fish that won’t stop overlapping.</p><p class="pres">1,700+ annotated assets · YOLO + BoT-SORT counting baseline, ViT in progress</p><p class="ptools">YOLO11 / BoT-SORT / ViT / Roboflow</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Researchers need fish counts from underwater video, but herring swim on top of each other.</dd></div><div><dt>Approach</dt><dd>YOLO detection and BoT-SORT tracking turn tracks into counts; Vision Transformer models are being compared against YOLO.</dd></div><div><dt>Result</dt><dd>Findings presented to faculty every week. The research code is private.</dd></div></dl></details><div class="plinks"><span class="pv">Code is private</span></div></div></article>
-<article class="pcard" style="--i:3"><div class="part"><img class="pimg top" src="images/projects/trustcheck.jpg" alt="Trustcheck home page: hotels with trust grades, listed vs recent-guest scores, and a map of Europe" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener" aria-label="Open Trustcheck"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">04</span></div><div class="pbody"><p class="pwhen">Project · Dec 2026</p><h3>Trustcheck</h3><p class="phook">Can you trust that hotel rating?</p><p class="pres">Review-text model: 0.50★ error, 38% lower than the baseline, on 2,000 held-out reviews</p><p class="ptools">scikit-learn / CLIP / OpenCV / FastAPI / SQLite</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Listing scores drift, and the photos are usually the best room on the best day.</dd></div><div><dt>Approach</dt><dd>Reads every review, compares the listed score with recent guests, looks for fake-review patterns and matches listing photos to guest photos with CLIP, then gives one 0–100 trust score with the evidence.</dd></div><div><dt>Result</dt><dd>On 36 real European hotels (10,644 reviews), 5 get a C or D, like one listed at 7.0 whose recent guests average 6.0.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
-<article class="pcard more" style="--i:4" hidden><div class="part"><img class="pimg top" src="images/projects/tripmate.jpg" alt="TripMate AI live app: a trip search form with saved trips and trending destinations" loading="lazy"><a class="go" href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener" aria-label="Open TripMate AI"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">05</span></div><div class="pbody"><p class="pwhen">Project · Dec 2026</p><h3>TripMate AI</h3><p class="phook">Plans the whole trip, then waits for your yes.</p><p class="pres">Supervisor + parallel specialist agents, with a human approval step before the final plan</p><p class="ptools">LangGraph / MCP / FastAPI / PostgreSQL</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Travel demos stop at “here are some flights”; real plans have to fit together and stay in budget.</dd></div><div><dt>Approach</dt><dd>A guardrail and supervisor pick which agents run (flights, hotels, weather), then budget and itinerary agents build a day-by-day plan that pauses for your approval.</dd></div><div><dt>Result</dt><dd>Revisions re-run only the agents your feedback affects, every trip is checkpointed, and it even works with no API keys in demo mode.</dd></div></dl></details><div class="plinks"><a href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
-<article class="pcard more" style="--i:5" hidden><div class="part"><img class="pimg" src="images/road.jpg" alt="Dashcam frame with detected lanes and tracked cars" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener" aria-label="Open Lane and object detection"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">06</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>Lane and object detection</h3><p class="phook">Holds the lane when the paint disappears.</p><p class="pres">20.2 ms median detection + tracking per frame on a 1,199-frame test video</p><p class="ptools">OpenCV / YOLO / ByteTrack / Python</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Lane detection breaks on glare, worn paint and curves, and a confident guess is worse than no answer.</dd></div><div><dt>Approach</dt><dd>Classical OpenCV lanes with geometry checks, a short “last good lane” hold, YOLO tracking and front-object alerts.</dd></div><div><dt>Result</dt><dd>Lane accepted in 71.8% of frames on the hardest video, with every failure reason logged.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
-<article class="pcard more" style="--i:6" hidden><div class="part"><img class="pimg" src="images/framesong.jpg" alt="A FrameSong film frame: friends redrawn in a 3D animated style" loading="lazy"><a class="go" href="https://framesong.vercel.app" target="_blank" rel="noopener" aria-label="Open FrameSong"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">07</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>FrameSong</h3><p class="phook">Your photos, cut into a film with its own song.</p><p class="pres">Live app: a short animated film from a handful of photos</p><p class="ptools">Next.js / Claude API / Supabase / fal.ai</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Turning a few photos into a short film usually takes editing skills and hours.</dd></div><div><dt>Approach</dt><dd>Claude plans the story, shots and lyrics; each photo is redrawn and animated, then cut to its own song.</dd></div><div><dt>Result</dt><dd>Live on Vercel.</dd></div></dl></details><div class="plinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
-<article class="pcard more" style="--i:7" hidden><div class="part"><img class="pimg right" src="images/vqa.svg" alt="Visual question answering banner: a car image split into patches with a question and two answers" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener" aria-label="Open Visual question answering"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">08</span></div><div class="pbody"><p class="pwhen">In progress · 2026</p><h3>Visual question answering</h3><p class="phook">Is the model actually looking at the picture?</p><p class="pres">ViT + DistilBERT against a question-only baseline on VQA v2</p><p class="ptools">ViT / DistilBERT / PyTorch</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>VQA models can score well by guessing from the question alone.</dd></div><div><dt>Approach</dt><dd>Two models share everything except the image, so the difference shows what seeing adds.</dd></div><div><dt>Result</dt><dd>Training and results are in progress.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard" style="--i:2"><div class="part"><img class="pimg top" src="images/projects/trustcheck.jpg" alt="Trustcheck home page: hotels with trust grades, listed vs recent-guest scores, and a map of Europe" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener" aria-label="Open Trustcheck"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">03</span></div><div class="pbody"><p class="pwhen">Project · Dec 2026</p><h3>Trustcheck</h3><p class="phook">Can you trust that hotel rating?</p><p class="pres">Review-text model: 0.50★ error, 38% lower than the baseline, on 2,000 held-out reviews</p><p class="ptools">scikit-learn / CLIP / OpenCV / FastAPI / SQLite</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Listing scores drift, and the photos are usually the best room on the best day.</dd></div><div><dt>Approach</dt><dd>Reads every review, compares the listed score with recent guests, looks for fake-review patterns and matches listing photos to guest photos with CLIP, then gives one 0–100 trust score with the evidence.</dd></div><div><dt>Result</dt><dd>On 36 real European hotels (10,644 reviews), 5 get a C or D, like one listed at 7.0 whose recent guests average 6.0.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard" style="--i:3"><div class="part"><img class="pimg top" src="images/projects/tripmate.jpg" alt="TripMate AI live app: a trip search form with saved trips and trending destinations" loading="lazy"><a class="go" href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener" aria-label="Open TripMate AI"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">04</span></div><div class="pbody"><p class="pwhen">Project · Dec 2026</p><h3>TripMate AI</h3><p class="phook">Plans the whole trip, then waits for your yes.</p><p class="pres">Supervisor + parallel specialist agents, with a human approval step before the final plan</p><p class="ptools">LangGraph / MCP / FastAPI / PostgreSQL</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Travel demos stop at “here are some flights”; real plans have to fit together and stay in budget.</dd></div><div><dt>Approach</dt><dd>A guardrail and supervisor pick which agents run (flights, hotels, weather), then budget and itinerary agents build a day-by-day plan that pauses for your approval.</dd></div><div><dt>Result</dt><dd>Revisions re-run only the agents your feedback affects, every trip is checkpointed, and it even works with no API keys in demo mode.</dd></div></dl></details><div class="plinks"><a href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:4" hidden><div class="part"><img class="pimg" src="images/road.jpg" alt="Dashcam frame with detected lanes and tracked cars" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener" aria-label="Open Lane and object detection"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">05</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>Lane and object detection</h3><p class="phook">Holds the lane when the paint disappears.</p><p class="pres">20.2 ms median detection + tracking per frame on a 1,199-frame test video</p><p class="ptools">OpenCV / YOLO / ByteTrack / Python</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Lane detection breaks on glare, worn paint and curves, and a confident guess is worse than no answer.</dd></div><div><dt>Approach</dt><dd>Classical OpenCV lanes with geometry checks, a short “last good lane” hold, YOLO tracking and front-object alerts.</dd></div><div><dt>Result</dt><dd>Lane accepted in 71.8% of frames on the hardest video, with every failure reason logged.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:5" hidden><div class="part"><img class="pimg" src="images/framesong.jpg" alt="A FrameSong film frame: friends redrawn in a 3D animated style" loading="lazy"><a class="go" href="https://framesong.vercel.app" target="_blank" rel="noopener" aria-label="Open FrameSong"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">06</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>FrameSong</h3><p class="phook">Your photos, cut into a film with its own song.</p><p class="pres">Live app: a short animated film from a handful of photos</p><p class="ptools">Next.js / Claude API / Supabase / fal.ai</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Turning a few photos into a short film usually takes editing skills and hours.</dd></div><div><dt>Approach</dt><dd>Claude plans the story, shots and lyrics; each photo is redrawn and animated, then cut to its own song.</dd></div><div><dt>Result</dt><dd>Live on Vercel.</dd></div></dl></details><div class="plinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:6" hidden><div class="part"><img class="pimg right" src="images/vqa.svg" alt="Visual question answering banner: a car image split into patches with a question and two answers" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener" aria-label="Open Visual question answering"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">07</span></div><div class="pbody"><p class="pwhen">In progress · 2026</p><h3>Visual question answering</h3><p class="phook">Is the model actually looking at the picture?</p><p class="pres">ViT + DistilBERT against a question-only baseline on VQA v2</p><p class="ptools">ViT / DistilBERT / PyTorch</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>VQA models can score well by guessing from the question alone.</dd></div><div><dt>Approach</dt><dd>Two models share everything except the image, so the difference shows what seeing adds.</dd></div><div><dt>Result</dt><dd>Training and results are in progress.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
       </div>
-      <div class="pmore"><button type="button" id="moreProjects" aria-expanded="false" aria-controls="deck">More projects <span>4</span></button></div>
+      <div class="pmore"><button type="button" id="moreProjects" aria-expanded="false" aria-controls="deck">More projects <span>3</span></button></div>
+    </div>
+  </section>
+
+  <section id="research" class="research" aria-labelledby="researchTitle">
+    <div class="shell">
+      <p class="pkick">Research · MIT Sea Grant &amp; Northeastern</p>
+      <h2 class="h2 rv-lines ptitle" id="researchTitle"><span class="ln"><span style="--d:120ms">Research <span class="lite">I’m part of.</span></span></span></h2>
+
+      <article class="rfeat rv">
+        <figure class="rimg">
+          <img src="images/herring.jpg" alt="Underwater video frame with river herring tracked in labelled boxes" loading="lazy">
+          <figcaption>Underwater frame from a fish passage, herring tracked frame to frame</figcaption>
+        </figure>
+        <div class="rbody">
+          <p class="rrole"><span class="live" aria-hidden="true"></span>Research Assistant · Jan 2026 – now</p>
+          <h3>Counting river herring in underwater video</h3>
+          <p class="rlead">Researchers count herring at fish passages from underwater video. A detector on its own struggles here: the fish swim on top of each other, so one fish gets counted twice or two get counted as one.</p>
+          <p class="rq"><span>The question</span>Can a Vision Transformer tell herring apart and count them better than a YOLO11 pipeline in crowded water?</p>
+          <ol class="rsteps" aria-label="Where the work stands">
+            <li class="done"><b>Annotate</b><span>1,700+ assets labelled and managed in Roboflow</span></li>
+            <li class="done"><b>Detect</b><span>YOLO-based detectors trained on the lab’s video</span></li>
+            <li class="done"><b>Track &amp; count</b><span>BoT-SORT keeps one ID per fish, so tracks become counts</span></li>
+            <li class="now"><b>Classify</b><span>ViT for herring vs. not herring, from fish crops; validation in progress</span></li>
+            <li class="now"><b>Compare</b><span>ViT-based detection against the YOLO pipeline, end to end</span></li>
+          </ol>
+          <p class="rmeta">YOLO11 / BoT-SORT / ViT / Deformable DETR / Roboflow / Python</p>
+          <p class="rfoot">Findings go to faculty every week. The code and data belong to the lab, so they stay private.</p>
+        </div>
+      </article>
+
+      <div class="rgrid">
+        <article class="rcard rv" style="--d:80ms">
+          <p class="rrole">Team study · 4 people</p>
+          <h3>Verification strategies for a multi-agent financial advisor</h3>
+          <p>If one LLM agent checks another’s financial advice, does the advice get more reliable? We compared four setups: no check, self-check, peer check and a dedicated verifier agent.</p>
+          <dl class="rdl">
+            <div><dt>My part</dt><dd>Wrote the project documentation, reviewed code, and gave feedback on the evaluation metrics and the LLM provider integration.</dd></div>
+            <div><dt>How we worked</dt><dd>Branches, pull requests and pytest on every change.</dd></div>
+          </dl>
+        </article>
+        <article class="rcard alt rv" style="--d:160ms">
+          <p class="rrole">Around the research</p>
+          <ul class="rlist">
+            <li><b>Course Assistant, EECE 5639 Computer Vision</b><span>Northeastern · Fall 2026. Helping students through detection and transformer topics I use in the lab.</span></li>
+            <li><b>Global Student Mentor</b><span>OGS Global Student Mentor Program · 2026</span></li>
+            <li><b>Coursework</b><span>Machine Learning, Computer Vision, NLP, Applied Programming &amp; Data Processing for AI</span></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1158,7 +1254,7 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
           <li class="rv" style="--d:0ms"><div class="n"><span data-count="0.943" data-dec="3">0.943</span></div><p class="l">AUROC for VisionOps spotting its own detector failures, with no labels</p></li>
           <li class="rv" style="--d:90ms"><div class="n"><span data-count="1700" data-dec="0">1,700</span><small>+</small></div><p class="l">Annotated assets for the river herring research</p></li>
           <li class="rv" style="--d:180ms"><div class="n"><span data-count="6" data-dec="0">6</span><small>ms</small></div><p class="l">Per frame for the Camera Health Monitor CNN on an Apple M5</p></li>
-          <li class="rv" style="--d:270ms"><div class="n"><span data-count="8" data-dec="0">8</span></div><p class="l">Projects built, 4 of them with a live demo</p></li>
+          <li class="rv" style="--d:270ms"><div class="n"><span data-count="7" data-dec="0">7</span></div><p class="l">Projects built, 4 of them with a live demo</p></li>
         </ul>
       </div>
     </div>
@@ -1178,13 +1274,14 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
         <li><a class="alink" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span>Camera Health Monitor</span></a></li>
         <li><a class="alink" href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener"><span>Trustcheck</span></a></li>
         <li><a class="alink" href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener"><span>TripMate AI</span></a></li>
-        <li><a class="alink" href="#works" data-scroll="works"><span>Counting river herring</span></a></li>
+        <li><a class="alink" href="#research" data-scroll="research"><span>River herring research</span></a></li>
         <li><a class="alink" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener"><span>Lane detection</span></a></li>
         <li><a class="alink" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span>FrameSong</span></a></li>
         <li><a class="alink" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener"><span>Visual question answering</span></a></li>
               </ul></div>
       <div class="fcol"><h4>Me</h4><ul>
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
+        <li><a class="alink" href="#research" data-scroll="research"><span>Research</span></a></li>
         <li><a class="alink" href="#services" data-scroll="services"><span>What I do</span></a></li>
         <li><a class="alink" href="#community" data-scroll="community"><span>Community</span></a></li>
         <li><a class="alink" href="#running" data-scroll="running"><span>Running</span></a></li>
@@ -1234,12 +1331,13 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
   <nav class="shell ov-nav" aria-label="Menu"><ul>
     <li><button data-scroll="home" style="--d:80ms"><span class="i">01</span><span class="lb">Home</span></button></li>
     <li><button data-scroll="works" style="--d:125ms"><span class="i">02</span><span class="lb">Work</span></button></li>
-    <li><button data-scroll="services" style="--d:170ms"><span class="i">03</span><span class="lb">What I do</span></button></li>
-    <li><button data-scroll="about" style="--d:215ms"><span class="i">04</span><span class="lb">About</span></button></li>
-    <li><button data-scroll="running" style="--d:260ms"><span class="i">05</span><span class="lb">Running &amp; vlog</span></button></li>
-    <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener" style="--d:305ms"><span class="i">06</span><span class="lb">Resume</span></a></li>
-    <li><a href="ask.html" style="--d:350ms"><span class="i">07</span><span class="lb">Ask my AI</span></a></li>
-    <li><button data-open-modal style="--d:395ms"><span class="i">08</span><span class="lb">Contact</span></button></li>
+    <li><button data-scroll="research" style="--d:150ms"><span class="i">03</span><span class="lb">Research</span></button></li>
+    <li><button data-scroll="services" style="--d:170ms"><span class="i">04</span><span class="lb">What I do</span></button></li>
+    <li><button data-scroll="about" style="--d:215ms"><span class="i">05</span><span class="lb">About</span></button></li>
+    <li><button data-scroll="running" style="--d:260ms"><span class="i">06</span><span class="lb">Running &amp; vlog</span></button></li>
+    <li><a href="Tejas_Vanjari_Resume.pdf" target="_blank" rel="noopener" style="--d:305ms"><span class="i">07</span><span class="lb">Resume</span></a></li>
+    <li><a href="ask.html" style="--d:350ms"><span class="i">08</span><span class="lb">Ask my AI</span></a></li>
+    <li><button data-open-modal style="--d:395ms"><span class="i">09</span><span class="lb">Contact</span></button></li>
   </ul></nav>
   <div class="shell ov-bot"><span>Boston time — <span data-time>9:41am</span></span><button data-open-modal>Email me →</button></div>
 </div>
