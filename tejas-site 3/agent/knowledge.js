@@ -56,13 +56,19 @@ window.TEJAS_KB = (function () {
     { id: 'hometown', keys: ['where is he from', 'where are you from', 'hometown', 'home town', 'india', 'indian', 'pune', 'grew up', 'native', 'nationality'],
       answer: 'Tejas is from India. He studied and worked in <b>Pune</b> before moving to Boston for his master’s at Northeastern.' },
 
-    { id: 'skills', keys: ['skills', 'skill', 'tech stack', 'stack', 'technologies', 'tools', 'languages', 'programming', 'python', 'pytorch', 'opencv', 'yolo', 'vit', 'transformers', 'sql', 'docker', 'fastapi', 'tableau', 'good at', 'expertise'],
-      answer: '<b>Languages:</b> Python, SQL.<br><b>ML & vision:</b> PyTorch, YOLO, Vision Transformers, OpenCV, scikit-learn, BoT-SORT/ByteTrack, Roboflow, Hugging Face.<br><b>AI & agents:</b> LangGraph, RAG, MCP, OpenAI API, Pinecone, Tavily.<br><b>Backend & tools:</b> FastAPI, PostgreSQL, Pandas, NumPy, Docker, Git, Tableau.',
+    { id: 'skills', keys: ['skills', 'skill', 'tech stack', 'stack', 'technologies', 'tools', 'languages', 'programming', 'python', 'pytorch', 'opencv', 'yolo', 'vit', 'transformers', 'sql', 'docker', 'fastapi', 'tableau', 'mlflow', 'prometheus', 'grafana', 'clip', 'good at', 'expertise'],
+      answer: '<b>Languages:</b> Python, SQL.<br><b>ML & vision:</b> PyTorch, YOLO, Vision Transformers, OpenCV, scikit-learn, BoT-SORT/ByteTrack, Roboflow, Hugging Face.<br><b>AI & agents:</b> LangGraph, RAG, MCP, OpenAI API, Pinecone, Tavily.<br><b>MLOps:</b> MLflow, Prometheus, Grafana, Docker, GitHub Actions.<br><b>Backend & tools:</b> FastAPI, Streamlit, PostgreSQL, Pandas, NumPy, Git, Tableau.',
       chips: ['Projects', 'Research'] },
 
     { id: 'projects', keys: ['~projects', '~project', 'portfolio', '~built', '~build', 'work samples', 'what has he made', 'github projects', '~demos', '~demo'],
-      answer: 'A few highlights:<br>• <b>Camera Health Monitor</b>: scores every camera frame 0–100 and names the cause (fog, glare, rain, dirt, darkness, blur). ' + link('https://camera-health-monitor.streamlit.app', 'Live demo') + '<br>• <b>Counting river herring</b>: YOLO + BoT-SORT + ViT on crowded underwater video, with MIT Sea Grant.<br>• <b>Lane & object detection</b>: OpenCV lanes, YOLO tracking and driver alerts.<br>• <b>FrameSong</b>: photos into a short film with its own song. ' + link('https://framesong.vercel.app', 'Live app') + '<br>• <b>Agentic RAG Copilot</b> and a <b>multi-agent travel planner</b> (LangGraph, MCP).',
-      chips: ['Camera Health Monitor', 'River herring', 'RAG Copilot'] },
+      answer: 'A few highlights:<br>• <b>VisionOps</b>: a detector that predicts its own failures (0.943 AUROC). ' + link('https://visionops.streamlit.app', 'Live demo') + '<br>• <b>Camera Health Monitor</b>: scores every camera frame 0–100 and names the cause. ' + link('https://camera-health-monitor.streamlit.app', 'Live demo') + '<br>• <b>Counting river herring</b>: YOLO + BoT-SORT + ViT on crowded underwater video, with MIT Sea Grant.<br>• <b>Trustcheck</b>: a 0–100 trust score for hotel ratings from reviews and photos.<br>• <b>TripMate AI</b>: a multi-agent trip planner that waits for your approval. ' + link('https://tripmate-ai-wje7.onrender.com', 'Live demo') + '<br>• Also: lane & object detection, FrameSong, and an Agentic RAG Copilot.',
+      chips: ['VisionOps', 'River herring', 'Trustcheck'] },
+
+    { id: 'visionops', keys: ['visionops', 'vision ops', 'failure monitor', 'failing', 'failure', 'active learning', 'mlops', 'yolo11', 'knows when it'],
+      answer: '<b>VisionOps</b> is an object detector that knows when it’s failing. It checks camera health on every frame, predicts with no labels whether YOLO11n is missing objects (from its confidence and embedding drift), and picks frames for active learning. On 3,200 degraded COCO frames the monitor reached <b>0.943 AUROC</b> and caught <b>78% of failures at 6.9% false alarms</b>. Served with FastAPI, Prometheus and Grafana. ' + link('https://visionops.streamlit.app', 'Live demo') + ' · ' + link('https://github.com/vanjaritejas/visionops', 'Code') },
+
+    { id: 'trust', keys: ['trustcheck', 'trust check', 'hotel', 'hotels', 'rating', 'ratings', 'reviews', 'fake review', 'fake reviews', 'booking', 'multimodal'],
+      answer: '<b>Trustcheck</b> asks: can you trust that hotel rating? It reads every review, compares the listed score with what recent guests say, looks for fake-review patterns and matches listing photos to guest photos with CLIP, then gives one 0–100 trust score with the evidence. Its review-text model has a <b>0.50★ average error</b>, 38% lower than the baseline, on 2,000 held-out reviews. ' + link('https://github.com/vanjaritejas/hotel-multimodal-rating', 'Code') },
 
     { id: 'camera', keys: ['camera health', 'camera health monitor', 'camera', 'fog', 'glare', 'lens', 'degradation', 'dashcam', 'health monitor'],
       answer: '<b>Camera Health Monitor</b> knows when a camera can’t see, and why. It scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur, and raises stable early alerts. Built with PyTorch, OpenCV, scikit-learn, ONNX and Streamlit. ' + link('https://camera-health-monitor.streamlit.app', 'Try the live demo') + ' · ' + link('https://github.com/vanjaritejas/camera-health-monitor', 'Code') },
@@ -81,7 +87,7 @@ window.TEJAS_KB = (function () {
       answer: 'The <b>Agentic RAG Copilot for IT Support</b> answers questions over documents: OpenAI embeddings, Pinecone retrieval and LangGraph orchestration, with LLM relevance grading and a self-correcting loop that rewrites the query and searches the web (Tavily) instead of giving a low-confidence answer. A FastAPI backend and web UI show answers, sources and the workflow trace.' },
 
     { id: 'travel', keys: ['travel', 'tripmate', 'trip', 'multi-agent', 'multi agent', 'multiagent', 'agents', 'agent', 'langgraph', 'mcp server'],
-      answer: 'Tejas built a <b>multi-agent travel planner</b> in LangGraph: flight, hotel, weather and itinerary agents coordinated by a supervisor that picks only the agents a query needs, with real-time APIs over remote, local and custom MCP servers, input guardrails, human approval before booking, and PostgreSQL checkpointing. ' + link('https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph', 'Code') },
+      answer: '<b>TripMate AI</b> is a multi-agent travel planner in LangGraph. Describe a trip in plain words and a supervisor sends it to flight, hotel and weather agents, then budget and itinerary agents build a day-by-day plan that <b>pauses for your approval</b>. Revisions re-run only the agents your feedback affects, and every trip is checkpointed. ' + link('https://tripmate-ai-wje7.onrender.com', 'Live demo') + ' · ' + link('https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph', 'Code') },
 
     { id: 'vqa', keys: ['vqa', 'visual question', 'question answering bot', 'distilbert'],
       answer: '<b>Visual question answering</b> (in progress) asks whether the model actually looks at the image: a ViT + DistilBERT model against a question-only baseline on VQA v2. ' + link('https://github.com/vanjaritejas/Visual-Question-Answering-Bot', 'Code') },
@@ -157,7 +163,7 @@ window.TEJAS_KB = (function () {
   var starters = ['Who is Tejas?', 'Is he open to co-ops?', 'Projects', 'Skills', 'Contact'];
   var chipMap = { 'Projects': 'projects', 'Education': 'education', 'GPA': 'gpa', 'Research': 'herring', 'Skills': 'skills', 'Contact': 'contact', 'Resume': 'resume',
     'Work authorization': 'workauth', 'Is he open to co-ops?': 'coop', 'Camera Health Monitor': 'camera', 'River herring': 'herring', 'RAG Copilot': 'rag',
-    'Teaching': 'teaching', 'Running': 'running', 'Vlog': 'vlog', 'Who is Tejas?': 'about' };
+    'Teaching': 'teaching', 'VisionOps': 'visionops', 'Trustcheck': 'trust', 'Running': 'running', 'Vlog': 'vlog', 'Who is Tejas?': 'about' };
 
   return { facts: facts, topics: topics, smalltalk: smalltalk, starters: starters, chipMap: chipMap };
 })();

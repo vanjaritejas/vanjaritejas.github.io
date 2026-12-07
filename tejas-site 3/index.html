@@ -581,50 +581,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .vcap .s{margin-top:.25rem;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .vcap .s b{color:#f3b48a;font-weight:500}
 
-/* ===== Selected work: sliding carousel (focused cards, faded neighbours, arrows) ===== */
-.works .h2{margin-bottom:2.5rem}
-.wcar{position:relative;--pad:max(1.25rem,calc((100vw - 88rem) / 2 + 2rem));--gap:1.5rem;--cw:calc(100vw - var(--pad) * 2 - 2.5rem)}
-@media (min-width:640px){.wcar{--cw:calc((100vw - var(--pad) * 2) * .72)}}
-@media (min-width:1024px){.wcar{--cw:calc((min(100vw,88rem) - 4rem - var(--gap)) / 2)}}
-.wtrack{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:2px var(--pad) 2.5rem;scrollbar-width:none;overscroll-behavior-x:contain}
-.wtrack::-webkit-scrollbar{display:none}
-.wcard{flex:0 0 var(--cw);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-card-sm);background:var(--surface);box-shadow:0 0 0 1px var(--line);transition:opacity .5s ease}
-.wcard.dim{opacity:.38}
-.wimg{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:#0a0a0a}
-.wimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.wimg img.fit-r{object-position:100% 50%}
-@media (hover:hover){.wcard:not(.dim) .wimg:hover img{transform:scale(1.04)}}
-.wimg .chip{position:absolute;left:1rem;top:1rem;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:9999px;background:rgba(10,10,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:.6875rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.wimg .chip .live{width:.45rem;height:.45rem}
-.wbody{position:relative;flex:1;display:flex;flex-direction:column;gap:.75rem;padding:1.5rem 1.5rem 1.4rem;border-top:1px solid var(--line)}
-@media (min-width:640px){.wbody{padding:1.75rem 2rem 1.6rem}}
-.wbody .k{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg-rgb),.58)}
-.wbody h3{font-size:1.5rem;font-weight:600;letter-spacing:-.015em;line-height:1.15}
-@media (min-width:640px){.wbody h3{font-size:1.75rem}}
-.wbody p.d{font-size:.9375rem;line-height:1.6;color:rgba(var(--fg-rgb),.75)}
-.wtags{display:flex;flex-wrap:wrap;gap:.4rem}
-.wtags span{border:1px solid var(--line);border-radius:9999px;padding:.3rem .7rem;font-size:.75rem;color:rgba(var(--fg-rgb),.75)}
-.wlinks{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:auto;padding-top:.5rem}
-.wlinks a,.wlinks span{display:inline-flex;align-items:center;gap:.3rem;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.wlinks a{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
-.wlinks a svg{font-size:.85rem;transition:transform .3s}
-@media (hover:hover){.wlinks a:hover svg{transform:translateX(3px)}}
-.wlinks span{color:rgba(var(--fg-rgb),.5);font-weight:500}
-.warr{position:absolute;top:calc(var(--cw) * .3125);z-index:5;width:3.25rem;height:3.25rem;display:grid;place-items:center;border-radius:9999px;background:var(--bg);color:var(--fg);box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px var(--line);font-size:1.1rem;transform:translateY(-50%);transition:opacity .3s,transform .3s}
-.warr.prev{left:calc(var(--pad) - 1.625rem)}
-.warr.next{right:calc(var(--pad) - 1.625rem)}
-.warr.prev svg{transform:scaleX(-1)}
-.warr:disabled{opacity:0;pointer-events:none}
-@media (hover:hover){.warr:hover{transform:translateY(-50%) scale(1.08)}}
-@media (max-width:639px){.warr{display:none}}
-.wfoot{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:-.5rem}
-.wdots{display:flex;gap:.35rem}
-.wdots button{height:.3rem;width:.5rem;border-radius:9999px;background:rgba(var(--fg-rgb),.2);transition:all .3s}
-.wdots button.on{width:1.5rem;background:var(--accent)}
-.wcount{font-size:.75rem;font-weight:500;letter-spacing:.06em;color:rgba(var(--fg-rgb),.55);font-variant-numeric:tabular-nums}
-.art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 70% 80% at 30% 20%,#2b3a4a 0%,#0d131a 70%)}
-.art svg{width:78%;height:auto}
-
 /* ===== Running: photo card grid ===== */
 .bento{display:grid;gap:1.25rem}
 @media (min-width:768px){.bento{grid-template-columns:1fr 1fr}}
@@ -792,6 +748,94 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 .band .band-h{margin:1.25rem 0 2.5rem}
 .band .shell{padding-top:3rem}
 .wbody .wres{margin-top:-.35rem;font-size:.8125rem;font-weight:600;color:var(--accent);letter-spacing:.005em}
+
+/* ===== Projects: stacked deck (each card slides up over the last) ===== */
+.works .shell{padding-top:3rem}
+.pkick{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(var(--fg-rgb),.55);margin-bottom:.9rem}
+.ptitle{font-weight:700;letter-spacing:-.035em}
+.ptitle .lite{font-weight:300;color:rgba(var(--fg-rgb),.55)}
+.works .ptitle{margin:0 0 2.5rem}
+.deck{display:grid;gap:1.5rem}
+.pcard{position:sticky;top:calc(5.5rem + var(--i) * 1rem);display:grid;gap:1rem;padding:1rem;border-radius:1.75rem;background:#f4efe7;color:#16130f;box-shadow:0 -24px 60px -34px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.04);transform-origin:50% 0;will-change:transform}
+.pcard[hidden]{display:none}
+@media (min-width:860px){.pcard{grid-template-columns:1.1fr 1fr;align-items:center;padding:1.1rem 2.25rem 1.1rem 1.1rem}}
+.part{position:relative;overflow:hidden;border-radius:1.2rem;aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#2a1c12 0%,#14110f 72%)}
+.part svg{width:84%;height:auto}
+.part .go{position:absolute;right:.85rem;top:.85rem;width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:9999px;background:#f4efe7;color:#16130f;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.part .go svg{width:1rem;height:1rem}
+.part .go:hover{transform:rotate(45deg) scale(1.05)}
+.pnum{position:absolute;right:.85rem;bottom:.85rem;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;padding:.3rem .6rem;border-radius:9999px;border:1px solid rgba(243,180,138,.35);color:#f3b48a}
+.pwhen{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#7b736a}
+.pbody h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;letter-spacing:-.025em;margin:.25rem 0 .3rem;line-height:1.1}
+.phook{font-size:1.05rem;color:#4b443d}
+.pres{margin-top:.7rem;font-size:.85rem;font-weight:600;color:#97501f}
+.ptools{margin-top:.8rem;padding-top:.8rem;border-top:1px solid #e1d9cc;font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#7b736a}
+.pbody details{margin-top:.85rem}
+.pbody summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:600;color:#97501f}
+.pbody summary::-webkit-details-marker{display:none}
+.pbody summary::before{content:"+";display:grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:9999px;border:1px solid currentColor;font-size:.85rem;line-height:1}
+.pbody details[open] summary::before{content:"−"}
+.pnotes{display:grid;gap:.55rem;margin-top:.8rem}
+.pnotes div{display:grid;grid-template-columns:5.5rem 1fr;gap:.75rem;font-size:.875rem;line-height:1.5}
+.pnotes dt{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8a8178;padding-top:.15rem}
+.pnotes dd{color:#2d2824}
+@media (max-width:479px){.pnotes div{grid-template-columns:1fr;gap:.1rem}}
+.plinks{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1rem}
+.plinks a{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#97501f;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.plinks a svg{width:.8rem;height:.8rem}
+.plinks .pv{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#8a8178}
+.pmore{display:flex;justify-content:center;margin-top:2rem}
+.pmore button{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.4rem;border-radius:9999px;font-size:.9rem;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .25s}
+.pmore button:hover{background:var(--surface)}
+.pmore button span{display:grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .4rem;border-radius:9999px;background:var(--accent);color:#fff;font-size:.75rem}
+.pmore[hidden]{display:none}
+.part .pulse{animation:apulse 2.4s ease-in-out infinite}
+@keyframes apulse{0%,100%{opacity:.35}50%{opacity:1}}
+.part .dash{stroke-dasharray:6 6;animation:adash 1.6s linear infinite}
+@keyframes adash{to{stroke-dashoffset:-24}}
+.part .swim{animation:aswim 4s ease-in-out infinite}
+@keyframes aswim{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.part .fog{animation:afog 5s ease-in-out infinite}
+@keyframes afog{0%,100%{opacity:.05}60%{opacity:.5}}
+.part .lose{animation:alose 5s ease-in-out infinite}
+.part .lose2{animation:alose 5s ease-in-out infinite -1s}
+@keyframes alose{0%,40%{opacity:1}65%,90%{opacity:.08}100%{opacity:1}}
+.part .risk{transform-origin:50% 100%;transform-box:fill-box;animation:arisk 5s ease-in-out infinite}
+@keyframes arisk{0%,30%{transform:scaleY(.2)}70%,90%{transform:scaleY(.95)}100%{transform:scaleY(.2)}}
+.part .ring{animation:aring 3s ease-in-out infinite alternate}
+@keyframes aring{from{stroke-dasharray:60 277}to{stroke-dasharray:130 277}}
+
+/* ===== Toolkit: wheel ===== */
+.toolkit .shell{padding-block:1rem 5rem}
+@media (min-width:1024px){.toolkit .shell{padding-bottom:7rem}}
+.tk{display:grid;gap:1.5rem;border-radius:2rem;background:var(--surface);box-shadow:0 0 0 1px var(--line);padding:1.75rem;overflow:hidden}
+@media (min-width:900px){.tk{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:3rem;padding:3rem}.tk-head{grid-column:1/-1}}
+.tk .ptitle{margin-top:0}
+.tk-panel{border-radius:1.25rem;background:var(--bg);box-shadow:0 0 0 1px var(--line);padding:1.6rem;min-height:15rem;align-self:center}
+.tk-panel .idx{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:rgba(var(--fg-rgb),.55)}
+.tk-panel h3{font-size:1.85rem;font-weight:700;letter-spacing:-.02em;margin:.4rem 0 1.1rem}
+.tk-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.tk-chips span{font-size:.875rem;padding:.42rem .85rem;border-radius:9999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+.tk-panel p{margin-top:1.1rem;font-size:.9rem;color:rgba(var(--fg-rgb),.62)}
+.tk-in{animation:tkin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wheel{position:relative;height:21rem;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.wheel:active{cursor:grabbing}
+.wheel:focus-visible{box-shadow:0 0 0 2px var(--accent);border-radius:1rem}
+.whint{margin-top:.6rem;font-size:.8rem;color:rgba(var(--fg-rgb),.5)}
+.wheel{--r:15rem}
+@media (min-width:560px){.wheel{--r:19rem}}
+.wheel ul{list-style:none;position:absolute;left:calc(30% - var(--r));top:52%;width:0;height:0}
+@media (max-width:559px){.wheel ul{left:calc(8% - var(--r))}.wheel li{font-size:1.15rem}}
+.wheel li{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-size:1.3rem;font-weight:500;color:rgba(var(--fg-rgb),.45);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,color .3s}
+.wheel li span{display:inline-block;transform:translate(var(--r),-50%);padding:.25rem .5rem;cursor:pointer}
+.wheel li.on{color:var(--fg);font-weight:600}
+.wheel li.on span::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:9999px;background:var(--accent);margin-right:.6rem;vertical-align:.2em}
+.warrows{position:absolute;right:0;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.45rem}
+.warrows button{width:2.3rem;height:2.3rem;border-radius:9999px;box-shadow:inset 0 0 0 1px var(--line);color:rgba(var(--fg-rgb),.6);transition:color .2s,box-shadow .2s}
+.warrows button:hover{color:var(--fg);box-shadow:inset 0 0 0 1px var(--accent)}
+.tk-plain{margin-top:1rem;display:grid;gap:.4rem;font-size:.9rem}
+@media (prefers-reduced-motion: reduce){.part *{animation:none!important}.pcard{transform:none!important;filter:none!important}}
 </style>
 <link rel="stylesheet" href="agent/chat.css">
 </head>
@@ -928,10 +972,6 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
           </div>
           <button class="pill pill-outline has-arrow" data-open-modal>Get in touch<span class="badge"><svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></span></button>
         </div>
-        <div class="built rv" style="--d:300ms">
-          <p class="lbl">Built with</p>
-          <ul><li>PyTorch</li><li>OpenCV</li><li>YOLO</li><li>BoT-SORT</li><li>Vision Transformers</li><li>Hugging Face</li><li>Python</li></ul>
-        </div>
       </div>
     </div>
   </section>
@@ -950,79 +990,33 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 
   <section id="works" class="works" aria-labelledby="worksTitle">
     <div class="shell">
-      <div class="center">
-        <h2 class="h2 rv-lines" id="worksTitle"><span class="ln"><span style="--d:120ms">Things I’ve built</span></span></h2>
+      <p class="pkick">Project archive · 8 projects</p>
+      <h2 class="h2 rv-lines ptitle" id="worksTitle"><span class="ln"><span style="--d:120ms">Things <span class="lite">I’ve built.</span></span></span></h2>
+      <div class="deck" id="deck">
+<article class="pcard" style="--i:0"><div class="part"><svg viewBox="0 0 320 200" fill="none"><rect x="30" y="30" width="190" height="140" rx="10" fill="#1b1512" stroke="#3a2a1e"/><rect x="30" y="30" width="190" height="140" rx="10" fill="#d8d2c8" opacity=".16" class="fog"/><rect x="52" y="70" width="54" height="40" rx="3" stroke="#3ddc97" stroke-width="1.6"/><text x="52" y="66" fill="#3ddc97" font-family="JetBrains Mono,monospace" font-size="9">car 0.91</text><rect x="122" y="92" width="34" height="52" rx="3" stroke="#3ddc97" stroke-width="1.6" class="lose"/><text x="122" y="88" fill="#3ddc97" font-family="JetBrains Mono,monospace" font-size="9" class="lose">person 0.48</text><rect x="168" y="62" width="36" height="28" rx="3" stroke="#f3b48a" stroke-width="1.6" stroke-dasharray="4 3" class="lose2"/><g transform="translate(236 46)"><rect width="66" height="108" rx="10" fill="#1d1612" stroke="#3a2a1e"/><text x="10" y="20" fill="#a3a19c" font-family="Onest,sans-serif" font-size="9">failure risk</text><rect x="22" y="30" width="22" height="64" rx="5" fill="#2b2119"/><rect x="22" y="30" width="22" height="64" rx="5" fill="url(#rk)" class="risk"/><text x="10" y="104" fill="#f3b48a" font-family="JetBrains Mono,monospace" font-size="9">WARNING</text></g><defs><linearGradient id="rk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cf8047"/><stop offset="1" stop-color="#e5533d"/></linearGradient></defs></svg><a class="go" href="https://visionops.streamlit.app" target="_blank" rel="noopener" aria-label="Open VisionOps"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">01</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>VisionOps</h3><p class="phook">An object detector that knows when it’s failing.</p><p class="pres">Predicts detector failures with no labels: AUROC 0.943, catching 78% of failures at 6.9% false alarms</p><p class="ptools">YOLO11 / PyTorch / ONNX / FastAPI / Prometheus / Grafana / MLflow</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Fog, glare or a dirty lens can halve a detector’s accuracy, and the model never says so: it just returns fewer, worse boxes.</dd></div><div><dt>Approach</dt><dd>Three checks on every frame: camera health (45 image-quality features plus tamper detection), a failure monitor on YOLO11n’s confidence and embedding drift, and active learning on the frames it flags.</dd></div><div><dt>Result</dt><dd>On 3,200 degraded COCO frames the monitor reached 0.943 AUROC and caught 78% of failures at 6.9% false alarms (1.7% on clean frames).</dd></div></dl></details><div class="plinks"><a href="https://visionops.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/visionops" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard" style="--i:1"><div class="part"><svg viewBox="0 0 320 200" fill="none"><rect x="40" y="48" width="150" height="104" rx="12" stroke="#f3b48a" stroke-width="2"/><circle cx="115" cy="100" r="30" stroke="#f3b48a" stroke-width="2"/><circle cx="115" cy="100" r="16" fill="#cf8047" opacity=".25"/><path d="M90 76 140 124" stroke="#f3b48a" stroke-width="2" stroke-linecap="round" class="pulse"/><rect x="150" y="36" width="26" height="14" rx="3" stroke="#f3b48a" stroke-width="2"/><g transform="translate(215 64)"><rect width="76" height="72" rx="10" fill="#1d1612" stroke="#3a2a1e"/><text x="12" y="26" fill="#f3b48a" font-family="JetBrains Mono,monospace" font-size="16" font-weight="600">71.0</text><text x="12" y="42" fill="#a3a19c" font-family="Onest,sans-serif" font-size="9">health</text><rect x="12" y="50" width="52" height="5" rx="2.5" fill="#3a2a1e"/><rect x="12" y="50" width="37" height="5" rx="2.5" fill="#cf8047"/><text x="12" y="66" fill="#a3a19c" font-family="Onest,sans-serif" font-size="8">cause: fog</text></g></svg><a class="go" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener" aria-label="Open Camera Health Monitor"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">02</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>Camera Health Monitor</h3><p class="phook">Knows when the camera is blind, and why.</p><p class="pres">About 6 ms per frame (CNN, Apple M5) · names 6 causes of a blind camera</p><p class="ptools">PyTorch / OpenCV / scikit-learn / ONNX / Streamlit</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Cameras on cars and robots go blind from fog, glare, rain or dirt, and the system using them rarely notices.</dd></div><div><dt>Approach</dt><dd>A model scores every frame 0 to 100 and names the cause; alerts only fire when a problem lasts a few frames.</dd></div><div><dt>Result</dt><dd>Runs in real time (about 6 ms per frame for the CNN) with a live web demo anyone can try.</dd></div></dl></details><div class="plinks"><a href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard" style="--i:2"><div class="part"><svg viewBox="0 0 320 200" fill="none"><g class="swim"><path d="M50 80c14-14 40-16 58-4l14-8v32l-14-8c-18 12-44 10-58-12z" fill="#cf8047" opacity=".7"/><rect x="42" y="58" width="88" height="48" rx="4" stroke="#3ddc97" stroke-width="1.6"/><text x="42" y="54" fill="#3ddc97" font-family="JetBrains Mono,monospace" font-size="10">id 07</text></g><g class="swim" style="animation-delay:-1.3s"><path d="M150 120c14-14 40-16 58-4l14-8v32l-14-8c-18 12-44 10-58-12z" fill="#f3b48a" opacity=".75"/><path d="M168 132c14-12 36-12 50-2l12-6v26l-12-6c-14 10-36 8-50-12z" fill="#cf8047" opacity=".55"/><rect x="142" y="98" width="96" height="58" rx="4" stroke="#f3b48a" stroke-width="1.6" stroke-dasharray="5 4"/><text x="142" y="94" fill="#f3b48a" font-family="JetBrains Mono,monospace" font-size="10">id 15 occluded</text></g><text x="222" y="48" fill="#a3a19c" font-family="JetBrains Mono,monospace" font-size="12">tracking…</text></svg><span class="pnum">03</span></div><div class="pbody"><p class="pwhen">Research · 2026 · MIT Sea Grant</p><h3>Counting river herring</h3><p class="phook">Counting fish that won’t stop overlapping.</p><p class="pres">1,700+ annotated assets · YOLO + BoT-SORT counting baseline, ViT in progress</p><p class="ptools">YOLO11 / BoT-SORT / ViT / Roboflow</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Researchers need fish counts from underwater video, but herring swim on top of each other.</dd></div><div><dt>Approach</dt><dd>YOLO detection and BoT-SORT tracking turn tracks into counts; Vision Transformer models are being compared against YOLO.</dd></div><div><dt>Result</dt><dd>Findings presented to faculty every week. The research code is private.</dd></div></dl></details><div class="plinks"><span class="pv">Code is private</span></div></div></article>
+<article class="pcard" style="--i:3"><div class="part"><svg viewBox="0 0 320 200" fill="none"><g transform="translate(34 44)"><rect width="150" height="112" rx="12" fill="#1d1612" stroke="#3a2a1e"/><rect x="12" y="12" width="126" height="40" rx="6" fill="#2b2119"/><path d="M22 44l14-16 10 10 10-8 14 14" stroke="#a3a19c" stroke-width="1.4"/><text x="12" y="72" fill="#a3a19c" font-family="Onest,sans-serif" font-size="9">listed score</text><text x="100" y="72" fill="#f1f0ee" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">7.0</text><text x="12" y="92" fill="#a3a19c" font-family="Onest,sans-serif" font-size="9">recent guests</text><text x="100" y="92" fill="#f3b48a" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" class="pulse">6.0</text></g><g transform="translate(246 100)"><circle r="44" stroke="#2b2119" stroke-width="9"/><circle r="44" stroke="#cf8047" stroke-width="9" stroke-linecap="round" stroke-dasharray="130 277" transform="rotate(-90)" class="ring"/><text x="0" y="4" text-anchor="middle" fill="#f1f0ee" font-family="JetBrains Mono,monospace" font-size="20" font-weight="600">47</text><text x="0" y="20" text-anchor="middle" fill="#a3a19c" font-family="Onest,sans-serif" font-size="8">trust · D</text></g></svg><a class="go" href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener" aria-label="Open Trustcheck"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">04</span></div><div class="pbody"><p class="pwhen">Project · Dec 2026</p><h3>Trustcheck</h3><p class="phook">Can you trust that hotel rating?</p><p class="pres">Review-text model: 0.50★ error, 38% lower than the baseline, on 2,000 held-out reviews</p><p class="ptools">scikit-learn / CLIP / OpenCV / FastAPI / SQLite</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Listing scores drift, and the photos are usually the best room on the best day.</dd></div><div><dt>Approach</dt><dd>Reads every review, compares the listed score with recent guests, looks for fake-review patterns and matches listing photos to guest photos with CLIP, then gives one 0–100 trust score with the evidence.</dd></div><div><dt>Result</dt><dd>On 36 real European hotels (10,644 reviews), 5 get a C or D, like one listed at 7.0 whose recent guests average 6.0.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:4" hidden><div class="part"><svg viewBox="0 0 320 200" fill="none"><path d="M40 150C90 40 230 40 280 130" stroke="#f3b48a" stroke-width="2" class="dash"/><circle cx="40" cy="150" r="8" fill="#cf8047"/><circle cx="120" cy="80" r="7" fill="#f1f0ee"/><circle cx="190" cy="66" r="7" fill="#f1f0ee"/><circle cx="246" cy="90" r="7" fill="#f1f0ee"/><circle cx="280" cy="130" r="11" fill="#3ddc97"/><path d="M274 130l4 4 8-8" stroke="#0d0d0c" stroke-width="2.4" stroke-linecap="round"/><g font-family="Onest,sans-serif" font-size="10" fill="#a3a19c"><text x="104" y="64">flights</text><text x="174" y="50">hotels</text><text x="230" y="76">weather</text><text x="254" y="158">you approve</text></g></svg><a class="go" href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener" aria-label="Open TripMate AI"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">05</span></div><div class="pbody"><p class="pwhen">Project · Dec 2026</p><h3>TripMate AI</h3><p class="phook">Plans the whole trip, then waits for your yes.</p><p class="pres">Supervisor + parallel specialist agents, with a human approval step before the final plan</p><p class="ptools">LangGraph / MCP / FastAPI / PostgreSQL</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Travel demos stop at “here are some flights”; real plans have to fit together and stay in budget.</dd></div><div><dt>Approach</dt><dd>A guardrail and supervisor pick which agents run (flights, hotels, weather), then budget and itinerary agents build a day-by-day plan that pauses for your approval.</dd></div><div><dt>Result</dt><dd>Revisions re-run only the agents your feedback affects, every trip is checkpointed, and it even works with no API keys in demo mode.</dd></div></dl></details><div class="plinks"><a href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:5" hidden><div class="part"><svg viewBox="0 0 320 200" fill="none"><path d="M60 190 150 40M260 190 170 40" stroke="#3a2a1e" stroke-width="3"/><path d="M60 190 150 40" stroke="#f3b48a" stroke-width="3" stroke-dasharray="14 10" class="dash"/><path d="M260 190 170 40" stroke="#f3b48a" stroke-width="3" opacity=".35" stroke-dasharray="4 8"/><path d="M95 190 150 60 170 60 225 190z" fill="#cf8047" opacity=".14"/><rect x="138" y="96" width="44" height="30" rx="4" stroke="#3ddc97" stroke-width="1.6"/><text x="128" y="90" fill="#3ddc97" font-family="JetBrains Mono,monospace" font-size="10">car 0.96 · 16 m</text><text x="200" y="176" fill="#a3a19c" font-family="JetBrains Mono,monospace" font-size="10">lane held</text></svg><a class="go" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener" aria-label="Open Lane and object detection"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">06</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>Lane and object detection</h3><p class="phook">Holds the lane when the paint disappears.</p><p class="pres">20.2 ms median detection + tracking per frame on a 1,199-frame test video</p><p class="ptools">OpenCV / YOLO / ByteTrack / Python</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Lane detection breaks on glare, worn paint and curves, and a confident guess is worse than no answer.</dd></div><div><dt>Approach</dt><dd>Classical OpenCV lanes with geometry checks, a short “last good lane” hold, YOLO tracking and front-object alerts.</dd></div><div><dt>Result</dt><dd>Lane accepted in 71.8% of frames on the hardest video, with every failure reason logged.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:6" hidden><div class="part"><svg viewBox="0 0 320 200" fill="none"><g stroke="#f3b48a" stroke-width="1.6"><rect x="40" y="62" width="64" height="76" rx="8" fill="#1d1612"/><rect x="128" y="52" width="64" height="96" rx="8" fill="#241911"/><rect x="216" y="62" width="64" height="76" rx="8" fill="#1d1612"/></g><path d="M104 100h24M192 100h24" stroke="#cf8047" stroke-width="2" class="dash"/><path d="M150 112v-34l22-5v34" stroke="#f3b48a" stroke-width="2.2" stroke-linecap="round"/><circle cx="146" cy="113" r="5" fill="#f3b48a"/><circle cx="168" cy="108" r="5" fill="#f3b48a"/><path d="M52 124l12-16 10 10 8-6 10 12" stroke="#a3a19c" stroke-width="1.4"/><path d="M228 124l12-16 10 10 8-6 10 12" stroke="#a3a19c" stroke-width="1.4"/></svg><a class="go" href="https://framesong.vercel.app" target="_blank" rel="noopener" aria-label="Open FrameSong"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">07</span></div><div class="pbody"><p class="pwhen">Project · Nov 2026</p><h3>FrameSong</h3><p class="phook">Your photos, cut into a film with its own song.</p><p class="pres">Live app: a short animated film from a handful of photos</p><p class="ptools">Next.js / Claude API / Supabase / fal.ai</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>Turning a few photos into a short film usually takes editing skills and hours.</dd></div><div><dt>Approach</dt><dd>Claude plans the story, shots and lyrics; each photo is redrawn and animated, then cut to its own song.</dd></div><div><dt>Result</dt><dd>Live on Vercel.</dd></div></dl></details><div class="plinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
+<article class="pcard more" style="--i:7" hidden><div class="part"><svg viewBox="0 0 320 200" fill="none"><g stroke="#3a2a1e"><path d="M40 50h100v100H40z"/><path d="M65 50v100M90 50v100M115 50v100M40 75h100M40 100h100M40 125h100"/></g><circle cx="90" cy="100" r="22" fill="#cf8047" opacity=".35" class="pulse"/><path d="M160 100h30" stroke="#f3b48a" stroke-width="2" class="dash"/><rect x="196" y="62" width="96" height="30" rx="15" fill="#1d1612" stroke="#3a2a1e"/><text x="208" y="81" fill="#a3a19c" font-family="Onest,sans-serif" font-size="10">what color is it?</text><rect x="196" y="106" width="70" height="30" rx="15" fill="#cf8047"/><text x="212" y="125" fill="#fff" font-family="Onest,sans-serif" font-size="11" font-weight="600">red</text></svg><a class="go" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener" aria-label="Open Visual question answering"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">08</span></div><div class="pbody"><p class="pwhen">In progress · 2026</p><h3>Visual question answering</h3><p class="phook">Is the model actually looking at the picture?</p><p class="pres">ViT + DistilBERT against a question-only baseline on VQA v2</p><p class="ptools">ViT / DistilBERT / PyTorch</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>VQA models can score well by guessing from the question alone.</dd></div><div><dt>Approach</dt><dd>Two models share everything except the image, so the difference shows what seeing adds.</dd></div><div><dt>Result</dt><dd>Training and results are in progress.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
       </div>
+      <div class="pmore"><button type="button" id="moreProjects" aria-expanded="false" aria-controls="deck">More projects <span>4</span></button></div>
     </div>
-    <div class="wcar rv" id="wcar">
-      <button class="warr prev" type="button" aria-label="Previous project" data-dir="-1"><svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-      <button class="warr next" type="button" aria-label="Next project" data-dir="1"><svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-      <ul class="wtrack" id="wtrack" aria-label="Projects">
-        <li class="wcard">
-          <a class="wimg" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/camera-health.jpg" alt="" width="960" height="540" loading="lazy"><span class="chip"><span class="live"></span>Live demo</span></a>
-          <div class="wbody">
-            <p class="k">Project · 2026</p>
-            <h3>Camera Health Monitor</h3>
-            <p class="wres">About 6 ms per frame (CNN, Apple M5) · names 6 causes of a blind camera</p>
-            <p class="d">Tells you when a camera can’t see properly, and why: fog, glare, rain, dirt on the lens, darkness or blur. Every frame gets a score from 0 to 100.</p>
-            <div class="wtags"><span>PyTorch</span><span>OpenCV</span><span>scikit-learn</span><span>ONNX</span><span>Streamlit</span></div>
-            <div class="wlinks"><a href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-ar"/></svg></a><a href="https://github.com/vanjaritejas/camera-health-monitor" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-          </div>
-        </li>
-        <li class="wcard">
-          <div class="wimg"><img src="images/herring.jpg" alt="" loading="lazy"><span class="chip">Research</span></div>
-          <div class="wbody">
-            <p class="k">Research · 2026 · MIT Sea Grant</p>
-            <h3>Counting river herring</h3>
-            <p class="wres">1,700+ annotated assets · YOLO + BoT-SORT counting baseline, ViT in progress</p>
-            <p class="d">Counting fish that swim on top of each other in crowded underwater video, with Northeastern and MIT Sea Grant.</p>
-            <div class="wtags"><span>YOLO</span><span>BoT-SORT</span><span>ViT</span><span>Roboflow</span></div>
-            <div class="wlinks"><span>Research code is private</span></div>
-          </div>
-        </li>
-        <li class="wcard">
-          <a class="wimg" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/road.jpg" alt="" loading="lazy"></a>
-          <div class="wbody">
-            <p class="k">Project · 2026</p>
-            <h3>Lane and object detection</h3>
-            <p class="wres">20.2 ms median detection + tracking per frame on a 1,199-frame test video</p>
-            <p class="d">OpenCV lanes with a last-good-lane fallback, YOLO tracking and front-object alerts, tested on three road videos.</p>
-            <div class="wtags"><span>OpenCV</span><span>YOLO</span><span>ByteTrack</span><span>Python</span></div>
-            <div class="wlinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-          </div>
-        </li>
-        <li class="wcard">
-          <a class="wimg" href="https://framesong.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/framesong.jpg" alt="" loading="lazy"><span class="chip"><span class="live"></span>Live app</span></a>
-          <div class="wbody">
-            <p class="k">Project · 2026</p>
-            <h3>FrameSong</h3>
-            <p class="d">Turns a few photos into a short film with its own song. Claude plans the story, shots and lyrics; each photo is redrawn and animated shot by shot.</p>
-            <div class="wtags"><span>Next.js</span><span>Claude API</span><span>Supabase</span><span>fal.ai</span></div>
-            <div class="wlinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-ar"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-          </div>
-        </li>
-        <li class="wcard">
-          <a class="wimg" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="fit-r" src="images/vqa.svg" alt="" loading="lazy"><span class="chip">In progress</span></a>
-          <div class="wbody">
-            <p class="k">In progress · 2026</p>
-            <h3>Visual question answering</h3>
-            <p class="d">Does the model actually look? ViT + DistilBERT against a question-only baseline on VQA v2.</p>
-            <div class="wtags"><span>ViT</span><span>DistilBERT</span><span>PyTorch</span></div>
-            <div class="wlinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-          </div>
-        </li>
-        <li class="wcard">
-          <a class="wimg" href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="art"><svg viewBox="0 0 400 220" fill="none"><path d="M40 170 C 120 40, 280 40, 360 150" stroke="#f3b48a" stroke-width="2" stroke-dasharray="6 8"/><g font-family="Onest,system-ui,sans-serif" font-size="13" fill="#fff"><circle cx="40" cy="170" r="9" fill="#cf8047"/><text x="40" y="200" text-anchor="middle">Request</text><circle cx="130" cy="82" r="9" fill="#fff"/><text x="130" y="62" text-anchor="middle">Flights</text><circle cx="215" cy="64" r="9" fill="#fff"/><text x="215" y="44" text-anchor="middle">Hotels</text><circle cx="295" cy="88" r="9" fill="#fff"/><text x="295" y="68" text-anchor="middle">Ground</text><circle cx="360" cy="150" r="11" fill="#3ddc97"/><path d="M354 150l4 4 8-8" stroke="#0d131a" stroke-width="2.4"/><text x="360" y="182" text-anchor="middle">You approve</text></g></svg></span><span class="chip">In progress</span></a>
-          <div class="wbody">
-            <p class="k">In progress · 2026</p>
-            <h3>TripMate AI</h3>
-            <p class="d">A multi-agent travel planner that searches flights, hotels and ground transport, checks the itinerary fits together, and books only after you approve.</p>
-            <div class="wtags"><span>LangGraph</span><span>MCP</span><span>Python</span></div>
-            <div class="wlinks"><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-          </div>
-        </li>
-      </ul>
-      <div class="wfoot"><div class="wdots" id="wdots"></div><span class="wcount" id="wcount" aria-live="polite">01 / 06</span></div>
+  </section>
+
+  <section id="toolkit" class="toolkit" aria-labelledby="toolsTitle">
+    <div class="shell">
+      <div class="tk rv">
+        <div class="tk-head"><p class="pkick">The toolkit</p><h2 class="h2 ptitle" id="toolsTitle">Tools <span class="lite">I work with.</span></h2><p class="whint">Drag or scroll the wheel. Arrow keys work too.</p></div>
+        <div class="tk-panel" id="tkPanel" aria-live="polite"></div>
+        <div class="wheel" id="wheel" tabindex="0" role="listbox" aria-label="Tool categories. Use the arrow keys to turn the wheel.">
+          <ul id="wheelList"><li data-i="0" role="option"><span>Computer vision</span></li><li data-i="1" role="option"><span>Deep learning</span></li><li data-i="2" role="option"><span>AI &amp; agents</span></li><li data-i="3" role="option"><span>MLOps</span></li><li data-i="4" role="option"><span>Apps &amp; backend</span></li><li data-i="5" role="option"><span>Languages &amp; data</span></li></ul>
+          <div class="warrows"><button type="button" data-d="-1" aria-label="Previous category">↑</button><button type="button" data-d="1" aria-label="Next category">↓</button></div>
+        </div>
+      </div>
+      <noscript><ul class="tk-plain"><li><b>Computer vision:</b> YOLO11, Vision Transformers, OpenCV, CLIP, BoT-SORT, ByteTrack, Roboflow</li><li><b>Deep learning:</b> PyTorch, Hugging Face, ONNX, scikit-learn</li><li><b>AI &amp; agents:</b> LangGraph, RAG, MCP, OpenAI API, Claude API, Pinecone, Tavily</li><li><b>MLOps:</b> MLflow, Prometheus, Grafana, Docker, GitHub Actions</li><li><b>Apps &amp; backend:</b> FastAPI, Streamlit, Next.js, PostgreSQL, SQLite, Supabase</li><li><b>Languages &amp; data:</b> Python, SQL, Pandas, NumPy, Tableau, Git</li></ul></noscript>
     </div>
   </section>
 
@@ -1154,12 +1148,14 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
     <div class="fcols">
       <div><div class="fbrand"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tejas Vanjari</div><p class="ftag">MS in AI student at Northeastern. Thanks for scrolling all the way down.</p></div>
       <div class="fcol"><h4>Work</h4><ul>
+        <li><a class="alink" href="https://visionops.streamlit.app" target="_blank" rel="noopener"><span>VisionOps</span></a></li>
         <li><a class="alink" href="https://camera-health-monitor.streamlit.app" target="_blank" rel="noopener"><span>Camera Health Monitor</span></a></li>
+        <li><a class="alink" href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener"><span>Trustcheck</span></a></li>
+        <li><a class="alink" href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener"><span>TripMate AI</span></a></li>
         <li><a class="alink" href="#works" data-scroll="works"><span>Counting river herring</span></a></li>
         <li><a class="alink" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener"><span>Lane detection</span></a></li>
         <li><a class="alink" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span>FrameSong</span></a></li>
-        <li><a class="alink" href="#vlog" data-scroll="vlog"><span>Tejas Vlog in USA</span></a></li>
-      </ul></div>
+              </ul></div>
       <div class="fcol"><h4>Me</h4><ul>
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
         <li><a class="alink" href="#services" data-scroll="services"><span>What I do</span></a></li>
@@ -1778,44 +1774,6 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 })();
 </script>
 <script>
-/* Selected work carousel: arrows, dots, counter, and fading for cards that are only partly in view */
-(function () {
-  var track = document.getElementById('wtrack'); if (!track) return;
-  var cards = [].slice.call(track.children), wrap = document.getElementById('wcar');
-  var prev = wrap.querySelector('.prev'), next = wrap.querySelector('.next');
-  var dots = document.getElementById('wdots'), count = document.getElementById('wcount');
-  var n = cards.length, pad = function (x) { return (x < 10 ? '0' : '') + x; };
-  cards.forEach(function (c, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Go to project ' + (i + 1));
-    b.addEventListener('click', function () { go(i); }); dots.appendChild(b);
-  });
-  function step() { return cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
-  function current() { return Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / step()))); }
-  function go(i) { track.scrollTo({ left: i * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-  function update() {
-    var i = current(), max = track.scrollWidth - track.clientWidth - 4;
-    prev.disabled = track.scrollLeft <= 4; next.disabled = track.scrollLeft >= max;
-    [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
-    count.textContent = pad(i + 1) + ' / ' + pad(n);
-  }
-  [prev, next].forEach(function (b) { b.addEventListener('click', function () { go(current() + Number(b.dataset.dir)); }); });
-  var t; track.addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(update); }, { passive: true });
-  track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
-  });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { en.target.classList.toggle('dim', en.intersectionRatio < 0.85); });
-    }, { root: track, threshold: [0, 0.85, 1] });
-    cards.forEach(function (c) { io.observe(c); });
-  }
-  /* keep focused links in view */
-  track.addEventListener('focusin', function (e) { var c = e.target.closest('.wcard'); if (c && c.classList.contains('dim')) go(cards.indexOf(c)); });
-  addEventListener('resize', update); update();
-})();
-</script>
-<script>
 /* Music: full songs through YouTube's official embedded player (kept visible while it plays).
    Visitors pick their country (we guess from their browser) to hear that country's top songs from the
    weekly YouTube Music chart. Nothing loads or plays until the visitor opens the player. */
@@ -2007,5 +1965,76 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 })();
 </script>
 <script src="agent/dock.js" defer></script>
+<script>
+/* Projects: cards shrink and dim a little as the next one stacks on top; "More projects" reveals the rest.
+   Toolkit: a wheel of categories turned by drag, scroll, arrow keys or click. */
+(function () {
+  var deck = document.getElementById('deck'); if (!deck) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cards = function () { return [].slice.call(deck.querySelectorAll('.pcard:not([hidden])')); };
+  var ticking = false;
+  function stack() {
+    ticking = false; if (reduce) return;
+    var cs = cards();
+    cs.forEach(function (c, i) {
+      var nxt = cs[i + 1];
+      if (!nxt) { c.style.transform = ''; c.style.filter = ''; return; }
+      var gap = nxt.getBoundingClientRect().top - c.getBoundingClientRect().top;
+      var cover = Math.max(0, Math.min(1, 1 - gap / c.offsetHeight));
+      c.style.transform = cover ? 'scale(' + (1 - cover * 0.06).toFixed(3) + ')' : '';
+      c.style.filter = cover ? 'brightness(' + (1 - cover * 0.28).toFixed(3) + ')' : '';
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(stack); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); stack();
+  var more = document.getElementById('moreProjects');
+  if (more) more.addEventListener('click', function () {
+    [].forEach.call(deck.querySelectorAll('.pcard.more'), function (c) { c.hidden = false; });
+    more.parentNode.hidden = true; req();
+  });
+
+  var TOOLS = [
+    ['Computer vision', ['YOLO11', 'Vision Transformers', 'OpenCV', 'CLIP', 'BoT-SORT', 'ByteTrack', 'Roboflow'], 'Detection, tracking and counting in hard video.'],
+    ['Deep learning', ['PyTorch', 'Hugging Face', 'ONNX', 'scikit-learn'], 'Training and exporting the models behind the demos.'],
+    ['AI & agents', ['LangGraph', 'RAG', 'MCP', 'OpenAI API', 'Claude API', 'Pinecone', 'Tavily'], 'Retrieval assistants and multi-agent planners.'],
+    ['MLOps', ['MLflow', 'Prometheus', 'Grafana', 'Docker', 'GitHub Actions'], 'Keeping an eye on models once they are running.'],
+    ['Apps & backend', ['FastAPI', 'Streamlit', 'Next.js', 'PostgreSQL', 'SQLite', 'Supabase'], 'Turning a model into something people can use.'],
+    ['Languages & data', ['Python', 'SQL', 'Pandas', 'NumPy', 'Tableau', 'Git'], 'Python for almost everything.']
+  ];
+  var wheel = document.getElementById('wheel'), list = document.getElementById('wheelList'), panel = document.getElementById('tkPanel');
+  if (!wheel) return;
+  var n = TOOLS.length, STEP = 22, cur = 0;
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  function turn(to) {
+    cur = ((to % n) + n) % n;
+    [].forEach.call(list.children, function (li, i) {
+      var off = i - cur; if (off > n / 2) off -= n; if (off < -n / 2) off += n;
+      li.style.transform = 'rotate(' + (off * STEP) + 'deg)';
+      li.style.opacity = Math.max(0.12, 1 - Math.abs(off) * 0.27);
+      li.classList.toggle('on', off === 0); li.setAttribute('aria-selected', String(off === 0));
+    });
+    var t = TOOLS[cur];
+    panel.innerHTML = '<div class="tk-in"><p class="idx">' + String(cur + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') + '</p><h3>' + esc(t[0]) + '</h3><div class="tk-chips">' +
+      t[1].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div><p>' + esc(t[2]) + '</p></div>';
+  }
+  list.addEventListener('click', function (e) { var li = e.target.closest('li'); if (li) turn(+li.dataset.i); });
+  wheel.querySelector('.warrows').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) turn(cur + +b.dataset.d); });
+  wheel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); turn(cur + 1); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); turn(cur - 1); }
+  });
+  var lock = 0;
+  wheel.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) < 4) return;
+    e.preventDefault(); e.stopPropagation();
+    var now = Date.now(); if (now - lock < 380) return; lock = now; turn(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+  var y0 = null;
+  wheel.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; y0 = e.clientY; try { wheel.setPointerCapture(e.pointerId); } catch (_) {} });
+  wheel.addEventListener('pointermove', function (e) { if (y0 == null) return; var d = e.clientY - y0; if (Math.abs(d) > 38) { turn(cur + (d < 0 ? 1 : -1)); y0 = e.clientY; } });
+  wheel.addEventListener('pointerup', function () { y0 = null; }); wheel.addEventListener('pointercancel', function () { y0 = null; });
+  turn(0);
+})();
+</script>
 </body>
 </html>
