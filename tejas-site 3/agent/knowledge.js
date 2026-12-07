@@ -74,7 +74,7 @@ window.TEJAS_KB = (function () {
       answer: '<b>Camera Health Monitor</b> knows when a camera can’t see, and why. It scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur, and raises stable early alerts. Built with PyTorch, OpenCV, scikit-learn, ONNX and Streamlit. ' + link('https://camera-health-monitor.streamlit.app', 'Try the live demo') + ' · ' + link('https://github.com/vanjaritejas/camera-health-monitor', 'Code') },
 
     { id: 'herring', keys: ['herring', 'fish', 'mit sea grant', 'sea grant', 'underwater', 'research', 'research assistant', 'ra', 'counting fish'],
-      answer: 'Since January 2026 Tejas has been a <b>Research Assistant with MIT Sea Grant and Northeastern</b>. He counts river herring that swim on top of each other in crowded underwater video: he built Python pipelines for fish-passage analysis, manages 1,700+ annotated assets in Roboflow, and trained YOLO detectors with BoT-SORT tracking.',
+      answer: 'Since Summer 2026 Tejas has been a <b>Research Assistant with MIT Sea Grant and Northeastern</b>. He counts river herring that swim on top of each other in crowded underwater video: he built Python pipelines for fish-passage analysis, manages 1,700+ annotated assets in Roboflow, and trained YOLO detectors with BoT-SORT tracking.',
       more: 'He is now building a Vision Transformer (ViT) pipeline (fish-crop prep, preprocessing and training) for herring vs. non-herring classification, and a ViT-based detector to compare with the YOLO detection, tracking and counting pipeline. He presents findings to faculty weekly. The research code is private.' },
 
     { id: 'lane', keys: ['lane', 'lanes', 'lane detection', 'object detection', 'driver', 'self driving', 'autonomous', 'adas', 'road'],
@@ -96,7 +96,7 @@ window.TEJAS_KB = (function () {
       answer: 'Tejas contributed to a 4-person research project comparing four LLM verification strategies (none, self, peer, dedicated verifier) for reliability in a multi-agent financial advisory system. He wrote the documentation and reviewed code and evaluation design.' },
 
     { id: 'experience', keys: ['experience', 'work experience', 'worked', 'previous job', 'industry', 'vedkalp', 'junior engineer', 'manufacturing', 'company', 'employer', 'career'],
-      answer: 'Tejas has two kinds of experience:<br>• <b>Research Assistant</b>, MIT Sea Grant & Northeastern (Jan 2026 – present): computer vision for counting river herring.<br>• <b>Junior Engineer, Manufacturing & Equipment Ops</b>, Vedkalp Techno Plast, Pune (Apr 2024 – Oct 2025): diagnosed equipment failures, built Tableau KPI dashboards, and trained and supervised 10+ colleagues.',
+      answer: 'Tejas has two kinds of experience:<br>• <b>Research Assistant</b>, MIT Sea Grant & Northeastern (Summer 2026 – present): computer vision for counting river herring.<br>• <b>Junior Engineer, Manufacturing & Equipment Ops</b>, Vedkalp Techno Plast, Pune (Apr 2024 – Oct 2025): diagnosed equipment failures, built Tableau KPI dashboards, and trained and supervised 10+ colleagues.',
       chips: ['Research', 'Teaching'] },
 
     { id: 'teaching', keys: ['teaching', 'ta', 'teaching assistant', 'course assistant', 'eece 5639', '5639', 'mentor', 'mentorship'],
