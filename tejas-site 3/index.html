@@ -912,6 +912,26 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 .rlist b{font-weight:600;font-size:.98rem}
 .rlist span{font-size:.88rem;line-height:1.5;color:rgba(var(--fg-rgb),.7)}
 @media (prefers-reduced-motion: reduce){.rsteps li.now::before{animation:none}}
+
+.rfacts2{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1.1rem}
+.rfacts2 li{padding:.7rem .75rem;border-radius:.8rem;background:#ece5d9}
+.rfacts2 b{display:block;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rfacts2 span{font-size:.72rem;color:#6a6159;line-height:1.3;display:block}
+@media (max-width:519px){.rfacts2{grid-template-columns:repeat(2,1fr)}}
+.rres{grid-column:1/-1;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid #e1d9cc}
+.rres-h{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#97501f;margin-bottom:.75rem}
+.rtable{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rtable table{width:100%;min-width:30rem;border-collapse:collapse;font-size:.92rem}
+.rtable th,.rtable td{padding:.65rem .8rem;text-align:right;border-bottom:1px solid #e1d9cc;font-variant-numeric:tabular-nums}
+.rtable th[scope=row]{text-align:left;font-weight:500;color:#3a332d}
+.rtable thead th{font-family:ui-monospace,Menlo,monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#7b736a;font-weight:500}
+.rtable td.win{font-weight:700;color:#97501f}
+.rtake{margin-top:1rem;font-size:.95rem;line-height:1.6;color:#2d2824;max-width:62rem}
+@media (max-width:959px){.rbody .rcol + .rcol{margin-top:1.25rem}}
+.rfeat{grid-template-columns:minmax(0,1fr)}
+.rbody > *{min-width:0}
+@media (min-width:960px){.rbody{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media (max-width:599px){.rtable table{min-width:0;font-size:.8rem}.rtable th,.rtable td{padding:.55rem .35rem}.rtable thead th{font-size:.6rem;letter-spacing:.02em}.rtable th[scope=row]{width:38%}}
 </style>
 <link rel="stylesheet" href="agent/chat.css">
 </head>
@@ -1013,7 +1033,7 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
           <h2 class="h2 rv-lines" id="resTitle"><span class="ln"><span style="--d:80ms">My resume</span></span></h2>
           <ul class="rfacts rv" style="--d:200ms">
             <li><span>Education</span><b>MS in Artificial Intelligence, Computer Vision · Northeastern, Dec 2027</b></li>
-            <li><span>Research</span><b>Research Assistant · MIT Sea Grant &amp; Northeastern, since Jan 2026</b></li>
+            <li><span>Research</span><b>Research Assistant · MIT Sea Grant &amp; Northeastern, since Summer 2026</b></li>
             <li><span>Experience</span><b>Junior Engineer, Manufacturing &amp; Equipment Ops · Vedkalp Techno Plast, Pune, Apr 2024 – Oct 2025</b></li>
             <li><span>Teaching</span><b>Course Assistant, EECE 5639 Computer Vision · Fall 2026</b></li>
             <li><span>Skills</span><b>Python, PyTorch, YOLO, ViT, OpenCV, LangGraph, RAG, FastAPI</b></li>
@@ -1037,29 +1057,51 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 
       <article class="rfeat rv">
         <figure class="rimg">
-          <video id="herringVid" muted loop playsinline preload="none" poster="video/herring-poster.jpg" aria-label="Lab footage from the Milford fish passage with YOLO11-L boxes: blue for herring, orange for non-herring">
+          <video id="herringVid" muted loop playsinline preload="none" poster="video/herring-poster.jpg" aria-label="Footage from the Milford fish passage with the lab's YOLO11-L boxes: blue for herring, orange for non-herring">
             <source src="video/herring-yolo.mp4" type="video/mp4">
           </video>
           <button type="button" class="rplay" id="herringBtn" aria-label="Play video"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
-          <figcaption>Real footage from the Milford fish passage, run through my YOLO11-L model. Blue boxes are herring, orange are non-herring. Watch for two fish overlapping and getting one box.</figcaption>
+          <figcaption>New footage from the Milford fish passage (no labels yet), run through the lab’s YOLO11-L model. Blue boxes are herring, orange are non-herring. Watch for two fish overlapping and getting one box.</figcaption>
         </figure>
         <div class="rbody">
           <div class="rcol">
-          <p class="rrole"><span class="live" aria-hidden="true"></span>Research Assistant · Jan 2026 – now</p>
-          <h3>Counting river herring in underwater video</h3>
-          <p class="rlead">Researchers count herring at fish passages from underwater video. A detector on its own struggles here: the fish swim on top of each other, so one fish gets counted twice or two get counted as one.</p>
-          <p class="rq"><span>The question</span>Can a Vision Transformer tell herring apart and count them better than a YOLO11 pipeline in crowded water?</p>
+          <p class="rrole"><span class="live" aria-hidden="true"></span>Research Assistant · Summer 2026 – now</p>
+          <h3>Can a Vision Transformer beat YOLO at spotting river herring?</h3>
+          <p class="rlead">The lab counts migrating river herring from underwater video at rivers across Massachusetts: detect each fish, track it with BoT-SORT, then count. The hard part is telling herring from other fish, and crowded schools where fish swim on top of each other.</p>
+          <p class="rq"><span>What I tested</span>Three ways to find and label fish, all scored on 190 videos the models never trained on: the lab’s YOLO11-L, YOLO plus a ViT that relabels each box, and a ViTDet detector that sees the whole frame.</p>
+          <ul class="rfacts2">
+            <li><b>190</b><span>unseen test videos</span></li>
+            <li><b>24,357</b><span>test frames</span></li>
+            <li><b>10,344</b><span>training images</span></li>
+            <li><b>6</b><span>rivers</span></li>
+          </ul>
           </div>
           <div class="rcol">
           <ol class="rsteps" aria-label="Where the work stands">
-            <li class="done"><b>Annotate</b><span>1,700+ assets labelled and managed in Roboflow</span></li>
-            <li class="done"><b>Detect</b><span>YOLO11 models label each fish herring or non-herring</span></li>
-            <li class="done"><b>Track &amp; count</b><span>BoT-SORT keeps one ID per fish, so tracks become counts</span></li>
-            <li class="now"><b>Classify</b><span>ViT for herring vs. not herring, from fish crops; validation in progress</span></li>
-            <li class="now"><b>Compare</b><span>ViT-based detection against the YOLO pipeline, end to end</span></li>
+            <li class="done"><b>Fair test set</b><span>Held out 190 videos with no overlap with training, so scores aren’t inflated</span></li>
+            <li class="done"><b>YOLO baseline</b><span>Scored the lab’s three YOLO11-L models (different tail-weighted losses)</span></li>
+            <li class="done"><b>YOLO + ViT</b><span>A ViT-Base relabels each YOLO box as herring or not. It didn’t beat YOLO alone.</span></li>
+            <li class="done"><b>ViTDet</b><span>MAE-pretrained ViT-Base with a Faster R-CNN head, trained on 10,344 images. Best overall.</span></li>
+            <li class="now"><b>Crowds &amp; counts</b><span>Fixing ViTDet on crowded schools, calibrating its confidence, comparing fish counts on the Milford videos</span></li>
           </ol>
-          <p class="rmeta">YOLO11 / BoT-SORT / ViT / Deformable DETR / Roboflow / Python</p>
-          <p class="rfoot">Findings go to faculty every week. The code and full dataset belong to the lab, so they stay private.</p>
+          </div>
+          <div class="rres">
+            <p class="rres-h">Results on the 190 unseen videos</p>
+            <div class="rtable" role="region" aria-label="Results table" tabindex="0">
+            <table>
+              <thead><tr><th scope="col"></th><th scope="col">YOLO alone</th><th scope="col">YOLO + ViT</th><th scope="col">ViTDet</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Overall mAP50</th><td>0.38</td><td>0.35</td><td class="win">0.49</td></tr>
+                <tr><th scope="row">Non-herring mAP50</th><td>0.22</td><td>0.16</td><td class="win">0.29</td></tr>
+                <tr><th scope="row">Herring found</th><td>55%</td><td>55%</td><td class="win">77%</td></tr>
+                <tr><th scope="row">Right when it says “herring”</th><td class="win">90%</td><td>89%</td><td>43%</td></tr>
+                <tr><th scope="row">Hard crowded video (mAP50)</th><td class="win">0.18–0.30</td><td>0.22–0.28</td><td>0.03</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="rtake"><b>What I learned:</b> a Vision Transformer helps when it sees the whole frame (ViTDet finds far more herring) and hurts when it only sees a crop. YOLO is still more precise and much better on crowded schools, so neither one wins for counting yet.</p>
+            <p class="rmeta">PyTorch / ViT-Base / ViTDet (MAE) / Faster R-CNN / YOLO11 / BoT-SORT / SLURM on V100, H200 and T4 GPUs</p>
+            <p class="rfoot">The YOLO models were trained by labmates; I built the test set, the ViT models and the evaluation. Data: the public MIT Sea Grant River Herring dataset. The code stays private.</p>
           </div>
         </div>
       </article>
