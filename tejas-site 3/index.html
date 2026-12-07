@@ -866,13 +866,18 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 .research .shell{padding-top:3rem;padding-bottom:5rem}
 .research .ptitle{margin:0 0 2.5rem}
 .rfeat{display:grid;gap:1.25rem;padding:1rem;border-radius:1.75rem;background:#f4efe7;color:#16130f;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 30px 60px -40px rgba(0,0,0,.6)}
-@media (min-width:960px){.rfeat{grid-template-columns:1fr 1.05fr;padding:1.1rem 2.5rem 1.1rem 1.1rem;gap:2.5rem;align-items:start}}
-.rimg{position:relative;border-radius:1.2rem;overflow:hidden;background:#0f0d0c;aspect-ratio:4/3}
-@media (min-width:960px){.rimg{position:sticky;top:6rem;aspect-ratio:16/10}}
-.rimg img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:960px){.rfeat{padding:1.1rem;gap:1.5rem}}
+.rimg{position:relative;border-radius:1.2rem;overflow:hidden;background:#0f0d0c;aspect-ratio:1348/662}
+
+.rimg video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.rplay{position:absolute;top:.75rem;right:.75rem;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(10,10,10,.55);color:#fff;font-size:.7rem;letter-spacing:-.1em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rplay:hover{background:rgba(10,10,10,.75)}
+
 .rimg figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;color:#fff;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.45rem .7rem;border-radius:.6rem}
+@media (max-width:639px){.rimg{aspect-ratio:auto}.rimg video{aspect-ratio:1348/662;height:auto}.rimg figcaption{position:static;border-radius:0;background:#1a1614;backdrop-filter:none;-webkit-backdrop-filter:none;padding:.7rem .85rem;line-height:1.5}}
+.rplay svg{width:1rem;height:1rem;fill:currentColor;display:block;margin:auto}
 .rbody{padding:.5rem .25rem 1rem}
-@media (min-width:960px){.rbody{padding:1.5rem 0}}
+@media (min-width:960px){.rbody{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;padding:.75rem 1.4rem 1.5rem}.rbody .rsteps{margin-top:0}}
 .rrole{display:flex;align-items:center;gap:.5rem;font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#7b736a}
 .rrole .live{width:.5rem;height:.5rem;border-radius:50%;background:#3f9a5b;box-shadow:0 0 0 3px rgba(63,154,91,.18)}
 .rbody h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:.4rem 0 .75rem}
@@ -1074,23 +1079,30 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 
       <article class="rfeat rv">
         <figure class="rimg">
-          <img src="images/projects/herring-school.jpg" alt="A dense school of river herring, the fish crossing over and under each other" loading="lazy">
-          <figcaption>A school of river herring. This is why counting them is hard: they cross over and under each other.</figcaption>
+          <video id="herringVid" muted loop playsinline preload="none" poster="video/herring-poster.jpg" aria-label="Lab footage from the Milford fish passage with YOLO11-L boxes: blue for herring, orange for non-herring">
+            <source src="video/herring-yolo.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="rplay" id="herringBtn" aria-label="Play video"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <figcaption>Real footage from the Milford fish passage, run through my YOLO11-L model. Blue boxes are herring, orange are non-herring. Watch for two fish overlapping and getting one box.</figcaption>
         </figure>
         <div class="rbody">
+          <div class="rcol">
           <p class="rrole"><span class="live" aria-hidden="true"></span>Research Assistant · Jan 2026 – now</p>
           <h3>Counting river herring in underwater video</h3>
           <p class="rlead">Researchers count herring at fish passages from underwater video. A detector on its own struggles here: the fish swim on top of each other, so one fish gets counted twice or two get counted as one.</p>
           <p class="rq"><span>The question</span>Can a Vision Transformer tell herring apart and count them better than a YOLO11 pipeline in crowded water?</p>
+          </div>
+          <div class="rcol">
           <ol class="rsteps" aria-label="Where the work stands">
             <li class="done"><b>Annotate</b><span>1,700+ assets labelled and managed in Roboflow</span></li>
-            <li class="done"><b>Detect</b><span>YOLO-based detectors trained on the lab’s video</span></li>
+            <li class="done"><b>Detect</b><span>YOLO11 models label each fish herring or non-herring</span></li>
             <li class="done"><b>Track &amp; count</b><span>BoT-SORT keeps one ID per fish, so tracks become counts</span></li>
             <li class="now"><b>Classify</b><span>ViT for herring vs. not herring, from fish crops; validation in progress</span></li>
             <li class="now"><b>Compare</b><span>ViT-based detection against the YOLO pipeline, end to end</span></li>
           </ol>
           <p class="rmeta">YOLO11 / BoT-SORT / ViT / Deformable DETR / Roboflow / Python</p>
-          <p class="rfoot">Findings go to faculty every week. The code and data belong to the lab, so they stay private.</p>
+          <p class="rfoot">Findings go to faculty every week. The code and full dataset belong to the lab, so they stay private.</p>
+          </div>
         </div>
       </article>
 
@@ -2171,6 +2183,18 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
     catch (e) { b.textContent = email; }
     clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Copy email'; }, 2200);
   });
+})();
+
+/* Research video: plays only while on screen; the corner button pauses it */
+(function () {
+  const v = document.getElementById('herringVid'), b = document.getElementById('herringBtn'); if (!v) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let user = still;
+  const sync = () => { b.innerHTML = `<svg aria-hidden="true"><use href="#i-${v.paused ? 'play' : 'pause'}"/></svg>`; b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+  const toggle = () => { user = !v.paused; if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  b.addEventListener('click', toggle); v.addEventListener('click', toggle);
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !user) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(v);
 })();
 </script>
 </body>
