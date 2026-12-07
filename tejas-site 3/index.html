@@ -329,7 +329,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media (min-width:768px){.panel .h2m{font-size:2.25rem}}
 .sgrid{margin-top:3.5rem;display:grid;grid-template-columns:repeat(2,1fr);column-gap:2rem;row-gap:3rem}
 @media (min-width:1024px){.sgrid{grid-template-columns:repeat(4,1fr)}}
-.sgrid li{--ty:20px}
+.sgrid li{--ty:20px;min-width:0}
+.sgrid .n{white-space:nowrap}
+@media (max-width:767px){.sgrid .n{font-size:clamp(2.25rem,11vw,3.75rem)!important}}
+@media (min-width:1024px) and (max-width:1279px){.sgrid .n{font-size:3.75rem}}
 .sgrid .n{font-size:3rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 @media (min-width:640px){.sgrid .n{font-size:3.75rem}}
 @media (min-width:768px){.sgrid .n{font-size:4.5rem}}
@@ -343,6 +346,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .fcta{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:4rem}
 @media (min-width:1024px){.fcta{flex-direction:row;align-items:flex-end;justify-content:space-between}}
 .fcta .h2{max-width:16ch}
+.fbtns{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 @media (min-width:768px){.fcta .h2{font-size:3.75rem}}
 .fcols{display:grid;grid-template-columns:1fr;gap:3rem;padding-block:4rem}
 @media (min-width:768px){.fcols{grid-template-columns:1fr 1fr}}
@@ -957,6 +961,7 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
           <ul class="rfacts rv" style="--d:200ms">
             <li><span>Education</span><b>MS in Artificial Intelligence, Computer Vision · Northeastern, Dec 2027</b></li>
             <li><span>Research</span><b>Research Assistant · MIT Sea Grant &amp; Northeastern, since Jan 2026</b></li>
+            <li><span>Experience</span><b>Junior Engineer, Manufacturing &amp; Equipment Ops · Vedkalp Techno Plast, Pune, Apr 2024 – Oct 2025</b></li>
             <li><span>Teaching</span><b>Course Assistant, EECE 5639 Computer Vision · Fall 2026</b></li>
             <li><span>Skills</span><b>Python, PyTorch, YOLO, ViT, OpenCV, LangGraph, RAG, FastAPI</b></li>
           </ul>
@@ -996,18 +1001,6 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
     </div>
   </section>
 
-  <section id="services" class="band" aria-labelledby="howTitle">
-    <div class="shell">
-      <h2 class="h2 rv-lines band-h" id="howTitle"><span class="ln"><span style="--d:80ms">What I actually work on</span></span></h2>
-      <ol class="steps">
-        <li class="rv" style="--d:0ms"><span class="n">01</span><h3>Detection</h3><p>Mostly YOLO, and lately Vision Transformers, on underwater and dashcam video.</p></li>
-        <li class="rv" style="--d:90ms"><span class="n">02</span><h3>Tracking</h3><p>BoT-SORT and ByteTrack, so a fish or a car keeps the same ID when things overlap.</p></li>
-        <li class="rv on" style="--d:180ms"><span class="n">03</span><h3>Counting</h3><p>Turning those tracks into a fish count the researchers can actually use.</p></li>
-        <li class="rv" style="--d:270ms"><span class="n">04</span><h3>Finding failures</h3><p>Fog, glare, crowded frames. I like knowing where a model breaks before someone else finds out.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section id="works" class="works" aria-labelledby="worksTitle">
     <div class="rays" aria-hidden="true"></div>
     <div class="shell">
@@ -1024,6 +1017,18 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 <article class="pcard more" style="--i:7" hidden><div class="part"><img class="pimg right" src="images/vqa.svg" alt="Visual question answering banner: a car image split into patches with a question and two answers" loading="lazy"><a class="go" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener" aria-label="Open Visual question answering"><svg aria-hidden="true"><use href="#i-aur"/></svg></a><span class="pnum">08</span></div><div class="pbody"><p class="pwhen">In progress · 2026</p><h3>Visual question answering</h3><p class="phook">Is the model actually looking at the picture?</p><p class="pres">ViT + DistilBERT against a question-only baseline on VQA v2</p><p class="ptools">ViT / DistilBERT / PyTorch</p><details><summary>Project notes</summary><dl class="pnotes"><div><dt>Problem</dt><dd>VQA models can score well by guessing from the question alone.</dd></div><div><dt>Approach</dt><dd>Two models share everything except the image, so the difference shows what seeing adds.</dd></div><div><dt>Result</dt><dd>Training and results are in progress.</dd></div></dl></details><div class="plinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></div></article>
       </div>
       <div class="pmore"><button type="button" id="moreProjects" aria-expanded="false" aria-controls="deck">More projects <span>4</span></button></div>
+    </div>
+  </section>
+
+  <section id="services" class="band" aria-labelledby="howTitle">
+    <div class="shell">
+      <h2 class="h2 rv-lines band-h" id="howTitle"><span class="ln"><span style="--d:80ms">What I actually work on</span></span></h2>
+      <ol class="steps">
+        <li class="rv" style="--d:0ms"><span class="n">01</span><h3>Detection</h3><p>Mostly YOLO, and lately Vision Transformers, on underwater and dashcam video.</p></li>
+        <li class="rv" style="--d:90ms"><span class="n">02</span><h3>Tracking</h3><p>BoT-SORT and ByteTrack, so a fish or a car keeps the same ID when things overlap.</p></li>
+        <li class="rv on" style="--d:180ms"><span class="n">03</span><h3>Counting</h3><p>Turning those tracks into a fish count the researchers can actually use.</p></li>
+        <li class="rv" style="--d:270ms"><span class="n">04</span><h3>Finding failures</h3><p>Fog, glare, crowded frames. I like knowing where a model breaks before someone else finds out.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -1150,10 +1155,10 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
       <div class="panel rv">
         <h2 class="h2m rv-lines" id="statsTitle"><span class="ln"><span style="--d:120ms">A few numbers</span></span></h2>
         <ul class="sgrid">
-          <li class="rv" style="--d:0ms"><div class="n"><span data-count="1199" data-dec="0">1,199</span></div><p class="l">Frames in the hardest road video I tested</p></li>
-          <li class="rv" style="--d:90ms"><div class="n"><span data-count="20.2" data-dec="1">20.2</span><small>ms</small></div><p class="l">Median detection and tracking time per frame</p></li>
-          <li class="rv" style="--d:180ms"><div class="n"><span data-count="71.8" data-dec="1">71.8</span><small>%</small></div><p class="l">Of those frames with a lane that passed its checks</p></li>
-          <li class="rv" style="--d:270ms"><div class="n"><span data-count="30" data-dec="0">30</span></div><p class="l">Videos on my YouTube channel</p></li>
+          <li class="rv" style="--d:0ms"><div class="n"><span data-count="0.943" data-dec="3">0.943</span></div><p class="l">AUROC for VisionOps spotting its own detector failures, with no labels</p></li>
+          <li class="rv" style="--d:90ms"><div class="n"><span data-count="1700" data-dec="0">1,700</span><small>+</small></div><p class="l">Annotated assets for the river herring research</p></li>
+          <li class="rv" style="--d:180ms"><div class="n"><span data-count="6" data-dec="0">6</span><small>ms</small></div><p class="l">Per frame for the Camera Health Monitor CNN on an Apple M5</p></li>
+          <li class="rv" style="--d:270ms"><div class="n"><span data-count="8" data-dec="0">8</span></div><p class="l">Projects built, 4 of them with a live demo</p></li>
         </ul>
       </div>
     </div>
@@ -1164,7 +1169,7 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
   <div class="shell">
     <div class="fcta">
       <h2 class="h2 rv-lines"><span class="ln"><span style="--d:0ms">Hiring a co-op for</span></span><span class="ln"><span style="--d:100ms">Spring 2027?</span></span><span class="ln"><span style="--d:200ms">I’d love to hear about it.</span></span></h2>
-      <button class="pill pill-soft has-arrow rv" data-open-modal>Email me<span class="badge"><svg class="aur" aria-hidden="true"><use href="#i-aur"/></svg></span></button>
+      <div class="fbtns rv"><button class="pill pill-soft has-arrow" data-open-modal>Email me<span class="badge"><svg class="aur" aria-hidden="true"><use href="#i-aur"/></svg></span></button><button type="button" class="pill pill-ghost-light" id="copyEmail" data-email="Vanjari.t@northeastern.edu">Copy email</button></div>
     </div>
     <div class="fcols">
       <div><div class="fbrand"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tejas Vanjari</div><p class="ftag">MS in AI student at Northeastern. Thanks for scrolling all the way down.</p></div>
@@ -1176,6 +1181,7 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
         <li><a class="alink" href="#works" data-scroll="works"><span>Counting river herring</span></a></li>
         <li><a class="alink" href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener"><span>Lane detection</span></a></li>
         <li><a class="alink" href="https://framesong.vercel.app" target="_blank" rel="noopener"><span>FrameSong</span></a></li>
+        <li><a class="alink" href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener"><span>Visual question answering</span></a></li>
               </ul></div>
       <div class="fcol"><h4>Me</h4><ul>
         <li><a class="alink" href="#about" data-scroll="about"><span>About</span></a></li>
@@ -2057,6 +2063,17 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
   wheel.addEventListener('pointermove', function (e) { if (y0 == null) return; var d = e.clientY - y0; if (Math.abs(d) > 38) { turn(cur + (d < 0 ? 1 : -1)); y0 = e.clientY; } });
   wheel.addEventListener('pointerup', function () { y0 = null; }); wheel.addEventListener('pointercancel', function () { y0 = null; });
   turn(0);
+})();
+
+/* Copy email: one click for recruiters who don't use a mail app */
+(function () {
+  const b = document.getElementById('copyEmail'); if (!b) return;
+  b.addEventListener('click', async function () {
+    const email = b.dataset.email;
+    try { await navigator.clipboard.writeText(email); b.textContent = 'Copied ✓'; }
+    catch (e) { b.textContent = email; }
+    clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Copy email'; }, 2200);
+  });
 })();
 </script>
 </body>
