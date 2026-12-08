@@ -7,7 +7,19 @@
 window.TejasBrain = (function () {
   var FORM_ENDPOINT = ''; /* e.g. 'https://formspree.io/f/abcdwxyz' */
   var KB = window.TEJAS_KB, M = window.TejasMatch;
-  var last = null;
+  var last = null, lastPick = {};
+  /* Picks one line from a list, never the same one twice in a row. */
+  function pick(list, key) {
+    if (typeof list === 'string') return list;
+    var i = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && i === lastPick[key]) i = (i + 1) % list.length;
+    lastPick[key] = i; return list[i];
+  }
+  function isGibberish(q) {
+    var t = M.norm(q).trim();
+    if (!t) return true;
+    return t.split(' ').every(function (w) { return w.length > 4 && !/[aeiouy]/.test(w); }) || /(.)\1{4,}/.test(t);
+  }
 
   /* Returns { html, chips, offer } where offer is true when the visitor should be offered to pass the question on. */
   function reply(q) {
@@ -25,8 +37,10 @@ window.TejasBrain = (function () {
       if (r.topics[1] && r.topics[1].answer) html += '<br><br>' + r.topics[1].answer;
       return { html: html, chips: tp.more ? ['Tell me more'].concat(tp.chips || []) : (tp.chips || KB.starters) };
     }
-    if (r.small) return { html: r.small.answer, chips: KB.starters };
-    if (!M.aboutHim(q)) return { html: 'I only know about Tejas, so that one’s outside my lane. Try asking about his projects, skills, co-op availability or running.', chips: KB.starters };
+    if (r.small) return { html: pick(r.small.answer, r.small.keys[0]), chips: KB.starters };
+    if (!M.norm(q).trim()) return { html: 'Nice emoji. I only read words though, so tell me what you’d like to know about Tejas.', chips: KB.starters };
+    if (isGibberish(q)) return { html: pick(KB.gibberish, 'gib'), chips: KB.starters };
+    if (!M.aboutHim(q)) return { html: pick(KB.offTopic, 'off'), chips: KB.starters };
     return { html: 'I’m not sure about that one. Want me to pass your question to Tejas? He usually replies by email.', chips: KB.starters, offer: true };
   }
 
@@ -41,6 +55,6 @@ window.TejasBrain = (function () {
     return Promise.resolve('mailto');
   }
 
-  function reset() { last = null; }
+  function reset() { last = null; lastPick = {}; }
   return { reply: reply, pass: pass, reset: reset, starters: KB.starters, facts: KB.facts };
 })();

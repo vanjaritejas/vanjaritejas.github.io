@@ -135,35 +135,92 @@ window.TEJAS_KB = (function () {
   ];
 
   /* Small talk and questions that aren't about Tejas, so friends get a sensible answer too. */
+  /* Tiny looping clips from Tejas's own herring footage, used like reaction GIFs. */
+  function gif(name, caption) {
+    return '<span class="rgif"><video src="video/react-' + name + '.mp4" autoplay muted loop playsinline aria-hidden="true"></video>' + (caption ? '<small>' + caption + '</small>' : '') + '</span>';
+  }
   var smalltalk = [
-    { keys: ['hi', 'hello', 'hey', 'hii', 'hiii', 'yo', 'namaste', 'hola', 'good morning', 'good evening', 'good afternoon', 'sup', 'whats up', 'what s up'],
-      answer: 'Hi! I’m Tejas’s assistant. Ask me about his projects, research, education, co-op availability, or what he does for fun.' },
-    { keys: ['how are you', 'how r u', 'how are u', 'how is it going', 'hows it going', 'how you doing'],
-      answer: 'Doing well, thanks for asking! What would you like to know about Tejas?' },
-    { keys: ['are you a bot', 'are you ai', 'are you real', 'are you human', 'is this tejas', 'are you tejas', 'chatgpt', 'gpt', 'what are you', 'who made you', 'who built you'],
-      answer: 'I’m a simple assistant Tejas built for his website. I answer from facts he wrote down, so I’m not a live AI and I don’t make things up. If I don’t know something, I can pass your question to him.' },
-    { keys: ['thank', 'thanks', 'thank you', 'thx', 'ty', 'appreciate'],
-      answer: 'You’re welcome! Anything else you’d like to know?' },
-    { keys: ['bye', 'goodbye', 'see you', 'see ya', 'cya', 'later'],
-      answer: 'Bye! If you’d like to talk to Tejas himself, email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.' },
-    { keys: ['joke', 'funny', 'make me laugh'],
-      answer: 'Why did the computer vision model break up with the camera? It said there was too much noise in the relationship. Tejas would have tested it on fog first.' },
-    { keys: ['girlfriend', 'boyfriend', 'single', 'married', 'crush', 'dating', 'relationship', 'love life'],
-      answer: 'Ha, that’s one for Tejas to answer himself! I stick to his work, studies and hobbies.' },
+    { keys: ['hi', 'hello', 'hey', 'hii', 'hiii', 'yo', 'namaste', 'hola', 'good morning', 'good evening', 'good afternoon', 'sup', 'whats up', 'what s up', 'wassup'],
+      answer: ['Hi! I’m Tejas’s assistant. Ask me about his projects, research, co-op plans, or what he does for fun.',
+        'Hey! You found the one bot on the internet that only knows about one person. Ask me anything about Tejas.',
+        'Hello! I’ve been trained on exactly one dataset: Tejas. Projects, research, running, co-ops, go ahead.'] },
+    { keys: ['how are you', 'how r u', 'how are u', 'how is it going', 'hows it going', 'how you doing', 'how are things'],
+      answer: ['Running at 100% confidence, unlike some fish detectors I know. What would you like to know about Tejas?',
+        'Doing great. No GPU queue, no fog, no overlapping herring. What can I tell you about Tejas?',
+        'Better now that someone’s talking to me. Ask me about Tejas’s work!'] },
+    { keys: ['are you a bot', 'are you ai', 'are you real', 'are you human', 'is this tejas', 'are you tejas', 'chatgpt', 'gpt', 'what are you', 'who made you', 'who built you', 'smarter than'],
+      answer: ['I’m a small assistant Tejas built for his site. No live AI, just facts he wrote down, so I can’t make things up. If I don’t know something, I can pass your question to him.',
+        'Not ChatGPT, not Tejas, just his homemade bot. I answer from notes he wrote, which means zero hallucinations and a very narrow worldview.',
+        'Tejas built me. I’m basically a well-organised notebook that talks back. Ask me about him and I’m surprisingly good.'] },
+    { keys: ['what can you do', 'what do you know', 'help', 'options', 'menu', 'what should i ask', 'commands'],
+      answer: 'I know Tejas’s projects, research, skills, résumé, co-op plans, running and vlog. Tap a suggestion below or just ask in your own words.' },
+    { keys: ['thank', 'thanks', 'thank you', 'thx', 'ty', 'appreciate', 'tysm'],
+      answer: ['You’re welcome! Anything else?', 'Anytime. I’ll be here, not counting fish.', 'Happy to help. Tejas says thanks too (probably).'] },
+    { keys: ['bye', 'goodbye', 'see you', 'see ya', 'cya', 'later', 'gtg'],
+      answer: ['Bye! If you’d like to talk to Tejas himself, email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.',
+        'See you! And if you’re hiring for Spring 2027, you know where to find him: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'] },
+    { keys: ['joke', 'funny', 'make me laugh', 'another one', 'lol', 'lmao', 'haha', 'hahaha'],
+      answer: ['Why did the computer vision model break up with the camera? Too much noise in the relationship. Tejas would have tested it on fog first.',
+        'Why don’t herring play cards? Too many of them in one school, and YOLO keeps counting two of them as one.' + gif('twofish', 'Exhibit A: two fish, one box.'),
+        'Tejas’s detector drove into fog. Its confidence went from 0.94 to “is that a car?”. That’s literally why he built VisionOps.',
+        'A ViT and YOLO walk into a bar. The ViT sees the whole room, YOLO spots the bartender first, and nobody can count the fish.',
+        'How does a computer vision student flirt? “Are you a bounding box? Because I’ve been drawn to you.”'] },
+    { keys: ['girlfriend', 'gf', 'boyfriend', 'bf', 'single', 'married', 'wife', 'husband', 'crush', 'dating', 'relationship', 'love life', 'girl friend', 'partner', 'lover', 'taken'],
+      answer: ['Relationship status: in a long-term relationship with his GPU queue. Anything more personal, you’ll have to ask Tejas yourself.',
+        'He’s fully committed… to Spring 2027 co-op applications. That’s all I’m cleared to share.',
+        'Classified. Even I don’t have labels for that dataset.',
+        'The only thing he’s been chasing lately is a faster 5K. The rest is above my pay grade.'] },
+    { keys: ['love you', 'love u', 'i love you', 'marry me', 'date me', 'be mine', 'will you marry'],
+      answer: ['Flattered, but I’m a JavaScript file. If it’s Tejas you’re after, his inbox is <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.',
+        'Aww. I’d blush, but I don’t have a GPU for that.'] },
+    { keys: ['handsome', 'cute', 'good looking', 'smart', 'genius', 'legend', 'cool guy', 'goat', 'talented', 'impressive'],
+      answer: ['I’ll pass that along. He’ll pretend he isn’t smiling.',
+        'Agreed. Smart enough to build me, humble enough to let me do the talking.',
+        'Noted with 0.99 confidence. Want to see the projects that back it up?' + gif('herring', 'Confidence, visualised.')] },
+    { keys: ['fuck', 'fck', 'fuk', 'shit', 'bitch', 'wtf', 'damn', 'asshole', 'bastard', 'crap', 'bullshit', 'motherfucker', 'stfu', 'hell'],
+      answer: ['Whoa, that went straight into my “non-herring” bin. Want to try a question about Tejas instead?',
+        'I’ll pretend my detector missed that one. Ask me about his projects, research or 5K times.',
+        'Language! Recruiters read this chat too. Ask me something about Tejas and I’ll make it worth your while.',
+        'Rough day? Same energy as a YOLO model staring at a crowded fish school. Ask me something and I’ll try to cheer you up.'] },
+    { keys: ['stupid', 'dumb', 'useless', 'idiot', 'shut up', 'trash', 'bad bot', 'worst', 'sucks', 'boring'],
+      answer: ['Ouch. I’m a few hundred lines of JavaScript doing my best. Ask about Tejas’s projects and let me redeem myself.',
+        'Harsh but fair: I’m not a live AI. I do know a lot about Tejas though, so try me on his research or projects.',
+        'Feedback logged, right next to “make the bot smarter”. Meanwhile you can email Tejas directly at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'] },
+    { keys: ['roast', 'roast him', 'roast tejas', 'make fun'],
+      answer: ['Roast mode: he spent an evening teaching a bot to answer “gf?” instead of training another model. Also, his 5K pace is 11:09 a mile. He’s working on both.',
+        'Roast: he built a model that predicts when other models fail, and his own website bot still can’t tell you the weather.'] },
     { keys: ['age', 'how old', 'birthday', 'born'],
-      answer: 'I don’t share personal details like age. Happy to talk about his work, studies or running though!' },
-    { keys: ['weather', 'temperature', 'snow', 'rain today'],
-      answer: 'I can’t check the weather, but it’s probably cold in Boston. Tejas runs in it anyway.' },
-    { keys: ['stupid', 'dumb', 'useless', 'idiot', 'shut up', 'trash'],
-      answer: 'Fair, I’m a simple bot! Try asking about Tejas’s projects, skills or co-op availability, or email him directly at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.' },
-    { keys: ['ok', 'okay', 'cool', 'nice', 'great', 'awesome', 'wow', 'good', 'hmm', 'k'],
-      answer: 'Glad that helped. Want to see his projects or how to contact him?' }
+      answer: 'I don’t share personal details like age. What I can tell you: old enough to have shipped 7 projects, young enough to still be excited about all of them.' },
+    { keys: ['weather', 'temperature', 'snow', 'rain today', 'cold', 'forecast'],
+      answer: ['I can’t check the weather, but it’s Boston, so: probably cold. Tejas runs in it anyway.',
+        'Weather data isn’t in my training set. His Camera Health Monitor can tell you if it’s foggy, though, if you point a camera outside.'] },
+    { keys: ['food', 'hungry', 'pizza', 'biryani', 'paneer', 'cook', 'cooking', 'favorite food', 'eat', 'dinner', 'lunch'],
+      answer: 'He makes homemade paneer, and there’s literally a vlog about it on his YouTube channel. Boston pizza is still under evaluation.' },
+    { keys: ['cricket', 'ipl', 'football', 'soccer', 'nba', 'nfl', 'sports', 'virat', 'messi', 'ronaldo'],
+      answer: 'The only sport in my data is running: 5Ks with the Cambridge Running Club and a first half marathon coming up. His cricket takes are not in my training set.' },
+    { keys: ['politics', 'election', 'trump', 'biden', 'modi', 'religion', 'god', 'war'],
+      answer: 'I stay out of politics. Counting fish is controversial enough.' },
+    { keys: ['write code', 'code for me', 'homework', 'assignment', 'leetcode', 'debug', 'solve this', 'python code', 'fix my code'],
+      answer: 'I only know Tejas, not your bug. If it’s EECE 5639 Computer Vision, he’s a course assistant there, and office hours beat chatbots.' },
+    { keys: ['ok', 'okay', 'cool', 'nice', 'great', 'awesome', 'wow', 'good', 'hmm', 'k', 'interesting', 'sure'],
+      answer: ['Glad that helped. Want to see his projects or how to contact him?', 'Right? Want the research next, or his projects?', 'Cool cool. Anything else about Tejas?'] }
   ];
+  /* Replies for questions that aren't about Tejas at all. One is picked at random. */
+  var offTopic = [
+    'That one’s outside my training data. I was trained on exactly one person: Tejas. Ask me about his projects, research or co-op plans.' + gif('twofish', 'Me, trying to answer that.'),
+    'My confidence on that is about 0.02, below my 0.25 threshold, so no box drawn. Ask me something about Tejas instead.',
+    'Out of distribution! I only saw Tejas during training. Try his work, his research or how to reach him.' + gif('twofish', 'Live footage of my brain right now.'),
+    'I’d love to help, but my whole world is one guy in Boston who counts fish with AI. Ask about his projects, skills or running.',
+    'I’m a one-topic model, and the topic is Tejas. Projects, research, co-ops and 5Ks are all fair game.'
+  ];
+  var gibberish = ['That looks like a keyboard smash. My tokenizer flinched. Try “projects” or “Is he open to co-ops?”',
+    'Even YOLO couldn’t detect a question in that. Try asking about Tejas’s projects or research.' + gif('twofish', 'YOLO, also confused.')];
+
 
   var starters = ['Who is Tejas?', 'Is he open to co-ops?', 'Projects', 'Skills', 'Contact'];
   var chipMap = { 'Projects': 'projects', 'Education': 'education', 'GPA': 'gpa', 'Research': 'herring', 'Skills': 'skills', 'Contact': 'contact', 'Resume': 'resume',
     'Work authorization': 'workauth', 'Is he open to co-ops?': 'coop', 'Camera Health Monitor': 'camera', 'River herring': 'herring', 'RAG Copilot': 'rag',
     'Teaching': 'teaching', 'VisionOps': 'visionops', 'Trustcheck': 'trust', 'Running': 'running', 'Vlog': 'vlog', 'Who is Tejas?': 'about' };
 
-  return { facts: facts, topics: topics, smalltalk: smalltalk, starters: starters, chipMap: chipMap };
+  return { facts: facts, topics: topics, smalltalk: smalltalk, offTopic: offTopic, gibberish: gibberish, starters: starters, chipMap: chipMap };
 })();

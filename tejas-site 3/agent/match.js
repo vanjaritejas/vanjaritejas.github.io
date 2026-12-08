@@ -13,7 +13,7 @@ window.TejasMatch = (function () {
     var s = 0;
     item.keys.forEach(function (k) {
       var w = 1.5; if (k.charAt(0) === '~') { k = k.slice(1); w = .75; } /* "~" marks a generic word that should lose ties */
-      if (/[ \-]/.test(k)) { if (t.indexOf(' ' + norm(k).trim() + ' ') > -1) s += 3; }
+      if (/[ \-]/.test(k)) { var ph = norm(k).trim(); if (t.indexOf(' ' + ph + ' ') > -1 || t.indexOf(' ' + ph + 's ') > -1) s += 3; } /* phrases also match their plural: co-op / co-ops */
       else if (ws[k] || (k.length > 3 && ws[k + 's'])) s += w;
     });
     return s;
