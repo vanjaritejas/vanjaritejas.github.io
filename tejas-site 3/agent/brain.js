@@ -33,8 +33,8 @@ window.TejasBrain = (function () {
     if (r.topics) {
       var tp = r.topics[0]; last = tp;
       if (tp.answer == null) return { html: 'Tejas hasn’t told me about that yet, so I won’t guess. Want me to pass your question to him? He usually replies by email.', chips: ['Is he open to co-ops?', 'Contact'], offer: true };
-      var html = tp.answer;
-      if (r.topics[1] && r.topics[1].answer) html += '<br><br>' + r.topics[1].answer;
+      var html = pick(tp.answer, tp.id);
+      if (r.topics[1] && r.topics[1].answer) html += '<br><br>' + pick(r.topics[1].answer, r.topics[1].id);
       return { html: html, chips: tp.more ? ['Tell me more'].concat(tp.chips || []) : (tp.chips || KB.starters) };
     }
     if (r.small) return { html: pick(r.small.answer, r.small.keys[0]), chips: KB.starters };
