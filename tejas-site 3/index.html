@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tejas Vanjari · Computer vision for the real world</title>
-<meta name="description" content="Tejas Vanjari builds computer vision that detects, tracks and counts. AI master’s student at Northeastern in Boston, open to Spring 2027 co-ops.">
+<meta name="description" content="Tejas Vanjari builds computer vision that detects, tracks and counts. AI master’s student at Northeastern in Boston, open to 2027 co-ops (Spring, Summer or Fall).">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vanjaritejas.github.io/">
 <meta property="og:title" content="Tejas Vanjari · Computer vision for the real world">
-<meta property="og:description" content="AI master’s student at Northeastern building computer vision that detects, tracks and counts. Open to Spring 2027 co-ops.">
+<meta property="og:description" content="AI master’s student at Northeastern building computer vision that detects, tracks and counts. Open to 2027 co-ops (Spring, Summer or Fall).">
 <meta property="og:image" content="https://vanjaritejas.github.io/og-image.jpg">
 <meta property="og:image:secure_url" content="https://vanjaritejas.github.io/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -890,6 +890,9 @@ body:has(.music.on) .hq i:nth-child(2){animation-delay:-.3s}body:has(.music.on) 
 .rsteps li:last-child{border-bottom:1px solid #e1d9cc}
 .rsteps li::before{content:"";position:absolute;left:0;top:.95rem;width:.7rem;height:.7rem;border-radius:50%;border:2px solid #b15f2c}
 .rsteps li.done::before{background:#b15f2c}
+.rsteps li.next::before{border-style:dashed}
+.rsteps li.next b::after{content:"next step";display:block;width:max-content;margin-top:.3rem;padding:.1rem .45rem;border-radius:999px;background:rgba(177,95,44,.12);font-family:ui-monospace,Menlo,monospace;font-size:.6rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#97501f}
+@media (max-width:519px){.rsteps li.next b::after{display:inline-block;margin:0 0 0 .4rem;vertical-align:.1em}}
 .rsteps li.now::before{border-style:dashed;animation:rspin 6s linear infinite}
 @keyframes rspin{to{transform:rotate(360deg)}}
 .rsteps b{font-weight:600}
@@ -1068,7 +1071,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
           <span class="ln"><span style="--d:250ms">Computer vision</span></span>
           <span class="ln"><span style="--d:370ms">for the <em>messy,</em> real world</span></span>
         </h1>
-        <p class="status rv" data-hero style="--d:600ms"><span class="live" aria-hidden="true"></span><span>Open to <strong>Spring 2027 co-ops</strong> in applied AI and ML</span></p>
+        <p class="status rv" data-hero style="--d:600ms"><span class="live" aria-hidden="true"></span><span>Open to <strong>2027 co-ops</strong> (Spring–Fall) in applied AI and ML</span></p>
         <div class="ctas rv" data-hero style="--d:700ms">
           <button class="pill pill-light has-arrow" data-open-modal>Let’s talk<span class="badge"><svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></span></button>
           <button class="pill pill-ghost-light" data-scroll="works">View work</button>
@@ -1089,9 +1092,9 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
           <h2 class="h2 rv-lines" id="resTitle"><span class="ln"><span style="--d:80ms">My resume</span></span></h2>
           <ul class="rfacts rv" style="--d:200ms">
             <li><span>Education</span><b>MS in Artificial Intelligence, Computer Vision · Northeastern, Dec 2027</b></li>
-            <li><span>Research</span><b>Research Assistant · MIT Sea Grant &amp; Northeastern, since Summer 2026</b></li>
+            <li><span>Research</span><b>Research Assistant · MIT Sea Grant &amp; Northeastern, Jul – Dec 2026</b></li>
             <li><span>Experience</span><b>Junior Engineer, Manufacturing &amp; Equipment Ops · Vedkalp Techno Plast, Pune, Apr 2024 – Oct 2025</b></li>
-            <li><span>Teaching</span><b>Course Assistant, EECE 5639 Computer Vision · Fall 2026</b></li>
+            <li><span>Teaching</span><b>Teaching Assistant, EECE 5639 Computer Vision · Sep – Dec 2026</b></li>
             <li><span>Skills</span><b>Python, PyTorch, YOLO, ViT, OpenCV, LangGraph, RAG, FastAPI</b></li>
           </ul>
           <div class="ractions rv" style="--d:280ms">
@@ -1121,7 +1124,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
         </figure>
         <div class="rbody">
           <div class="rcol">
-          <p class="rrole"><span class="live" aria-hidden="true"></span>Research Assistant · Summer 2026 – now</p>
+          <p class="rrole">Research Assistant · Jul – Dec 2026</p>
           <h3>Can a Vision Transformer beat YOLO at spotting river herring?</h3>
           <p class="rlead">The lab counts migrating river herring from underwater video at rivers across Massachusetts: detect each fish, track it with BoT-SORT, then count. The hard part is telling herring from other fish, and crowded schools where fish swim on top of each other.</p>
           <p class="rq"><span>What I tested</span>Three ways to find and label fish, all scored on 190 videos the models never trained on: the lab’s YOLO11-L, YOLO plus a ViT that relabels each box, and a ViTDet detector that sees the whole frame.</p>
@@ -1138,7 +1141,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
             <li class="done"><b>YOLO baseline</b><span>Scored the lab’s three YOLO11-L models (different tail-weighted losses)</span></li>
             <li class="done"><b>YOLO + ViT</b><span>A ViT-Base relabels each YOLO box as herring or not. It didn’t beat YOLO alone.</span></li>
             <li class="done"><b>ViTDet</b><span>MAE-pretrained ViT-Base with a Faster R-CNN head, trained on 10,344 images. Best overall.</span></li>
-            <li class="now"><b>Crowds &amp; counts</b><span>Fixing ViTDet on crowded schools, calibrating its confidence, comparing fish counts on the Milford videos</span></li>
+            <li class="next"><b>Crowds &amp; counts</b><span>Fixing ViTDet on crowded schools, calibrating its confidence, comparing fish counts on the Milford videos</span></li>
           </ol>
           </div>
           <div class="rres">
@@ -1175,7 +1178,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
         <article class="rcard alt rv" style="--d:160ms">
           <p class="rrole">Around the research</p>
           <ul class="rlist">
-            <li><b>Course Assistant, EECE 5639 Computer Vision</b><span>Northeastern · Fall 2026. Helping students through detection and transformer topics I use in the lab.</span></li>
+            <li><b>Teaching Assistant, EECE 5639 Computer Vision</b><span>Northeastern · Sep – Dec 2026, under Prof. Dipanjan Saha. I gave a lecture on linear regression and supported students through their final projects.</span></li>
             <li><b>Coursework</b><span>Machine Learning, Computer Vision, NLP, Applied Programming &amp; Data Processing for AI</span></li>
           </ul>
         </article>
@@ -1225,8 +1228,8 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
         <li class="ptile rv"><p class="ptag">Machine learning</p><h3>RiskLens: credit default risk</h3><p class="tline">Who will miss a payment, with a threshold set by business cost, SHAP reasons and a fairness audit.</p><p class="tres">ROC-AUC 0.782 (XGBoost) on 30,000 credit card clients</p><div class="tlinks"><a href="https://credit-risk-model07.streamlit.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/credit-risk-model" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
         <li class="ptile rv"><p class="ptag">Machine learning</p><h3>Restock: demand forecasting</h3><p class="tline">Tells a small shop how much to order next week, in plain words, with a busy-week range.</p><p class="tres">Forecasts 11% closer than the “last 4 weeks” rule, with 18% less leftover stock</p><div class="tlinks"><a href="https://restock-demand-forecasting.streamlit.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/restock-demand-forecasting" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
         <li class="ptile rv"><p class="ptag">Multimodal ML</p><h3>Trustcheck</h3><p class="tline">Can you trust that hotel rating? Reviews, rating drift and photos become one 0–100 trust score.</p><p class="tres">Review-text model: 0.50★ error, 38% below the baseline</p><div class="tlinks"><a href="https://trustcheck-q7kw.onrender.com" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/hotel-multimodal-rating" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
-        <li class="ptile rv"><p class="ptag">AI agents</p><h3>TripMate AI</h3><p class="tline">Plans the whole trip with parallel specialist agents, then waits for your yes. Now handles multi-city trips and remembers how you like to travel.</p><p class="tres">LangGraph + MCP · evaluation suite in CI · map, PDF and calendar export</p><div class="tlinks"><a href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
-        <li class="ptile rv"><p class="ptag">Generative AI</p><h3>FrameSong</h3><p class="tline">Turns a handful of photos into a short film with its own song.</p><p class="tres">Next.js · Claude API · Supabase · fal.ai</p><div class="tlinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
+        <li class="ptile rv"><p class="ptag">AI agents</p><h3>TripMate AI</h3><p class="tline">Plans the whole trip with parallel specialist agents, then waits for your yes. Now handles multi-city trips and remembers how you like to travel.</p><p class="tres">Parallel agents cut plan time from 22 s to 8 s · 65 tests · LangGraph + MCP</p><div class="tlinks"><a href="https://tripmate-ai-wje7.onrender.com" target="_blank" rel="noopener">Live demo<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
+        <li class="ptile rv"><p class="ptag">Generative AI</p><h3>FrameSong</h3><p class="tline">Turns a handful of photos into a short film with its own song.</p><p class="tres">5 photos → a 24-second film for about $1.40</p><div class="tlinks"><a href="https://framesong.vercel.app" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/framesong" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
         <li class="ptile rv"><p class="ptag">Team project</p><h3>PantryPilot</h3><p class="tline">Pantry tracking and a recipe assistant that respects diets, with a DPO feedback loop.</p><p class="tres">FastAPI · React · LLM recipes</p><div class="tlinks"><a href="https://pantrypilotai.onrender.com/" target="_blank" rel="noopener">Live app<svg aria-hidden="true"><use href="#i-aur"/></svg></a><a href="https://github.com/vanjaritejas/PantryPilot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
         <li class="ptile rv"><p class="ptag">Computer vision</p><h3>Lane and object detection</h3><p class="tline">Holds the lane when the paint disappears, and warns about cars by zone.</p><p class="tres">20.2 ms median detection + tracking per frame</p><div class="tlinks"><a href="https://github.com/vanjaritejas/lane-and-object-detection" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
         <li class="ptile rv"><p class="ptag">Computer vision · in progress</p><h3>Visual question answering</h3><p class="tline">Is the model actually looking at the picture? ViT + DistilBERT against a question-only baseline.</p><div class="tlinks"><a href="https://github.com/vanjaritejas/Visual-Question-Answering-Bot" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-aur"/></svg></a></div></li>
@@ -1392,7 +1395,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 <footer class="foot">
   <div class="shell">
     <div class="fcta">
-      <h2 class="h2 rv-lines"><span class="ln"><span style="--d:0ms">Hiring a co-op for</span></span><span class="ln"><span style="--d:100ms">Spring 2027?</span></span><span class="ln"><span style="--d:200ms">I’d love to hear about it.</span></span></h2>
+      <h2 class="h2 rv-lines"><span class="ln"><span style="--d:0ms">Hiring a co-op for</span></span><span class="ln"><span style="--d:100ms">2027?</span></span><span class="ln"><span style="--d:200ms">I’d love to hear about it.</span></span></h2>
       <div class="fbtns rv"><button class="pill pill-soft has-arrow" data-open-modal>Email me<span class="badge"><svg class="aur" aria-hidden="true"><use href="#i-aur"/></svg></span></button><button type="button" class="pill pill-ghost-light" id="copyEmail" data-email="Vanjari.t@northeastern.edu">Copy email</button></div>
     </div>
     <div class="fcols">

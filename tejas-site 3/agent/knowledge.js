@@ -27,8 +27,8 @@ window.TEJAS_KB = (function () {
 
   var topics = [
     { id: 'about', keys: ['who is tejas', 'who is he', 'about tejas', 'tell me about tejas', 'introduce', 'yourself', 'summary', 'background', 'who are you talking about', 'about him', 'tell me about him'],
-      answer: 'Tejas Vanjari is an AI master’s student at Northeastern University in Boston, concentrating in computer vision. He builds computer vision that detects, tracks and counts, then tests it where it breaks: overlapping fish, low sun and crowded frames. He is open to <b>Spring 2027 co-ops</b> in applied AI and ML.',
-      more: 'He is a Research Assistant with MIT Sea Grant and Northeastern (counting river herring in underwater video), a Course Assistant for EECE 5639 Computer Vision, and before grad school he worked for about a year and a half as a manufacturing engineer in Pune, India. Off the clock he races 5Ks in Boston and runs a YouTube vlog.',
+      answer: 'Tejas Vanjari is an AI master’s student at Northeastern University in Boston, concentrating in computer vision. He builds computer vision that detects, tracks and counts, then tests it where it breaks: overlapping fish, low sun and crowded frames. He is open to <b>2027 co-ops (Spring, Summer or Fall)</b> in applied AI and ML.',
+      more: 'He is a Research Assistant with MIT Sea Grant and Northeastern (counting river herring in underwater video), a Teaching Assistant for EECE 5639 Computer Vision, and before grad school he worked for about a year and a half as a manufacturing engineer in Pune, India. Off the clock he races 5Ks in Boston and runs a YouTube vlog.',
       chips: ['Projects', 'Education', 'Is he open to co-ops?'] },
 
     { id: 'education', keys: ['education', 'study', 'studying', 'university', 'college', 'degree', 'masters', 'master', 'ms in', 'northeastern', 'graduate', 'graduation', 'graduating', 'coursework', 'courses', 'undergrad', 'bachelor', 'pune university', 'savitribai', 'automobile engineering'],
@@ -40,7 +40,7 @@ window.TEJAS_KB = (function () {
       answer: 'Tejas has a <b>3.6 / 4.0</b> GPA in his MS in Artificial Intelligence at Northeastern.' },
 
     { id: 'coop', keys: ['co-op', 'coop', 'co op', 'internship', 'intern', 'available', 'availability', 'start date', 'when can he start', 'open to work', 'looking for', 'hiring', 'job', 'jobs', 'role', 'roles', 'position', 'opportunity', 'spring 2027', 'full time', 'full-time'],
-      answer: 'Yes, Tejas is open to <b>Spring 2027 co-ops</b> in applied AI and machine learning, especially computer vision. He’s based in Boston and open to co-ops anywhere in the US.',
+      answer: 'Yes, Tejas is open to <b>2027 co-ops: Spring, Summer or Fall</b> in applied AI and machine learning, especially computer vision. He’s based in Boston and open to co-ops anywhere in the US.',
       more: 'Roles that fit him best: computer vision (detection, tracking, counting), model evaluation (finding where models fail and measuring why), and ML engineering (PyTorch pipelines from raw data to a working demo). He has also built LLM agents with LangGraph, RAG and MCP.',
       chips: ['Work authorization', 'Contact', 'Resume'] },
 
@@ -88,20 +88,20 @@ window.TEJAS_KB = (function () {
       answer: '<b>Camera Health Monitor</b> knows when a camera can’t see, and why. It scores every frame from 0 to 100 and names the cause: fog, glare, rain, lens dirt, darkness or blur, and raises stable early alerts. Built with PyTorch, OpenCV, scikit-learn, ONNX and Streamlit. ' + link('https://camera-health-monitor.streamlit.app', 'Try the live demo') + ' · ' + link('https://github.com/vanjaritejas/camera-health-monitor', 'Code') },
 
     { id: 'herring', keys: ['herring', 'fish', 'mit sea grant', 'sea grant', 'underwater', 'research', 'research assistant', 'ra', 'counting fish'],
-      answer: 'Since Summer 2026 Tejas has been a <b>Research Assistant with MIT Sea Grant and Northeastern</b>. His question: <b>can a Vision Transformer beat YOLO at spotting river herring</b> (and telling them from other fish) in underwater video? He built a fair test set of <b>190 videos the models never trained on</b> (24,357 frames) and compared three approaches: the lab’s YOLO11-L, YOLO plus a ViT that relabels each box, and a ViTDet detector.',
+      answer: 'From July to December 2026 Tejas was a <b>Research Assistant with MIT Sea Grant and Northeastern</b>. His question: <b>can a Vision Transformer beat YOLO at spotting river herring</b> (and telling them from other fish) in underwater video? He built a fair test set of <b>190 videos the models never trained on</b> (24,357 frames) and compared three approaches: the lab’s YOLO11-L, YOLO plus a ViT that relabels each box, and a ViTDet detector.',
       more: 'Results on the 190 unseen videos: <b>ViTDet was best overall</b> (mAP50 0.49 vs 0.38 for YOLO) and found 77% of herring vs 55%. But YOLO is far more precise (90% vs 43% when it says herring) and much better on crowded schools, and the ViT crop classifier didn’t beat YOLO alone. Next: fixing ViTDet on crowds and comparing fish counts on new Milford fish-passage video. The YOLO models were trained by labmates; Tejas built the test set, the ViT models and the evaluation. The code is private.' },
 
     { id: 'lane', keys: ['lane', 'lanes', 'lane detection', 'object detection', 'driver', 'self driving', 'autonomous', 'adas', 'road'],
       answer: '<b>Lane and object detection</b> is a dashcam driver-assistance prototype: OpenCV lane detection with a last-good-lane fallback, YOLO detection and tracking of cars and people, and a decision layer that raises a “front object near” alert. On the hardest of three test videos (1,199 frames) YOLO plus tracking ran at a median 20.2 ms per frame. ' + link('https://github.com/vanjaritejas/lane-and-object-detection', 'Code') },
 
     { id: 'framesong', keys: ['framesong', 'frame song', 'film', 'movie', 'song from photos', 'video generation'],
-      answer: '<b>FrameSong</b> turns a few photos into a short film with its own song. Claude plans the story, shots and lyrics, and each photo is redrawn and animated shot by shot. Built with Next.js, Supabase, fal.ai and the Claude API. ' + link('https://framesong.vercel.app', 'Live app') + ' · ' + link('https://github.com/vanjaritejas/framesong', 'Code') },
+      answer: '<b>FrameSong</b> turns a few photos into a short film with its own song. Claude plans the story, shots and lyrics, and each photo is redrawn and animated shot by shot. Built with Next.js, Supabase, fal.ai and the Claude API. Five photos become a 24-second film for about $1.40. ' + link('https://framesong.vercel.app', 'Live app') + ' · ' + link('https://github.com/vanjaritejas/framesong', 'Code') },
 
     { id: 'rag', keys: ['rag', 'copilot', 'it support', 'retrieval', 'pinecone', 'agentic rag', 'question answering'],
       answer: 'The <b>Agentic RAG Copilot for IT Support</b> answers questions over documents: OpenAI embeddings, Pinecone retrieval and LangGraph orchestration, with LLM relevance grading and a self-correcting loop that rewrites the query and searches the web (Tavily) instead of giving a low-confidence answer. A FastAPI backend and web UI show answers, sources and the workflow trace.' },
 
     { id: 'travel', keys: ['travel', 'tripmate', 'trip', 'multi-agent', 'multi agent', 'multiagent', 'agents', 'agent', 'langgraph', 'mcp server'],
-      answer: '<b>TripMate AI</b> is a multi-agent travel planner in LangGraph. Describe a trip in plain words and a supervisor sends it to flight, hotel and weather agents, then budget and itinerary agents build a day-by-day plan that <b>pauses for your approval</b>. Revisions re-run only the agents your feedback affects, and every trip is checkpointed. It now plans multi-city trips, remembers how you usually travel, and comes with a map, packing list, PDF and calendar export; an evaluation suite runs in CI. ' + link('https://tripmate-ai-wje7.onrender.com', 'Live demo') + ' · ' + link('https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph', 'Code') },
+      answer: '<b>TripMate AI</b> is a multi-agent travel planner in LangGraph. Describe a trip in plain words and a supervisor sends it to flight, hotel and weather agents, then budget and itinerary agents build a day-by-day plan that <b>pauses for your approval</b>. Running the agents in parallel cut planning time from 22 s to 8 s, and it has 65 tests. Revisions re-run only the agents your feedback affects, and every trip is checkpointed. It now plans multi-city trips, remembers how you usually travel, and comes with a map, packing list, PDF and calendar export; an evaluation suite runs in CI. ' + link('https://tripmate-ai-wje7.onrender.com', 'Live demo') + ' · ' + link('https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph', 'Code') },
 
     { id: 'vqa', keys: ['vqa', 'visual question', 'question answering bot', 'distilbert'],
       answer: '<b>Visual question answering</b> (in progress) asks whether the model actually looks at the image: a ViT + DistilBERT model against a question-only baseline on VQA v2. ' + link('https://github.com/vanjaritejas/Visual-Question-Answering-Bot', 'Code') },
@@ -110,11 +110,11 @@ window.TEJAS_KB = (function () {
       answer: 'Tejas contributed to a 4-person research project comparing four LLM verification strategies (none, self, peer, dedicated verifier) for reliability in a multi-agent financial advisory system. He wrote the documentation and reviewed code and evaluation design.' },
 
     { id: 'experience', keys: ['experience', 'work experience', 'worked', 'previous job', 'industry', 'vedkalp', 'junior engineer', 'manufacturing', 'company', 'employer', 'career'],
-      answer: 'Tejas has two kinds of experience:<br>• <b>Research Assistant</b>, MIT Sea Grant & Northeastern (Summer 2026 – present): computer vision for counting river herring.<br>• <b>Junior Engineer, Manufacturing & Equipment Ops</b>, Vedkalp Techno Plast, Pune (Apr 2024 – Oct 2025): diagnosed equipment failures, built Tableau KPI dashboards, and trained and supervised 10+ colleagues.',
+      answer: 'Tejas’s experience so far:<br>• <b>Research Assistant</b>, MIT Sea Grant & Northeastern (Jul – Dec 2026): computer vision for detecting, tracking and counting river herring.<br>• <b>Teaching Assistant</b>, EECE 5639 Computer Vision, Northeastern (Sep – Dec 2026): gave a lecture on linear regression and supported final projects.<br>• <b>Junior Engineer, Manufacturing & Equipment Ops</b>, Vedkalp Techno Plast, Pune (Apr 2024 – Oct 2025): diagnosed equipment failures, built Tableau KPI dashboards, and trained and supervised 10+ colleagues.<br>• <b>Internship Trainee</b>, Vedkalp Techno Plast (Mar – Apr 2023): CNC machines and CNC programming.',
       chips: ['Research', 'Teaching'] },
 
     { id: 'teaching', keys: ['teaching', 'ta', 'teaching assistant', 'course assistant', 'eece 5639', '5639', 'mentor', 'mentorship'],
-      answer: 'In Fall 2026 Tejas is an <b>Hourly Course Assistant (TA) for EECE 5639, Computer Vision</b> at Northeastern, helping students work through hard concepts with hands-on YOLO and Vision Transformer experience. He is also a mentee in the OGS Global Student Mentor Program (2026).' },
+      answer: 'From September to December 2026 Tejas was a <b>Teaching Assistant for EECE 5639, Computer Vision</b> at Northeastern, under Prof. Dipanjan Saha. He gave a lecture on linear regression and supported students through their final course projects.' },
 
     { id: 'community', keys: ['volunteer', 'volunteering', 'aixed', 'conference', 'harvard', 'summit', 'events', 'community', 'hbs'],
       answer: 'Tejas volunteered with the <b>AIxEd team</b> to run their two-day [Connect] 2026 conference at Northeastern (May 8–9, 2026) on AI in teaching and hiring, and volunteered at the Harvard AI Summit. He also attended the 34th Annual Technology Conference at Harvard Business School.' },
@@ -172,7 +172,7 @@ window.TEJAS_KB = (function () {
       answer: ['You’re welcome! Anything else?', 'Anytime. I’ll be here, not counting fish.', 'Happy to help. Tejas says thanks too (probably).'] },
     { keys: ['bye', 'goodbye', 'see you', 'see ya', 'cya', 'later', 'gtg'],
       answer: ['Bye! If you’d like to talk to Tejas himself, email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.',
-        'See you! And if you’re hiring for Spring 2027, you know where to find him: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'] },
+        'See you! And if you’re hiring co-ops for 2027, you know where to find him: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'] },
     { keys: ['joke', 'funny', 'make me laugh', 'another one', 'lol', 'lmao', 'haha', 'hahaha'],
       answer: ['Why did the computer vision model break up with the camera? Too much noise in the relationship. Tejas would have tested it on fog first.',
         'Why don’t herring play cards? Too many of them in one school, and YOLO keeps counting two of them as one.' + gif('twofish', 'Exhibit A: two fish, one box.'),
@@ -181,7 +181,7 @@ window.TEJAS_KB = (function () {
         'How does a computer vision student flirt? “Are you a bounding box? Because I’ve been drawn to you.”'] },
     { keys: ['girlfriend', 'gf', 'boyfriend', 'bf', 'single', 'married', 'wife', 'husband', 'crush', 'dating', 'relationship', 'love life', 'girl friend', 'partner', 'lover', 'taken'],
       answer: ['Relationship status: in a long-term relationship with his GPU queue. Anything more personal, you’ll have to ask Tejas yourself.',
-        'He’s fully committed… to Spring 2027 co-op applications. That’s all I’m cleared to share.',
+        'He’s fully committed… to 2027 co-op applications. That’s all I’m cleared to share.',
         'Classified. Even I don’t have labels for that dataset.',
         'The only thing he’s been chasing lately is a faster 5K. The rest is above my pay grade.'] },
     { keys: ['love you', 'love u', 'i love you', 'marry me', 'date me', 'be mine', 'will you marry'],
@@ -217,7 +217,7 @@ window.TEJAS_KB = (function () {
     { keys: ['politics', 'election', 'trump', 'biden', 'modi', 'religion', 'god', 'war'],
       answer: 'I stay out of politics. Counting fish is controversial enough.' },
     { keys: ['write code', 'code for me', 'homework', 'assignment', 'leetcode', 'debug', 'solve this', 'python code', 'fix my code'],
-      answer: 'I only know Tejas, not your bug. If it’s EECE 5639 Computer Vision, he’s a course assistant there, and office hours beat chatbots.' },
+      answer: 'I only know Tejas, not your bug. If it’s EECE 5639 Computer Vision, he was a TA there, and office hours beat chatbots.' },
     { keys: ['ok', 'okay', 'cool', 'nice', 'great', 'awesome', 'wow', 'good', 'hmm', 'k', 'interesting', 'sure'],
       answer: ['Glad that helped. Want to see his projects or how to contact him?', 'Right? Want the research next, or his projects?', 'Cool cool. Anything else about Tejas?'] }
   ];
