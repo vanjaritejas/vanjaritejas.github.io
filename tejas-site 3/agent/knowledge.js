@@ -101,7 +101,7 @@ window.TEJAS_KB = (function () {
       answer: 'The <b>Agentic RAG Copilot for IT Support</b> answers questions over documents: OpenAI embeddings, Pinecone retrieval and LangGraph orchestration, with LLM relevance grading and a self-correcting loop that rewrites the query and searches the web (Tavily) instead of giving a low-confidence answer. A FastAPI backend and web UI show answers, sources and the workflow trace.' },
 
     { id: 'travel', keys: ['travel', 'tripmate', 'trip', 'multi-agent', 'multi agent', 'multiagent', 'agents', 'agent', 'langgraph', 'mcp server'],
-      answer: '<b>TripMate AI</b> is a multi-agent travel planner in LangGraph. Describe a trip in plain words and a supervisor sends it to flight, hotel and weather agents, then budget and itinerary agents build a day-by-day plan that <b>pauses for your approval</b>. Revisions re-run only the agents your feedback affects, and every trip is checkpointed. ' + link('https://tripmate-ai-wje7.onrender.com', 'Live demo') + ' · ' + link('https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph', 'Code') },
+      answer: '<b>TripMate AI</b> is a multi-agent travel planner in LangGraph. Describe a trip in plain words and a supervisor sends it to flight, hotel and weather agents, then budget and itinerary agents build a day-by-day plan that <b>pauses for your approval</b>. Revisions re-run only the agents your feedback affects, and every trip is checkpointed. It now plans multi-city trips, remembers how you usually travel, and comes with a map, packing list, PDF and calendar export; an evaluation suite runs in CI. ' + link('https://tripmate-ai-wje7.onrender.com', 'Live demo') + ' · ' + link('https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph', 'Code') },
 
     { id: 'vqa', keys: ['vqa', 'visual question', 'question answering bot', 'distilbert'],
       answer: '<b>Visual question answering</b> (in progress) asks whether the model actually looks at the image: a ViT + DistilBERT model against a question-only baseline on VQA v2. ' + link('https://github.com/vanjaritejas/Visual-Question-Answering-Bot', 'Code') },
@@ -138,7 +138,7 @@ window.TEJAS_KB = (function () {
       answer: 'Tejas races Boston 5Ks with the <b>Cambridge Running Club</b>. His personal best is <b>34:39</b> at the Cambridgeside Cambridge 5K, 1:45 faster than the Mission Hill Road Race (36:24). Next goal: his first half marathon.' },
 
     { id: 'vlog', keys: ['vlog', 'youtube', 'channel', 'videos', 'video', 'filming', 'editing', 'content'],
-      answer: 'Tejas runs <b>Tejas Vlog in USA</b> on YouTube: student life in Boston and trips around the US (most recently Las Vegas, Hoover Dam and Horseshoe Bend), filmed and edited by him. 39 videos so far, Shorts included. ' + link(facts.youtube, 'Watch on YouTube') },
+      answer: 'Tejas runs <b>Tejas Vlog in USA</b> on YouTube: student life in Boston and trips around the US (Las Vegas, Antelope Canyon and, most recently, Akshardham in New Jersey), filmed and edited by him. 48 videos so far, Shorts included. ' + link(facts.youtube, 'Watch on YouTube') },
 
     { id: 'hobbies', keys: ['hobby', 'hobbies', 'free time', 'fun', 'interests', 'passion', 'passions', 'weekend', 'outside work'],
       answer: 'Outside of work Tejas runs Boston road races with the Cambridge Running Club and makes vlogs about life in Boston for his YouTube channel.',
