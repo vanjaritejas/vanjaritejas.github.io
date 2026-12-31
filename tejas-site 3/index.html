@@ -2317,5 +2317,6 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !user) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(v);
 })();
 </script>
+<script src="stats.js" defer></script>
 </body>
 </html>
